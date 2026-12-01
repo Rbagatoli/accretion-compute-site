@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <script>/* the old github.io copy forwards to the same page on the real domain */(function(){var l=location;if(/\.github\.io$/.test(l.hostname)){var p=l.pathname.replace(/^\/accretion-compute-site\/?/,"").replace(/\.html$/,"").replace(/^index$/,"");l.replace("https://accretioncompute.com/"+p+l.search+l.hash)}})()</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data Center Property Taxes: Who Pays What | Accretion</title>
+  <meta name="description" content="How data center property taxes work: land, buildings and equipment, state sales tax breaks, county abatements, and what a host county and its neighbors get.">
+  <link rel="canonical" href="https://accretioncompute.com/guides/data-center-property-taxes">
+  <meta name="theme-color" content="#050506">
+  
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Accretion Compute">
+  <meta property="og:title" content="Data Center Property Taxes, Incentives and Abatements">
+  <meta property="og:description" content="How data center property taxes work: land, buildings and equipment, state sales tax breaks, county abatements, and what a host county and its neighbors get.">
+  <meta property="og:url" content="https://accretioncompute.com/guides/data-center-property-taxes">
+  <meta property="og:image" content="https://accretioncompute.com/assets/og/data-center-property-taxes.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Michroma&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@125,100..300&display=block">
+  <script>(function(){var t;try{t=localStorage.getItem("ac-theme")}catch(e){}t=t==="light"?"light":"dark";var d=document.documentElement;d.setAttribute("data-theme",t);d.classList.add("js");var m=document.querySelector("meta[name=theme-color]");if(m)m.content=t==="dark"?"#050506":"#ffffff"})()</script>
+  <link rel="stylesheet" href="../styles.css?v=eeadaafe">
+  <script src="../site.js?v=eeadaafe" defer></script>
+</head>
+<body class="page-data-center-property-taxes">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="bar" data-bar>
+    <div class="bar-in">
+      <a class="bar-mark" href="../" aria-label="Accretion Compute home">
+        <img class="for-light" src="../assets/logos/accretion-compute-wordmark-black.svg" alt="" width="1320" height="122">
+        <img class="for-dark" src="../assets/logos/accretion-compute-wordmark-white.svg" alt="" width="1320" height="122">
+      </a>
+      <div class="mode" role="group" aria-label="Color theme">
+        <button type="button" data-theme-set="light" aria-label="White theme" aria-pressed="false"><i></i></button>
+        <button type="button" data-theme-set="dark" aria-label="Black theme" aria-pressed="true"><i></i></button>
+      </div>
+      <button class="bar-toggle" type="button" aria-expanded="false" aria-controls="nav" data-nav-toggle>
+        <span class="sr">Menu</span><i></i><i></i>
+      </button>
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="../capacity">Capacity</a>
+        <a href="../energy">Energy</a>
+        <a href="../sites">Site selection</a>
+        <a href="../partners">Partners</a>
+        <a href="../site-model">Site model</a>
+        <a href="../about">About</a>
+        <a href="../guides" aria-current="page">Guides</a>
+        <a class="nav-cta" href="../contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+<section class="pagehead guidehead dark">
+  <div class="pagehead-disk"><svg viewBox="-500 -500 1000 1000" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="dk-glow">
+      <stop offset="0" stop-color="currentColor" stop-opacity="0.22"/>
+      <stop offset="0.18" stop-color="currentColor" stop-opacity="0.08"/>
+      <stop offset="0.5" stop-color="currentColor" stop-opacity="0.025"/>
+      <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="dk-h" x1="0" x2="1">
+      <stop offset="0" stop-color="currentColor" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="currentColor"/>
+      <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="dk-v" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="currentColor" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="currentColor"/>
+      <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <circle r="500" fill="url(#dk-glow)"/>
+  <g transform="rotate(-8) scale(1 0.26)" fill="none" stroke="currentColor">
+    <circle class="spin" r="470" stroke-opacity="0.07" stroke-width="3" stroke-dasharray="2 22"/>
+    <circle class="spin rev" r="400" stroke-opacity="0.12" stroke-width="2" stroke-dasharray="120 60 8 60"/>
+    <circle class="spin fast" r="330" stroke-opacity="0.16" stroke-width="2.5" stroke-dasharray="3 14"/>
+    <circle class="spin" r="265" stroke-opacity="0.22" stroke-width="2" stroke-dasharray="180 40 20 40"/>
+    <circle class="spin rev fast" r="205" stroke-opacity="0.3" stroke-width="3" stroke-dasharray="2 9"/>
+    <circle class="spin fast" r="150" stroke-opacity="0.38" stroke-width="2" stroke-dasharray="90 30"/>
+    <circle r="470" stroke-opacity="0.05"/>
+    <circle r="330" stroke-opacity="0.07"/>
+    <circle r="205" stroke-opacity="0.1"/>
+  </g>
+  <g class="pulse">
+    <rect x="-150" y="-0.8" width="300" height="1.6" fill="url(#dk-h)" opacity="0.9"/>
+    <rect x="-0.8" y="-46" width="1.6" height="92" fill="url(#dk-v)" opacity="0.8"/>
+    <circle r="9" fill="currentColor" opacity="0.2"/>
+    <circle r="3.2" fill="currentColor"/>
+  </g>
+</svg></div>
+  <div class="wrap">
+    <p class="crumbs"><a href="../">Home</a> / <a href="../guides">Guides</a> / Data center property taxes</p>
+    <p class="eyebrow">Land and energy partners</p>
+    <h1>Data Center Property Taxes, Incentives and Abatements</h1>
+    <p class="lede">How a data center is taxed, what states and counties give up to win one, and what it means for neighbors and landowners. General information from public sources, not tax advice.</p>
+    <p class="meta-row">Updated <time datetime="2026-11-15">November 15, 2026</time> · By <a href="/about">Accretion Compute team</a> · 6 min read</p>
+  </div>
+</section>
+
+<section class="band tight guide-band">
+  <div class="wrap">
+<article class="seo-guide" data-page-type="guide">
+
+
+<section class="quick-answer" id="quick-answer"><p class="label">Quick answer</p><p>Data centers do pay property taxes, in two parts: real property tax on the land and buildings, and in many states business personal property tax on servers and power and cooling equipment. In 38 states data centers also get dedicated tax incentives, all of which waive sales tax on equipment, and counties may grant abatements on top.</p></section>
+<nav class="toc" aria-label="On this page"><p class="label">On this page</p><ol><li><a href="#how-data-centers-are-taxed">How they&#x27;re taxed</a></li><li><a href="#tax-on-equipment">Tax on equipment</a></li><li><a href="#state-incentives">State incentives</a></li><li><a href="#virginia-case">The Virginia case</a></li><li><a href="#effect-on-neighbors">Effect on neighbors</a></li><li><a href="#if-you-lease">If you lease your land</a></li><li><a href="#states-rethinking">States rethinking breaks</a></li><li><a href="#product-fit">Where Accretion fits</a></li><li><a href="#faq">FAQ</a></li></ol></nav>
+<p>County boards hear that a data center is a large new taxpayer that sends no children to school. Neighbors hear about tax breaks and rising bills. Both can be true in the same county, depending on what the local government agreed to.</p>
+<p>This guide explains data center property taxes from primary sources: legislatures, a state audit, revenue agencies and one county. It covers what is taxed, the common incentives, what a host county gains and gives up, and what a leasing landowner should check.</p>
+<h2 id="how-data-centers-are-taxed">How are data centers taxed?</h2>
+<p>A data center is taxed like most large industrial property, in two layers. Local governments levy real property tax on the land and buildings. In states that tax business equipment, they also levy business personal property tax on what sits inside: servers, network gear, generators, switchgear and cooling plant.</p>
+<p>Virginia's Joint Legislative Audit and Review Commission (JLARC) names those two as the main local taxes a data center pays, in its December 2024 report *Data Centers in Virginia*.</p>
+<p>Two state questions sit on top: does the state charge sales tax when the operator buys equipment, and on the electricity the site uses? That is where most state incentives live.</p>
+<h2 id="tax-on-equipment">Do data centers pay property taxes on their equipment?</h2>
+<p>In many states they do, and it can be a large part of the bill. JLARC found that a single data center typically holds business personal property valued in the millions, much of it computer equipment replaced about every five years.</p>
+<p>The county's rate matters as much as the value. Loudoun County, Virginia taxes data center equipment at its general business personal property rate of $4.15 per $100 of assessed value for tax years 2026 and 2027. Other Virginia localities cut the rate on computer equipment to attract the industry. JLARC modeled one data center with $150 million of taxable computer equipment: over five years, a county could collect as much as $10.8 million or as little as $0.4 million from it, depending on its rate and depreciation schedule.</p>
+<p>So do data centers pay property taxes? On land and buildings, almost everywhere. On equipment, wherever the state taxes business personal property and the county has not waived or abated it.</p>
+<div class="table-wrap"><table class="compare-table"><caption>The taxes a data center meets, and the usual incentives (public sources, checked 2026-11-15)</caption><thead><tr><th scope="col">Tax</th><th scope="col">Who levies it</th><th scope="col">What a data center usually pays</th><th scope="col">Common incentive</th></tr></thead><tbody><tr><th scope="row">Real property tax</th><td>County, city, town and school district</td><td>Tax on land and buildings at the local rate</td><td>Local abatement or PILOT; 11 states offer a partial property tax abatement</td></tr><tr><th scope="row">Business personal property tax</th><td>Local governments, in states that tax business equipment</td><td>Tax on servers, power and cooling gear, renewed as equipment is replaced about every five years</td><td>Lower local rate on computer equipment, or an abatement</td></tr><tr><th scope="row">Sales and use tax on equipment</th><td>State, with local add-ons</td><td>Little or none where an exemption applies</td><td>Exemption in all 38 states with dedicated data center incentives</td></tr><tr><th scope="row">Sales tax on electricity</th><td>State, with local add-ons</td><td>Depends on the state</td><td>Exemption extended to electricity in 14 states</td></tr><tr><th scope="row">Rollback tax on farmland</th><td>Local, under state rules</td><td>Owed when land under agricultural valuation changes use; three years in Texas</td><td>None as a rule; the lease decides who pays</td></tr></tbody></table></div>
+<h2 id="state-incentives">Which states give data centers tax incentives?</h2>
+<p>Most of them. The National Conference of State Legislatures (NCSL) reported on April 9, 2026 that 38 states offer dedicated data center tax incentives. All 38 waive sales tax on essential equipment, including computers. Fourteen extend that exemption to electricity, and 11 also offer a partial property tax abatement.</p>
+<p>Counties and towns have their own tools:</p>
+<ul><li><strong>Property tax abatement.</strong> A local agreement that exempts some or all new value from tax for a set period. The Texas Comptroller describes a Chapter 312 abatement as exempting increases in a property's value for up to 10 years, granted by cities, counties and special districts but not school districts.</li><li><strong>Payment in lieu of taxes (PILOT).</strong> A public agency takes title to the property, taking it off the roll, and the operator pays a negotiated amount instead: some or all of the taxes otherwise due, per New York's State Comptroller. Across New York development agency projects in 2023, over $880 million in PILOTs offset almost $2 billion in exemptions.</li><li><strong>A lower rate on a property class,</strong> such as computer equipment, instead of a deal with each project.</li></ul>
+<p>The <a href="/guides/data-center-zoning">data center zoning guide</a> covers the land use side of the same approval.</p>
+<h2 id="virginia-case">What does a host county get, and what does it give up? The Virginia case</h2>
+<p>Virginia has the most public data, because its legislature audited the industry.</p>
+<p><strong>What localities get.</strong> In the five Virginia localities with mature markets, data center revenue ranged from less than 1% to 31% of total local revenue in fiscal 2023: 31% in Loudoun County and 7% in Prince William County. Local staff told JLARC the money let them lower real estate tax rates (Loudoun and Prince William), build reserve funds, start an affordable housing trust fund (Henrico) and build new schools (Mecklenburg).</p>
+<p><strong>What the state gives up.</strong> Virginia exempts qualifying data centers and their tenants from sales and use tax on computers, cooling equipment and generators. Operators reported saving over $900 million in fiscal 2023; the state's share, over $680 million, made it Virginia's largest economic development incentive. JLARC estimated the state gets back 48 cents in revenue per $1 of exemption. Legislative staff later put the exemption at over $1.9 billion in fiscal 2025.</p>
+<p><strong>What localities give up.</strong> The exemption also covers the 1% local share of Virginia's sales tax. Counties with large data center markets recover that through property tax. A county that abated the property tax, or cut its equipment rate near zero, has much less to set against it.</p>
+<h2 id="effect-on-neighbors">Do data centers raise property taxes for neighbors?</h2>
+<p>No public source we found shows a data center pushing a county's tax rate up, and the best-documented county points the other way. Still, any one homeowner's bill depends on local choices: what is abated, and what the county spends.</p>
+<p>Loudoun County's real property tax rate fell from $1.145 per $100 of assessed value in tax year 2016 to $0.805 in 2026, and the county says data center revenue also let it cut the vehicle tax rate and drop a vehicle license fee. The same page notes that homeowners' bills still varied, because home values rose. A lower rate is not always a lower bill.</p>
+<p>On home values, JLARC found no evidence yet that nearby data centers had lowered resale prices in Northern Virginia, while noting that a tight housing market may hide any effect. Utility bills are a separate question; see <a href="/guides/data-center-electricity-cost-impact">how data centers affect electricity costs</a>.</p>
+<aside class="callout"><p>For a county weighing a project: Is an abatement or PILOT on the table, and for how long? What rate applies to computer equipment? Does the state exemption remove the local sales tax share? What will services for the site cost?</p></aside>
+<h2 id="if-you-lease">Leasing land to a data center: who pays the property tax?</h2>
+<p>Usually the lease decides, not the law. In many ground leases for large industrial projects, the tenant pays the tax on the buildings and equipment it owns, and either pays the land tax directly or reimburses the owner. The county may still bill the owner of record, so the lease should say who pays and by when. Ask your assessor how improvements a tenant owns on your land are assessed.</p>
+<p>Farmland owners can also face a conversion tax. Many states value working farmland at its agricultural use value, not market value, and claw back the difference when the use changes. The Texas Comptroller says an owner who changes land under an agricultural appraisal to a non-agricultural use owes a rollback tax for each of the previous three years of lower value, and owners of 1-d land also owe interest. Other states use different look-back periods.</p>
+<ul><li>Ask your assessor whether a lease, rezoning or construction triggers the rollback, and who is billed.</li><li>Write into the lease which party pays any rollback tax.</li><li>Ask whether the rest of the farm keeps its agricultural valuation.</li><li>Treat income tax separately; <a href="/guides/sell-or-lease-land-to-a-data-center">selling or leasing land to a data center</a> covers that choice.</li></ul>
+<h2 id="states-rethinking">Which states are rethinking data center tax breaks?</h2>
+<p>Several, though the core exemptions mostly survived as of the dates below. NCSL reported in April 2026 that lawmakers had introduced proposals in at least 28 of the 38 states with data center incentives, and that nine states had considered full repeal.</p>
+<ul><li><strong>Ohio, May 2026.</strong> The governor directed the chair of the Ohio Tax Credit Authority to pause the consideration of any new data center tax exemption requests. Some members of the General Assembly said a pause was not enough and pressed to end the exemption outright.</li><li><strong>Virginia, 2026 budget.</strong> The General Assembly kept the sales tax exemption but added a data center electricity consumption tax of $0.011 per kWh in fiscal 2027 and 2028, with no more than $600 million going to the general fund and any excess refunded to payers. It asked the Joint Subcommittee on Tax Policy to review the exemption and report by December 15, 2026.</li></ul>
+<p>Check your state's revenue agency for current rules.</p>
+<section class="product-fit" id="product-fit"><h2>Where Accretion Compute fits</h2>
+<p>Accretion Compute builds AI data centers next to firm energy of any kind: natural gas, landfill gas, hydro, nuclear, geothermal, or wind and solar with storage. Capacity comes in factory-built compute modules of about 1 MW, on a parcel near the energy of about 5 acres plus 1.2 acres per MW. The landowner gets lease income and puts in no capital; an energy owner also gets a long-term buyer for its energy, keeps the environmental credits it holds today, and a gas owner earns revenue on gas it now flares or vents. We don't publish lease terms. Send your site through <a href="/submit-a-site">Submit a site</a> for a free site sizing by email, with the math shown. It is an estimate, not an offer.</p>
+<p class="fit-head">Good fit if</p><ul class="fits"><li>You own land with firm energy on it or next to it, and fiber within reach</li><li>You want lease income over many years without putting in capital</li><li>You are a county or town that wants to see what a project next to local energy looks like</li></ul>
+<p class="fit-head">Probably not a fit if</p><ul class="not-a-fit"><li>You want a price per acre or a tax figure before any site review; we don't publish land rates</li><li>The only power path is a utility grid connection, with no energy on or near the land; a grid-connected developer fits better</li><li>Your energy is interruptible or available for only about two years or less; a load that can switch off suits it better</li></ul>
+<p class="cta-row"><a class="cta-button" href="/submit-a-site?utm_source=seo&amp;utm_medium=organic&amp;utm_campaign=data-center-property-taxes&amp;utm_content=product_section">Submit a site</a></p></section>
+<section class="faq" id="faq"><h2>Frequently asked questions</h2>
+<h3>Do data centers pay property taxes?</h3><p>Yes. Almost every data center pays real property tax on its land and buildings, and in states that tax business equipment, personal property tax on servers, power and cooling gear. A local abatement, a PILOT agreement or a low county rate on computer equipment can cut the bill. In Virginia, the same equipment could yield a county $0.4 million to $10.8 million over five years.</p>
+<h3>Do data centers lower property taxes for residents?</h3><p>They can, when the county uses the revenue that way and has not abated most of it. Loudoun County, Virginia cut its real property tax rate from $1.145 per $100 of assessed value in 2016 to $0.805 in 2026, crediting data center revenue. But Loudoun notes homeowners' bills varied as home values rose, so a lower rate is not always a lower bill.</p>
+<h3>What is a data center tax abatement?</h3><p>It is a local agreement that exempts some or all of a data center's new property value from tax for a set number of years, usually in return for investment or jobs. In Texas, a Chapter 312 abatement can run up to 10 years and is granted by cities, counties and special districts, not school districts. NCSL counts 11 states that offer data centers a partial property tax abatement.</p>
+<h3>Which states give data centers tax breaks?</h3><p>NCSL counted 38 states with dedicated data center tax incentives as of April 2026. All exempt essential equipment from sales tax, 14 extend that to electricity, and 11 add a partial property tax abatement. Ohio paused new exemption requests in May 2026, and Virginia added a tax on data center electricity use.</p>
+<h3>Who pays property tax when land is leased to a data center?</h3><p>The lease usually decides. In many ground leases the tenant pays the tax on the buildings and equipment it owns, and pays or reimburses the land tax, even if the county still bills the owner of record. Farmland can also owe a rollback tax when its use changes, three years of it in Texas. Ask your assessor how the parcel will be billed.</p>
+</section>
+<section class="sources"><h2>Sources</h2><ul><li><a href="https://jlarc.virginia.gov/pdfs/reports/Rpt598.pdf" rel="noopener" target="_blank">Joint Legislative Audit and Review Commission (Virginia), Data Centers in Virginia, Report 598, December 9, 2024 (checked 2026-11-15)</a></li><li><a href="https://sfac.virginia.gov/pdf/Tax%20Policy/2026/08192026_No2_Overview%20Jt.%20Tax%20Sub%20Data%20Center.pdf" rel="noopener" target="_blank">Virginia House Appropriations and Senate Finance and Appropriations Committee staff, 2026 Budget Language on Data Centers, Joint Subcommittee on Tax Policy, August 19, 2026 (checked 2026-11-15)</a></li><li><a href="https://www.ncsl.org/resources/details/does-your-state-offer-data-center-tax-incentives" rel="noopener" target="_blank">National Conference of State Legislatures, Does Your State Offer Data Center Tax Incentives?, April 9, 2026 (checked 2026-11-15)</a></li><li><a href="https://www.loudoun.gov/6409/Data-Centers-Tax-Revenues-County-Budget" rel="noopener" target="_blank">Loudoun County, Virginia, Data Centers: Tax Revenues and County Budget (adopted FY 2027 budget; checked 2026-11-15)</a></li><li><a href="https://comptroller.texas.gov/taxes/property-tax/ag-timber/" rel="noopener" target="_blank">Texas Comptroller of Public Accounts, Agricultural and Timber Exemptions and Appraisal (rollback tax) (checked 2026-11-15)</a></li><li><a href="https://comptroller.texas.gov/economy/development/prop-tax/ch312/" rel="noopener" target="_blank">Texas Comptroller of Public Accounts, Chapter 312 Property Tax Abatements (checked 2026-11-15)</a></li><li><a href="https://www.osc.ny.gov/files/local-government/publications/pdf/ida-performance-report-2025.pdf" rel="noopener" target="_blank">Office of the New York State Comptroller, Performance of Industrial Development Agencies in New York State, 2025 Annual Report, June 2025 (checked 2026-11-15)</a></li><li><a href="https://ohiosenate.gov/members/kent-smith/news/smith-responds-to-dewines-pause-on-data-center-tax-exemption" rel="noopener" target="_blank">The Ohio Senate, Smith Responds to DeWine&#x27;s Pause on Data Center Tax Exemption, May 28, 2026 (checked 2026-11-15)</a></li></ul></section>
+<nav class="keep-reading" aria-label="Keep reading"><h2>Keep reading</h2><ul><li><a href="/guides/sell-or-lease-land-to-a-data-center">Selling or leasing land to a data center</a></li><li><a href="/guides/data-center-electricity-cost-impact">Do data centers raise electricity bills?</a></li><li><a href="/guides/are-data-centers-profitable">How data centers make money</a></li><li><a href="/submit-a-site">Submit a site for a free sizing</a></li></ul></nav>
+</article>
+  </div>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://accretioncompute.com/guides/data-center-property-taxes#article", "image": "https://accretioncompute.com/assets/og/data-center-property-taxes.png", "headline": "Data Center Property Taxes, Incentives and Abatements", "description": "How data center property taxes work: land, buildings and equipment, state sales tax breaks, county abatements, and what a host county and its neighbors get.", "datePublished": "2026-11-15", "dateModified": "2026-11-15", "author": {"@type": "Organization", "name": "Accretion Compute team", "url": "https://accretioncompute.com/about"}, "publisher": {"@type": "Organization", "name": "Accretion Compute", "url": "https://accretioncompute.com/", "logo": {"@type": "ImageObject", "url": "https://accretioncompute.com/icon-512.png"}}, "mainEntityOfPage": "https://accretioncompute.com/guides/data-center-property-taxes"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://accretioncompute.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://accretioncompute.com/guides"}, {"@type": "ListItem", "position": 3, "name": "Data Center Property Taxes, Incentives and Abatements", "item": "https://accretioncompute.com/guides/data-center-property-taxes"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do data centers pay property taxes?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Almost every data center pays real property tax on its land and buildings, and in states that tax business equipment, personal property tax on servers, power and cooling gear. A local abatement, a PILOT agreement or a low county rate on computer equipment can cut the bill. In Virginia, the same equipment could yield a county $0.4 million to $10.8 million over five years."}}, {"@type": "Question", "name": "Do data centers lower property taxes for residents?", "acceptedAnswer": {"@type": "Answer", "text": "They can, when the county uses the revenue that way and has not abated most of it. Loudoun County, Virginia cut its real property tax rate from $1.145 per $100 of assessed value in 2016 to $0.805 in 2026, crediting data center revenue. But Loudoun notes homeowners' bills varied as home values rose, so a lower rate is not always a lower bill."}}, {"@type": "Question", "name": "What is a data center tax abatement?", "acceptedAnswer": {"@type": "Answer", "text": "It is a local agreement that exempts some or all of a data center's new property value from tax for a set number of years, usually in return for investment or jobs. In Texas, a Chapter 312 abatement can run up to 10 years and is granted by cities, counties and special districts, not school districts. NCSL counts 11 states that offer data centers a partial property tax abatement."}}, {"@type": "Question", "name": "Which states give data centers tax breaks?", "acceptedAnswer": {"@type": "Answer", "text": "NCSL counted 38 states with dedicated data center tax incentives as of April 2026. All exempt essential equipment from sales tax, 14 extend that to electricity, and 11 add a partial property tax abatement. Ohio paused new exemption requests in May 2026, and Virginia added a tax on data center electricity use."}}, {"@type": "Question", "name": "Who pays property tax when land is leased to a data center?", "acceptedAnswer": {"@type": "Answer", "text": "The lease usually decides. In many ground leases the tenant pays the tax on the buildings and equipment it owns, and pays or reimburses the land tax, even if the county still bills the owner of record. Farmland can also owe a rollback tax when its use changes, three years of it in Texas. Ask your assessor how the parcel will be billed."}}]}]}</script>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-in">
+      <div class="foot-brand">
+        <img class="for-light" src="../assets/logos/accretion-compute-horizontal-black.svg" alt="Accretion Compute" width="1430" height="300">
+        <img class="for-dark" src="../assets/logos/accretion-compute-horizontal-white.svg" alt="Accretion Compute" width="1430" height="300">
+        <p>AI compute, built at the source of energy.</p>
+      </div>
+      <nav class="foot-nav" aria-label="Footer">
+        <div>
+          <h2>Company</h2>
+          <a href="../about">About</a>
+          <a href="../partners">Partners</a>
+          <a href="../contact">Contact</a>
+          <a href="https://www.linkedin.com/company/accretion-compute" rel="noopener">LinkedIn</a>
+          <a href="https://www.crunchbase.com/organization/accretion-compute" rel="noopener">Crunchbase</a>
+        </div>
+        <div>
+          <h2>Platform</h2>
+          <a href="../capacity">Capacity</a>
+          <a href="../energy">Energy</a>
+          <a href="../sites">Site selection</a>
+          <a href="../guides">Guides</a>
+        </div>
+        <div>
+          <h2>More</h2>
+          <a href="https://protonminingco.com/" rel="noopener">Proton Mining</a>
+          <a href="../privacy">Privacy</a>
+        </div>
+      </nav>
+    </div>
+    <p class="foot-legal">&copy; 2026 Accretion Compute LLC.</p>
+  </footer>
+</body>
+</html>

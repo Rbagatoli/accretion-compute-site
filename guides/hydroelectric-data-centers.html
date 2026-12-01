@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <script>/* the old github.io copy forwards to the same page on the real domain */(function(){var l=location;if(/\.github\.io$/.test(l.hostname)){var p=l.pathname.replace(/^\/accretion-compute-site\/?/,"").replace(/\.html$/,"").replace(/^index$/,"");l.replace("https://accretioncompute.com/"+p+l.search+l.hash)}})()</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hydroelectric Data Centers: Which Hydro Is Firm | Accretion</title>
+  <meta name="description" content="A hydroelectric data center needs power every hour. How storage dams, run-of-river and pumped storage differ, and what a dam owner should check first.">
+  <link rel="canonical" href="https://accretioncompute.com/guides/hydroelectric-data-centers">
+  <meta name="theme-color" content="#050506">
+  
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Accretion Compute">
+  <meta property="og:title" content="Hydroelectric Data Centers: Which Kinds of Hydro Can Run AI">
+  <meta property="og:description" content="A hydroelectric data center needs power every hour. How storage dams, run-of-river and pumped storage differ, and what a dam owner should check first.">
+  <meta property="og:url" content="https://accretioncompute.com/guides/hydroelectric-data-centers">
+  <meta property="og:image" content="https://accretioncompute.com/assets/og/hydroelectric-data-centers.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Michroma&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@125,100..300&display=block">
+  <script>(function(){var t;try{t=localStorage.getItem("ac-theme")}catch(e){}t=t==="light"?"light":"dark";var d=document.documentElement;d.setAttribute("data-theme",t);d.classList.add("js");var m=document.querySelector("meta[name=theme-color]");if(m)m.content=t==="dark"?"#050506":"#ffffff"})()</script>
+  <link rel="stylesheet" href="../styles.css?v=eeadaafe">
+  <script src="../site.js?v=eeadaafe" defer></script>
+</head>
+<body class="page-hydroelectric-data-centers">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="bar" data-bar>
+    <div class="bar-in">
+      <a class="bar-mark" href="../" aria-label="Accretion Compute home">
+        <img class="for-light" src="../assets/logos/accretion-compute-wordmark-black.svg" alt="" width="1320" height="122">
+        <img class="for-dark" src="../assets/logos/accretion-compute-wordmark-white.svg" alt="" width="1320" height="122">
+      </a>
+      <div class="mode" role="group" aria-label="Color theme">
+        <button type="button" data-theme-set="light" aria-label="White theme" aria-pressed="false"><i></i></button>
+        <button type="button" data-theme-set="dark" aria-label="Black theme" aria-pressed="true"><i></i></button>
+      </div>
+      <button class="bar-toggle" type="button" aria-expanded="false" aria-controls="nav" data-nav-toggle>
+        <span class="sr">Menu</span><i></i><i></i>
+      </button>
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="../capacity">Capacity</a>
+        <a href="../energy">Energy</a>
+        <a href="../sites">Site selection</a>
+        <a href="../partners">Partners</a>
+        <a href="../site-model">Site model</a>
+        <a href="../about">About</a>
+        <a href="../guides" aria-current="page">Guides</a>
+        <a class="nav-cta" href="../contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+<section class="pagehead guidehead dark">
+  <div class="pagehead-disk"><svg viewBox="-500 -500 1000 1000" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="dk-glow">
+      <stop offset="0" stop-color="currentColor" stop-opacity="0.22"/>
+      <stop offset="0.18" stop-color="currentColor" stop-opacity="0.08"/>
+      <stop offset="0.5" stop-color="currentColor" stop-opacity="0.025"/>
+      <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="dk-h" x1="0" x2="1">
+      <stop offset="0" stop-color="currentColor" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="currentColor"/>
+      <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="dk-v" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="currentColor" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="currentColor"/>
+      <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <circle r="500" fill="url(#dk-glow)"/>
+  <g transform="rotate(-8) scale(1 0.26)" fill="none" stroke="currentColor">
+    <circle class="spin" r="470" stroke-opacity="0.07" stroke-width="3" stroke-dasharray="2 22"/>
+    <circle class="spin rev" r="400" stroke-opacity="0.12" stroke-width="2" stroke-dasharray="120 60 8 60"/>
+    <circle class="spin fast" r="330" stroke-opacity="0.16" stroke-width="2.5" stroke-dasharray="3 14"/>
+    <circle class="spin" r="265" stroke-opacity="0.22" stroke-width="2" stroke-dasharray="180 40 20 40"/>
+    <circle class="spin rev fast" r="205" stroke-opacity="0.3" stroke-width="3" stroke-dasharray="2 9"/>
+    <circle class="spin fast" r="150" stroke-opacity="0.38" stroke-width="2" stroke-dasharray="90 30"/>
+    <circle r="470" stroke-opacity="0.05"/>
+    <circle r="330" stroke-opacity="0.07"/>
+    <circle r="205" stroke-opacity="0.1"/>
+  </g>
+  <g class="pulse">
+    <rect x="-150" y="-0.8" width="300" height="1.6" fill="url(#dk-h)" opacity="0.9"/>
+    <rect x="-0.8" y="-46" width="1.6" height="92" fill="url(#dk-v)" opacity="0.8"/>
+    <circle r="9" fill="currentColor" opacity="0.2"/>
+    <circle r="3.2" fill="currentColor"/>
+  </g>
+</svg></div>
+  <div class="wrap">
+    <p class="crumbs"><a href="../">Home</a> / <a href="../guides">Guides</a> / Hydroelectric data centers</p>
+    <p class="eyebrow">Power</p>
+    <h1>Hydroelectric Data Centers: Which Kinds of Hydro Can Run AI</h1>
+    <p class="lede">A storage dam, a run-of-river plant and pumped storage behave very differently. For dam and hydro plant owners, and anyone asking whether water power runs data centers.</p>
+    <p class="meta-row">Updated <time datetime="2026-11-15">November 15, 2026</time> · By <a href="/about">Accretion Compute team</a> · 6 min read</p>
+  </div>
+</section>
+
+<section class="band tight guide-band">
+  <div class="wrap">
+<article class="seo-guide" data-page-type="guide">
+
+
+<section class="quick-answer" id="quick-answer"><p class="label">Quick answer</p><p>Hydropower can run a data center, but the kind of plant matters. A storage dam can follow the load every hour, a run-of-river plant rises and falls with the river, and pumped storage only stores energy. A hydroelectric data center usually pairs hydro with backup and connects by grid contract, by co-locating at the plant, or by a direct tie.</p></section>
+<nav class="toc" aria-label="On this page"><p class="label">On this page</p><ol><li><a href="#what-an-ai-load-needs">What an AI load needs</a></li><li><a href="#us-hydro-by-region">US hydro by region</a></li><li><a href="#kinds-of-hydro">Kinds of hydro</a></li><li><a href="#drought-and-seasons">Drought and seasons</a></li><li><a href="#where-new-supply-comes-from">Where new supply comes from</a></li><li><a href="#three-ways-to-connect">Three ways to connect</a></li><li><a href="#for-plant-owners">For plant owners</a></li><li><a href="#product-fit">Where Accretion fits</a></li><li><a href="#faq">FAQ</a></li></ol></nav>
+<p>Two kinds of reader ask this. Some own a dam or a hydro plant: a town, a public power utility, a co-op or a private owner hearing that AI campuses want steady, carbon-free power. Others want to know whether water power runs data centers at all. It does, through contracts and plants next door.</p>
+<p>This guide uses dated figures from the U.S. Energy Information Administration, the Department of Energy, Oak Ridge National Laboratory and FERC, and names no plant, owner or buyer. For every other energy source, start with <a href="/guides/how-are-data-centers-powered">how data centers are powered</a>.</p>
+<h2 id="what-an-ai-load-needs">What does an AI data center need from hydro every hour?</h2>
+<p>The same power at 3 a.m. in a dry August as at noon in a wet April. The International Energy Agency puts a hyperscale AI-focused campus at 100 MW or more, and a 100 MW campus running all year uses 876,000 MWh (our arithmetic).</p>
+<p>Hydro plants rarely run flat out. Oak Ridge National Laboratory's 2026 market report found the median US hydro plant ran at a capacity factor of 34.2% from 2023 to 2025, down from 38.8% in the 2010s, mostly because of western drought. Many hold water back for the hours the grid needs it most.</p>
+<p>On energy alone, matching a 100 MW campus at that median takes the output of over 290 MW of hydro (our arithmetic). So a hydropower data center usually takes a share of a plant's output and leans on stored water, the grid or a second source for the rest.</p>
+<h2 id="us-hydro-by-region">How much hydropower does the US have, and where is it?</h2>
+<p>Hydro made about 5.6% of US utility-scale electricity in 2025, according to EIA. The Department of Energy's 2026 Hydropower Market Report counts over 2,200 plants with over 80 GW of capacity.</p>
+<p>The fleet is concentrated. About half of conventional capacity sits in Washington, California and Oregon. In 2025 Washington held 27% of US capacity, California 13%, Oregon 10% and New York 6%.</p>
+<p>Ownership matters too. FERC licenses non-federal hydro. The output of federally owned dams is sold by four federal power marketing administrations, covering 33 states, mainly to public and co-op utilities. If you run a town utility or co-op, some of your hydro may be a federal allocation, not a plant you own. Check that contract first.</p>
+<h2 id="kinds-of-hydro">Storage dams, run-of-river and pumped storage: why the kind matters</h2>
+<p>The Department of Energy sorts hydro plants into three main kinds.</p>
+<ul><li><strong>Storage dams (impoundment).</strong> A reservoir holds water and the operator releases it through turbines when power is needed. EIA says most US hydro plants have dams and reservoirs. The reservoir is what makes this kind firm.</li><li><strong>Run-of-river (diversion).</strong> Part of the river runs through a canal or penstock and generates as the water arrives, so output follows the river. A March 2026 article from the National Laboratory of the Rockies, the DOE lab formerly named NREL, describes a 170 kW pilot data center inside a run-of-river plant in Alaska. It runs on surplus water and uses diesel generation in winter, when river levels drop.</li><li><strong>Pumped storage.</strong> Water is pumped uphill when power is cheap and released when it is needed. EIA notes these plants use more electricity than they produce. The DOE report counts 41 plants with 22.23 GW and 553 GWh of storage, about 25 hours at full output on average (our arithmetic).</li></ul>
+<p>Pumped storage can firm up another source, like a very large battery, but it cannot be the energy supply by itself.</p>
+<div class="table-wrap"><table class="compare-table"><caption>Kinds of hydro plant and what each gives a data center (public figures, checked 2026-11-15)</caption><thead><tr><th scope="col">Kind of hydro plant</th><th scope="col">How steady it is</th><th scope="col">What a data center gets</th><th scope="col">What to check</th></tr></thead><tbody><tr><th scope="row">Storage dam</th><td>Steadiest: the operator chooses when to run, within flow rules</td><td>A firm share of output that can follow the load</td><td>Reservoir size, minimum releases, driest-year output</td></tr><tr><th scope="row">Run-of-river</th><td>Follows the river: high in melt season, low in dry months</td><td>Steady power in wet months; backup or the grid in dry ones</td><td>Monthly flow records, room for backup generation</td></tr><tr><th scope="row">Pumped storage</th><td>Stores energy; uses more power than it makes</td><td>Firming for another source, not a supply of its own</td><td>What charges it, hours of storage, who controls dispatch</td></tr><tr><th scope="row">Powering a non-powered dam</th><td>Depends on the dam: storage or run-of-river once built</td><td>New megawatts no one else has bought yet</td><td>Dam owner's consent, FERC license path, head and flow</td></tr><tr><th scope="row">Upgrade at an existing plant</th><td>Same as the plant it adds to</td><td>Added capacity that can be sold to a new buyer</td><td>Relicensing date, turbine condition, what the license allows</td></tr></tbody></table></div>
+<h2 id="drought-and-seasons">How much does hydro output swing with drought and season?</h2>
+<p>Enough that any hydro contract needs a plan for dry years. EIA says seasonal and long-term changes in precipitation, including droughts, can significantly affect how much hydropower is available.</p>
+<p>EIA called 2024 a record-low year for US hydro. Output recovered to 245 billion kWh in 2025, and EIA forecasts 259 billion kWh for 2026, a 5% increase that still sits 1.8% below the 10-year average. Its April 2026 outlook cited snow drought in parts of the West and a March heat wave that melted snow ahead of season.</p>
+<p>One point in hydro's favor: ORNL reports that units have their highest availability in summer, the peak demand season in most US markets. Ask any plant for at least ten years of monthly output, including the worst year.</p>
+<h2 id="where-new-supply-comes-from">Where does new hydro supply for data centers come from?</h2>
+<p>Mostly from dams that already exist. The DOE report shows three sources of growth:</p>
+<ul><li><strong>Upgrades at running plants.</strong> The conventional fleet grew by 2.1 GW from 2010 to 2025, mainly from upgrades and from adding hydropower at non-powered dams and conduits. ORNL counts 33 hydro owners planning to add capacity.</li><li><strong>Powering dams that make no power.</strong> Of the more than 90,000 US dams, DOE says less than 3% produce power. ORNL's 2012 assessment of 54,391 non-powered dams found room for up to 12 GW, about 8 GW of it at just 100 dams. Of the 1.4 GW in the hydro pipeline at the start of 2026, 92% would come from retrofitting non-powered dams.</li><li><strong>Relicensing.</strong> At the end of 2025, 200 hydro and pumped storage projects with 18.5 GW, 18% of US capacity, were in relicensing, with a median process of six years. FERC relicensed 21 plants in 2025, the most since 2005. A new license is the natural moment to plan new turbines or a new buyer.</li></ul>
+<p>Pumped storage has its own pipeline, 68 projects totaling 59 GW in FERC permitting, but those add storage, not energy. A contract with a running plant mostly moves output from one customer to another. New megawatts from an upgrade or a newly powered dam are the easiest to sell to a new long-term buyer.</p>
+<h2 id="three-ways-to-connect">Three ways a data center draws on hydro</h2>
+<p>Hydro power for data centers reaches the racks in one of three ways. They differ in who carries the dry-year risk and whether the campus needs a grid connection.</p>
+<ol><li><strong>A contract over the grid.</strong> The data center signs a power purchase agreement and the power flows through the grid. The campus still needs a utility connection and still waits for one. Hydro is matched on paper, so the grid covers dry months at grid prices.</li><li><strong>Co-location at the plant, behind the meter.</strong> The campus sits next to the powerhouse and takes power before it reaches the grid. Grid operators set rules for co-located loads, and a new use of land inside a licensed project boundary needs FERC approval. See <a href="/guides/behind-the-meter-data-centers">behind-the-meter data centers</a> for the trade-offs.</li><li><strong>A direct tie to a site nearby.</strong> The campus sits on buildable land just outside the project boundary, with a dedicated line from the switchyard. The licensed lands stay untouched, and there is room for backup generation.</li></ol>
+<p>The <a href="/guides/data-center-vs-nuclear-power-plant">nuclear version of these options</a> works the same way. The difference is the seasonal shape: a reactor runs flat for months and a river does not, so backup is part of a hydro design from day one.</p>
+<h2 id="for-plant-owners">What should a dam or hydro plant owner check first?</h2>
+<p>Start with the license and the water, then the land. A data center near a dam buys power around the clock for years, so check:</p>
+<ul><li><strong>License terms and dates.</strong> An original FERC license runs up to 50 years and a new license 30 to 50 years. The notice of intent to relicense is due at least five years before expiry, and FERC must approve changes to the use of project lands.</li><li><strong>Flows and minimum flow rules.</strong> Licenses carry mandatory conditions, such as state water quality certification under the Clean Water Act and fish passage. Minimum releases and bypassed-reach flows set how much water can reach your turbines, hour by hour.</li><li><strong>How much output is free to sell.</strong> List what contracts, federal allocations and grid obligations already claim. A plant sold out for years is not a fit unless an upgrade adds capacity.</li><li><strong>Land near the switchyard.</strong> Flat, buildable acres within reach of the plant, ideally outside the project boundary and the floodplain.</li><li><strong>A plan for dry years.</strong> Who supplies power when the river is low, and who pays for it.</li></ul>
+<p>How other energy owners sell to data centers is covered in our guide to <a href="/guides/data-center-power-companies">data center power companies</a>.</p>
+<aside class="callout"><p>This guide is general information, not legal advice. Have your licensing counsel review any change to project lands, flows or power sales.</p></aside>
+<section class="product-fit" id="product-fit"><h2>Where Accretion Compute fits</h2>
+<p>Hydro is one of the firm energy sources we build next to. Accretion Compute builds AI data centers next to firm energy of any kind: hydro, nuclear, geothermal, natural gas, landfill gas, or wind and solar with storage. At a hydro plant we take power through a direct tie to the plant next door, behind the meter, with backup designed in, and deliver capacity in factory-built compute modules of about 1 MW, so a site can start with a few megawatts and grow. The owner keeps the plant and the environmental credits it holds today, puts in no capital, and gets lease income for the land plus a long-term buyer for its power. A site needs about 5 acres plus 1.2 acres per MW. Send a site through <a href="/submit-a-site">Submit a site</a> for a free site sizing by email. It is an estimate, not an offer, with no cost and no obligation.</p>
+<p class="fit-head">Good fit if</p><ul class="fits"><li>You own a storage dam or hydro plant with output free to sell, or an upgrade that could add some</li><li>There is flat, buildable land near the switchyard, outside the project boundary</li><li>You want a long-term, around-the-clock buyer without building anything yourself</li></ul>
+<p class="fit-head">Probably not a fit if</p><ul class="not-a-fit"><li>All of your output is committed for years ahead, or your hydro is a federal allocation you cannot resell</li><li>Your plant is run-of-river with long low-flow seasons and no room for backup generation</li><li>You only want to sell power over the grid; a utility power purchase agreement fits better</li></ul>
+<p class="cta-row"><a class="cta-button" href="/submit-a-site?utm_source=seo&amp;utm_medium=organic&amp;utm_campaign=hydroelectric-data-centers&amp;utm_content=product_section">Submit a site</a></p></section>
+<section class="faq" id="faq"><h2>Frequently asked questions</h2>
+<h3>Can hydropower run a data center around the clock?</h3><p>A storage dam can come close, because its reservoir lets the operator run when the load needs it. A run-of-river plant cannot by itself, because its output follows the river. Dry years hit both: ORNL found the median US hydro plant ran at a 34.2% capacity factor from 2023 to 2025. Most hydroelectric data centers pair hydro with stored water, the grid or on-site backup.</p>
+<h3>Does water power data centers?</h3><p>Yes, in two ways. Hydropower makes the electricity for many data centers, mostly through contracts over the grid and sometimes from a plant next door. Some cooling designs also use water, which is a separate question. Hydro made about 5.6% of US utility-scale electricity in 2025.</p>
+<h3>Why do data centers want hydroelectric power?</h3><p>Because a storage dam is both steady and free of emissions while it runs. An AI campus needs power every hour for years, and many buyers want power with no carbon dioxide from burning fuel. The catch is that most hydro output is already sold, so new supply comes from upgrades, newly powered dams and relicensing.</p>
+<h3>How much hydropower does the US have?</h3><p>The Department of Energy's 2026 Hydropower Market Report counts over 2,200 conventional hydro plants with over 80 GW, plus 41 pumped storage plants with 22.23 GW. Hydro made about 5.6% of US utility-scale electricity in 2025, and about half of conventional capacity is in Washington, California and Oregon.</p>
+<h3>Can a data center be built at an existing dam?</h3><p>Yes, if the dam has output free to sell and buildable land nearby. Building on a licensed plant's project lands needs FERC approval, so a campus often sits just outside the boundary on a direct tie from the switchyard. The license's flow conditions set how much power you can count on. A dam that makes no power today needs turbines and a license first.</p>
+</section>
+<section class="sources"><h2>Sources</h2><ul><li><a href="https://www.eia.gov/energyexplained/hydropower/" rel="noopener" target="_blank">U.S. Energy Information Administration, Hydropower explained (checked 2026-11-15)</a></li><li><a href="https://www.eia.gov/energyexplained/hydropower/where-hydropower-is-generated.php" rel="noopener" target="_blank">U.S. Energy Information Administration, Hydropower explained: Where hydropower is generated (2025 data; checked 2026-11-15)</a></li><li><a href="https://www.eia.gov/todayinenergy/detail.php?id=67444" rel="noopener" target="_blank">U.S. Energy Information Administration, Today in Energy: Hydropower generation expected to recover despite snow drought in the West, April 14, 2026 (checked 2026-11-15)</a></li><li><a href="https://www.energy.gov/cmei/water/articles/energy-department-releases-2026-us-hydropower-market-report-showing-steady" rel="noopener" target="_blank">U.S. Department of Energy, Energy Department Releases 2026 U.S. Hydropower Market Report, Showing Steady Industry Growth, September 18, 2026 (report by Oak Ridge National Laboratory; checked 2026-11-15)</a></li><li><a href="https://www.ornl.gov/wp-content/uploads/2026/11/25-G01631-Hydro-Mkt-Rpt-Aug26.pdf" rel="noopener" target="_blank">Oak Ridge National Laboratory, Tracking the Power of Water: The US Hydropower Market Report, key findings, August 2026 (checked 2026-11-15)</a></li><li><a href="https://www.osti.gov/biblio/1039957" rel="noopener" target="_blank">Oak Ridge National Laboratory, Hadjerioua, Wei and Kao, An Assessment of Energy Potential at Non-Powered Dams in the United States, April 2012 (via OSTI; checked 2026-11-15)</a></li><li><a href="https://www.energy.gov/eere/water/types-hydropower-plants" rel="noopener" target="_blank">U.S. Department of Energy, Water Power Technologies Office, Types of Hydropower Plants, last updated March 5, 2026 (checked 2026-11-15)</a></li><li><a href="https://www.ferc.gov/sites/default/files/2020-05/hydro-guide.pdf" rel="noopener" target="_blank">Federal Energy Regulatory Commission, Hydropower Licensing: Get Involved, a guide for the public (checked 2026-11-15)</a></li><li><a href="https://www.eia.gov/todayinenergy/detail.php?id=11651" rel="noopener" target="_blank">U.S. Energy Information Administration, Today in Energy: Federal Power Marketing Administrations operate across much of the United States, June 12, 2013 (checked 2026-11-15)</a></li><li><a href="https://www.nlr.gov/news/detail/program/2026/in-alaska-a-data-center-inside-a-power-plant-inside-a-microgrid" rel="noopener" target="_blank">National Laboratory of the Rockies (DOE national lab, formerly NREL), In Alaska, a Data Center Inside a Power Plant, Inside a Microgrid, March 5, 2026 (checked 2026-11-15)</a></li><li><a href="https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai" rel="noopener" target="_blank">International Energy Agency, Energy and AI: Energy demand from AI (April 2025; checked 2026-11-15)</a></li></ul></section>
+<nav class="keep-reading" aria-label="Keep reading"><h2>Keep reading</h2><ul><li><a href="/guides/how-are-data-centers-powered">How data centers are powered</a></li><li><a href="/guides/behind-the-meter-data-centers">Behind-the-meter data centers explained</a></li><li><a href="/guides/data-center-vs-nuclear-power-plant">Data center vs nuclear power plant</a></li><li><a href="/submit-a-site">Submit a site for a free sizing</a></li></ul></nav>
+</article>
+  </div>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://accretioncompute.com/guides/hydroelectric-data-centers#article", "image": "https://accretioncompute.com/assets/og/hydroelectric-data-centers.png", "headline": "Hydroelectric Data Centers: Which Kinds of Hydro Can Run AI", "description": "A hydroelectric data center needs power every hour. How storage dams, run-of-river and pumped storage differ, and what a dam owner should check first.", "datePublished": "2026-11-15", "dateModified": "2026-11-15", "author": {"@type": "Organization", "name": "Accretion Compute team", "url": "https://accretioncompute.com/about"}, "publisher": {"@type": "Organization", "name": "Accretion Compute", "url": "https://accretioncompute.com/", "logo": {"@type": "ImageObject", "url": "https://accretioncompute.com/icon-512.png"}}, "mainEntityOfPage": "https://accretioncompute.com/guides/hydroelectric-data-centers"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://accretioncompute.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://accretioncompute.com/guides"}, {"@type": "ListItem", "position": 3, "name": "Hydroelectric Data Centers: Which Kinds of Hydro Can Run AI", "item": "https://accretioncompute.com/guides/hydroelectric-data-centers"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can hydropower run a data center around the clock?", "acceptedAnswer": {"@type": "Answer", "text": "A storage dam can come close, because its reservoir lets the operator run when the load needs it. A run-of-river plant cannot by itself, because its output follows the river. Dry years hit both: ORNL found the median US hydro plant ran at a 34.2% capacity factor from 2023 to 2025. Most hydroelectric data centers pair hydro with stored water, the grid or on-site backup."}}, {"@type": "Question", "name": "Does water power data centers?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, in two ways. Hydropower makes the electricity for many data centers, mostly through contracts over the grid and sometimes from a plant next door. Some cooling designs also use water, which is a separate question. Hydro made about 5.6% of US utility-scale electricity in 2025."}}, {"@type": "Question", "name": "Why do data centers want hydroelectric power?", "acceptedAnswer": {"@type": "Answer", "text": "Because a storage dam is both steady and free of emissions while it runs. An AI campus needs power every hour for years, and many buyers want power with no carbon dioxide from burning fuel. The catch is that most hydro output is already sold, so new supply comes from upgrades, newly powered dams and relicensing."}}, {"@type": "Question", "name": "How much hydropower does the US have?", "acceptedAnswer": {"@type": "Answer", "text": "The Department of Energy's 2026 Hydropower Market Report counts over 2,200 conventional hydro plants with over 80 GW, plus 41 pumped storage plants with 22.23 GW. Hydro made about 5.6% of US utility-scale electricity in 2025, and about half of conventional capacity is in Washington, California and Oregon."}}, {"@type": "Question", "name": "Can a data center be built at an existing dam?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if the dam has output free to sell and buildable land nearby. Building on a licensed plant's project lands needs FERC approval, so a campus often sits just outside the boundary on a direct tie from the switchyard. The license's flow conditions set how much power you can count on. A dam that makes no power today needs turbines and a license first."}}]}]}</script>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-in">
+      <div class="foot-brand">
+        <img class="for-light" src="../assets/logos/accretion-compute-horizontal-black.svg" alt="Accretion Compute" width="1430" height="300">
+        <img class="for-dark" src="../assets/logos/accretion-compute-horizontal-white.svg" alt="Accretion Compute" width="1430" height="300">
+        <p>AI compute, built at the source of energy.</p>
+      </div>
+      <nav class="foot-nav" aria-label="Footer">
+        <div>
+          <h2>Company</h2>
+          <a href="../about">About</a>
+          <a href="../partners">Partners</a>
+          <a href="../contact">Contact</a>
+          <a href="https://www.linkedin.com/company/accretion-compute" rel="noopener">LinkedIn</a>
+          <a href="https://www.crunchbase.com/organization/accretion-compute" rel="noopener">Crunchbase</a>
+        </div>
+        <div>
+          <h2>Platform</h2>
+          <a href="../capacity">Capacity</a>
+          <a href="../energy">Energy</a>
+          <a href="../sites">Site selection</a>
+          <a href="../guides">Guides</a>
+        </div>
+        <div>
+          <h2>More</h2>
+          <a href="https://protonminingco.com/" rel="noopener">Proton Mining</a>
+          <a href="../privacy">Privacy</a>
+        </div>
+      </nav>
+    </div>
+    <p class="foot-legal">&copy; 2026 Accretion Compute LLC.</p>
+  </footer>
+</body>
+</html>

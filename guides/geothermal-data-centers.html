@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <script>/* the old github.io copy forwards to the same page on the real domain */(function(){var l=location;if(/\.github\.io$/.test(l.hostname)){var p=l.pathname.replace(/^\/accretion-compute-site\/?/,"").replace(/\.html$/,"").replace(/^index$/,"");l.replace("https://accretioncompute.com/"+p+l.search+l.hash)}})()</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Geothermal Data Center Power: What Works Now | Accretion</title>
+  <meta name="description" content="Can a geothermal data center run today? Where hydrothermal plants are, when DOE expects enhanced geothermal, and why geothermal cooling is separate.">
+  <link rel="canonical" href="https://accretioncompute.com/guides/geothermal-data-centers">
+  <meta name="theme-color" content="#050506">
+  
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Accretion Compute">
+  <meta property="og:title" content="Geothermal Data Centers: What Runs Today and What Comes Next">
+  <meta property="og:description" content="Can a geothermal data center run today? Where hydrothermal plants are, when DOE expects enhanced geothermal, and why geothermal cooling is separate.">
+  <meta property="og:url" content="https://accretioncompute.com/guides/geothermal-data-centers">
+  <meta property="og:image" content="https://accretioncompute.com/assets/og/geothermal-data-centers.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Michroma&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@125,100..300&display=block">
+  <script>(function(){var t;try{t=localStorage.getItem("ac-theme")}catch(e){}t=t==="light"?"light":"dark";var d=document.documentElement;d.setAttribute("data-theme",t);d.classList.add("js");var m=document.querySelector("meta[name=theme-color]");if(m)m.content=t==="dark"?"#050506":"#ffffff"})()</script>
+  <link rel="stylesheet" href="../styles.css?v=eeadaafe">
+  <script src="../site.js?v=eeadaafe" defer></script>
+</head>
+<body class="page-geothermal-data-centers">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="bar" data-bar>
+    <div class="bar-in">
+      <a class="bar-mark" href="../" aria-label="Accretion Compute home">
+        <img class="for-light" src="../assets/logos/accretion-compute-wordmark-black.svg" alt="" width="1320" height="122">
+        <img class="for-dark" src="../assets/logos/accretion-compute-wordmark-white.svg" alt="" width="1320" height="122">
+      </a>
+      <div class="mode" role="group" aria-label="Color theme">
+        <button type="button" data-theme-set="light" aria-label="White theme" aria-pressed="false"><i></i></button>
+        <button type="button" data-theme-set="dark" aria-label="Black theme" aria-pressed="true"><i></i></button>
+      </div>
+      <button class="bar-toggle" type="button" aria-expanded="false" aria-controls="nav" data-nav-toggle>
+        <span class="sr">Menu</span><i></i><i></i>
+      </button>
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="../capacity">Capacity</a>
+        <a href="../energy">Energy</a>
+        <a href="../sites">Site selection</a>
+        <a href="../partners">Partners</a>
+        <a href="../site-model">Site model</a>
+        <a href="../about">About</a>
+        <a href="../guides" aria-current="page">Guides</a>
+        <a class="nav-cta" href="../contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+<section class="pagehead guidehead dark">
+  <div class="pagehead-disk"><svg viewBox="-500 -500 1000 1000" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="dk-glow">
+      <stop offset="0" stop-color="currentColor" stop-opacity="0.22"/>
+      <stop offset="0.18" stop-color="currentColor" stop-opacity="0.08"/>
+      <stop offset="0.5" stop-color="currentColor" stop-opacity="0.025"/>
+      <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="dk-h" x1="0" x2="1">
+      <stop offset="0" stop-color="currentColor" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="currentColor"/>
+      <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="dk-v" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="currentColor" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="currentColor"/>
+      <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <circle r="500" fill="url(#dk-glow)"/>
+  <g transform="rotate(-8) scale(1 0.26)" fill="none" stroke="currentColor">
+    <circle class="spin" r="470" stroke-opacity="0.07" stroke-width="3" stroke-dasharray="2 22"/>
+    <circle class="spin rev" r="400" stroke-opacity="0.12" stroke-width="2" stroke-dasharray="120 60 8 60"/>
+    <circle class="spin fast" r="330" stroke-opacity="0.16" stroke-width="2.5" stroke-dasharray="3 14"/>
+    <circle class="spin" r="265" stroke-opacity="0.22" stroke-width="2" stroke-dasharray="180 40 20 40"/>
+    <circle class="spin rev fast" r="205" stroke-opacity="0.3" stroke-width="3" stroke-dasharray="2 9"/>
+    <circle class="spin fast" r="150" stroke-opacity="0.38" stroke-width="2" stroke-dasharray="90 30"/>
+    <circle r="470" stroke-opacity="0.05"/>
+    <circle r="330" stroke-opacity="0.07"/>
+    <circle r="205" stroke-opacity="0.1"/>
+  </g>
+  <g class="pulse">
+    <rect x="-150" y="-0.8" width="300" height="1.6" fill="url(#dk-h)" opacity="0.9"/>
+    <rect x="-0.8" y="-46" width="1.6" height="92" fill="url(#dk-v)" opacity="0.8"/>
+    <circle r="9" fill="currentColor" opacity="0.2"/>
+    <circle r="3.2" fill="currentColor"/>
+  </g>
+</svg></div>
+  <div class="wrap">
+    <p class="crumbs"><a href="../">Home</a> / <a href="../guides">Guides</a> / Geothermal data centers</p>
+    <p class="eyebrow">Power</p>
+    <h1>Geothermal Data Centers: What Runs Today and What Comes Next</h1>
+    <p class="lede">For geothermal plant owners, western landowners and AI tenants following the news: what geothermal can power now, what DOE says is coming, and why geothermal cooling is a different thing. General information, not legal advice.</p>
+    <p class="meta-row">Updated <time datetime="2026-11-15">November 15, 2026</time> · By <a href="/about">Accretion Compute team</a> · 6 min read</p>
+  </div>
+</section>
+
+<section class="band tight guide-band">
+  <div class="wrap">
+<article class="seo-guide" data-page-type="guide">
+
+
+<section class="quick-answer" id="quick-answer"><p class="label">Quick answer</p><p>A geothermal data center can run on a conventional hydrothermal plant today. These plants run around the clock, but they sit in seven western states and made about 0.4% of US electricity in 2025. Enhanced geothermal could work in far more places; DOE targets commercial liftoff by 2030. Geothermal cooling is separate: it cools, but generates no power.</p></section>
+<nav class="toc" aria-label="On this page"><p class="label">On this page</p><ol><li><a href="#what-works-today">What works today</a></li><li><a href="#how-steady">How steady it is</a></li><li><a href="#enhanced-geothermal">Enhanced geothermal</a></li><li><a href="#geothermal-cooling">Geothermal cooling</a></li><li><a href="#permits-and-timing">Permits and timing</a></li><li><a href="#for-owners">For owners and landholders</a></li><li><a href="#product-fit">Where Accretion fits</a></li><li><a href="#faq">FAQ</a></li></ol></nav>
+<p>News about geothermal energy for data centers mixes two stories. One is about power: a plant that turns underground heat into electricity day and night. The other is about cooling: pipes in the ground that soak up a building's heat. Only the first can run a data center.</p>
+<p>This guide separates them and dates each claim, using figures from the U.S. Energy Information Administration, the Department of Energy and its national labs, and the Bureau of Land Management. No developer, buyer or private forecast is used. For every other energy source, see <a href="/guides/how-are-data-centers-powered">how data centers are powered</a>.</p>
+<h2 id="what-works-today">What can power a geothermal data center today?</h2>
+<p>Today, only a conventional hydrothermal plant can. These plants tap natural reservoirs of hot water or steam, and the US has made electricity from them for more than six decades. They are firm: they run day and night, in any weather, with no fuel to buy.</p>
+<p>The catch is geography. EIA counts geothermal power plants in seven states: California, Nevada, Utah, Hawaii, Oregon, Idaho and New Mexico. In 2025 they made about 16 billion kWh, about 0.4% of US utility-scale generation. California and Nevada together made over 93% of it.</p>
+<p>DOE's March 2024 Liftoff report counts 93 plants with about 3.7 GW of capacity, and puts the conventional resource at about 40 GW, of which only about 9 GW has been found. Finding more takes drilling, which DOE says often accounts for more than 50% of a project's cost.</p>
+<p>Every running plant already feeds the grid, so a geothermal powered data center needs output that is free to sell, an expansion of an existing field, or a new plant.</p>
+<h2 id="how-steady">How steady is geothermal power?</h2>
+<p>Steady, but not always as steady as the headline figure. DOE says geothermal plants generally run at a capacity factor of about 90%, enough to serve a load like AI training that runs around the clock.</p>
+<p>EIA's measured fleet average is lower: over 65% in 2025, against 91% for nuclear. It divides what every plant produced by what it is rated to produce, old plants included.</p>
+<p>The gap matters to a buyer. DOE's Liftoff report notes that about half of US geothermal plants are more than 30 years old, that output at some fields was revised down after operation began, and that a reservoir's heat decays as it is used.</p>
+<p>So ask for the plant's own output history, year by year, before treating its megawatts as firm. For the other always-on source, see <a href="/guides/data-center-vs-nuclear-power-plant">data center vs nuclear power plant</a>.</p>
+<h2 id="enhanced-geothermal">What is enhanced geothermal, and when will it be ready?</h2>
+<p>Enhanced geothermal systems (EGS) make their own reservoir. Developers drill into hot, dry rock, typically 4,500 to 12,000 feet down, and open fractures so water can circulate and carry heat back up. The first US commercial pilot, 3.5 MW in northern Nevada, came online in May 2023.</p>
+<p>DOE has put dates on what comes next:</p>
+<ul><li><strong>Enhanced Geothermal Shot (September 2022).</strong> Cut the cost of EGS power by 90%, to $45 per MWh, by 2035.</li><li><strong>Pathways to Commercial Liftoff (March 2024).</strong> Commercial liftoff by 2030, through about 2 to 5 GW across 4 to 6 states at a national average of $60 to $70 per MWh. Then 90 GW or more of next-generation geothermal by 2050, and over 300 GW under some assumptions.</li><li><strong>GeoVision (2019).</strong> Up to 60 GW of geothermal electricity by 2050, about 8.5% of US generation.</li></ul>
+<p>Utah FORGE, DOE's field lab near Milford, Utah, led by the University of Utah, drilled two wells between 2020 and 2024 and created a reservoir from scratch in hot granitic rock. In August 2026 it began an extended circulation test, the long-run proof lenders and buyers want.</p>
+<p>Closed-loop, or advanced, geothermal keeps fluid inside sealed wellbores, so no fracturing is needed, but DOE describes planned wells 5 miles deep or more with hundreds of miles of horizontal length. It rates closed-loop readiness at about 6, against about 7 for EGS.</p>
+<p>The honest reading: EGS is real and moving, but very little of it is online. A data center that needs power in the next few years cannot plan on it; one planned for the 2030s should follow the demonstrations.</p>
+<h2 id="geothermal-cooling">Is geothermal cooling for data centers the same thing?</h2>
+<p>No. Geothermal cooling moves heat and makes no electricity. A ground-source (geothermal) heat pump circulates fluid through buried pipes and uses the earth as a heat sink. DOE notes that the ground about 30 feet down stays between about 50°F and 59°F all year, and that these systems can be installed in all climates.</p>
+<p>For a data center, that means lower cooling energy, not a power supply. DOE notes that data centers can have megawatt-scale cooling demands, and it has funded research on cold underground thermal energy storage: chilled water is injected underground when power is cheap and drawn back at peak hours. A study led by the National Laboratory of the Rockies modeled 1 GW data centers in Virginia and Arizona from January 2025 to July 2026 and found the approach cost-effective at industrial scale.</p>
+<p>Direct use is a third thing: hot water from shallow reservoirs piped to buildings or greenhouses. A data center needs to shed heat, so it gains little. For cooling designs, see <a href="/guides/data-center-cooling-systems">data center cooling systems</a>.</p>
+<div class="table-wrap"><table class="compare-table"><caption>Geothermal options for a data center, now and later (public sources, checked 2026-11-15)</caption><thead><tr><th scope="col">Geothermal option</th><th scope="col">Firm or not</th><th scope="col">Where it works</th><th scope="col">Ready now or later</th><th scope="col">What a data center gets</th></tr></thead><tbody><tr><th scope="row">Conventional hydrothermal plant</th><td>Firm; about 90% per DOE, over 65% fleet average per EIA (2025)</td><td>Seven states in the West, Hawaii included; mostly federal land</td><td>Now; a new plant takes 7 to 10 years on public land</td><td>Electricity from the plant next door, if output is free</td></tr><tr><th scope="row">Enhanced geothermal (EGS)</th><td>Firm by design; long-run output still being proven</td><td>Hot rock 4,500 to 12,000 feet down, across far more of the country</td><td>Later: pilots now, DOE targets liftoff by 2030</td><td>A possible supply for campuses planned in the 2030s</td></tr><tr><th scope="row">Closed-loop (advanced) geothermal</th><td>Firm by design; not yet shown at commercial scale</td><td>Wherever rock is hot enough at depth; wells of 5 miles or more</td><td>Later: readiness about 6 in DOE's 2024 report</td><td>Nothing to contract yet</td></tr><tr><th scope="row">Ground-source cooling</th><td>Not a power source</td><td>All climates</td><td>Now for buildings; cold storage for data centers in DOE research</td><td>Lower cooling energy and peak demand, no electricity</td></tr><tr><th scope="row">Direct-use heat</th><td>Not a power source; supplies heat</td><td>Shallow hot water, mostly in the West</td><td>Now</td><td>Little: a data center needs to shed heat</td></tr></tbody></table></div>
+<h2 id="permits-and-timing">How long does a geothermal plant take to permit and build?</h2>
+<p>Typically 7 to 10 years for a project on public land, by DOE's 2024 count, and most US geothermal projects sit on federally managed land. Exploration, drilling to confirm the resource, and the plant with its power lines each need separate approval and environmental review when ground is disturbed.</p>
+<p>The Bureau of Land Management handles geothermal leasing on about 245 million acres of public land. In December 2025 testimony to Congress, it reported 569 geothermal leases and 51 power plants on them, in Nevada, California, Utah and New Mexico, with about 2,600 MW of gross capacity. In fiscal 2025 it leased almost 327,000 acres in six western states.</p>
+<p>Some steps are getting faster. BLM testified that Interior is using emergency permitting procedures for geothermal, and on April 28, 2026 it approved a categorical exclusion for exploration projects disturbing up to 10 acres, which skips a full environmental review. DOE estimated that administrative changes could cut permitting on public lands by up to three years. Bills in Congress would go further; check their status.</p>
+<aside class="callout"><p>This is general information, not legal advice. Leasing and permitting rules differ on federal, state and private land. Check with the agencies involved and your own counsel.</p></aside>
+<h2 id="for-owners">What should a geothermal plant owner or landholder weigh?</h2>
+<p>A data center next door is a buyer that wants power every hour for years. Before talking terms, settle these points:</p>
+<ul><li><strong>Spare output.</strong> What do existing power purchase agreements claim, and for how long? DOE's 2024 report put recent geothermal contracts at between $70 and $100 per MWh, the benchmark a new buyer will be held against.</li><li><strong>Land near the plant.</strong> A campus needs flat, buildable acres near the switchyard, clear of well pads, pipelines and lease terms that limit surface use.</li><li><strong>Transmission.</strong> A direct tie to a campus next door avoids long new lines. DOE expects the first next-generation projects near existing fields, where the rock is mapped and transmission exists.</li><li><strong>Reservoir decline.</strong> Ask for the field's flow, temperature and output history and the plan for keeping output up. The reservoir has to hold up for a lease of several years.</li><li><strong>Water.</strong> Most geothermal water is reinjected. DOE puts consumption for conventional and EGS plants at 0.3 to 0.73 gallons per kWh, often from non-fresh sources. The data center's own cooling adds to that unless it is air-cooled.</li><li><strong>Who owns what.</strong> Decide who builds the tie line, the substation and the backup supply, and what happens when the plant is down for maintenance.</li></ul>
+<p>Owners of dams face many of the same questions; see <a href="/guides/hydroelectric-data-centers">hydroelectric data centers</a>.</p>
+<section class="product-fit" id="product-fit"><h2>Where Accretion Compute fits</h2>
+<p>Geothermal is one of the firm energy sources we build next to. Accretion Compute builds AI data centers next to firm energy of any kind: geothermal, hydro, nuclear, natural gas, landfill gas, or wind and solar with storage. At a plant we take power through a direct tie to the plant next door, behind the meter, and deliver capacity in factory-built compute modules of about 1 MW, so a site can start with a few megawatts and grow. The owner keeps the plant and the environmental credits it holds today, puts in no capital, and gets lease income for the land plus a long-term buyer for its power. A site needs about 5 acres plus 1.2 acres per MW. Send a site through <a href="/submit-a-site">Submit a site</a> for a free site sizing by email; it is an estimate, not an offer. AI tenants lease capacity priced per kW per month, with energy billed separately; if you need capacity live today, existing colocation or cloud fits better.</p>
+<p class="fit-head">Good fit if</p><ul class="fits"><li>You own or operate a geothermal plant, or a hydro or nuclear plant, with buildable land near the switchyard</li><li>Some of your output is free to sell, or work on the field could add some</li><li>You hold land next to a producing geothermal field and want lease income without putting in capital</li></ul>
+<p class="fit-head">Probably not a fit if</p><ul class="not-a-fit"><li>All of your plant's output is committed under existing contracts for years ahead</li><li>Your project is still exploring or permitting; we build only next to firm energy that is producing and can be contracted</li><li>You want a buyer for heat or ground-source cooling rather than electricity</li></ul>
+<p class="cta-row"><a class="cta-button" href="/submit-a-site?utm_source=seo&amp;utm_medium=organic&amp;utm_campaign=geothermal-data-centers&amp;utm_content=product_section">Submit a site</a></p></section>
+<section class="faq" id="faq"><h2>Frequently asked questions</h2>
+<h3>Can geothermal power data centers?</h3><p>Yes, where a plant exists. A conventional hydrothermal plant runs around the clock and can feed a data center through a grid contract or a direct tie next door. The limits are location, since US plants sit in seven western states, and supply, since running plants already sell their output. Enhanced geothermal could widen the map from about 2030.</p>
+<h3>Can data centers use geothermal cooling?</h3><p>Yes, as a cooling aid, not a power source. Ground-source systems use the steady temperature underground, about 50°F to 59°F at 30 feet according to DOE, to absorb heat. A DOE-funded study of storing chilled water underground found it a cost-effective way to cut a data center's peak cooling demand. Electricity still has to come from elsewhere.</p>
+<h3>Is geothermal energy available everywhere in the US?</h3><p>Heat is everywhere underground, but usable geothermal power is not, yet. Conventional plants need natural reservoirs of hot water, and EIA counts plants in only seven states. DOE estimates about 5.5 TW of next-generation potential nationwide, including hundreds of gigawatts in the East, but reaching it takes enhanced or closed-loop systems still being proven.</p>
+<h3>How long does it take to build a geothermal power plant?</h3><p>Usually 7 to 10 years for a project on public land, according to DOE's 2024 Liftoff report, with separate permits for exploration, drilling and the plant itself. BLM approved a faster review for exploration projects up to 10 acres in April 2026, and DOE estimated administrative changes could save up to three years.</p>
+<h3>Is geothermal power firm like nuclear?</h3><p>In kind, yes: both run around the clock and neither depends on the weather. In measured output, nuclear is steadier. EIA puts the 2025 capacity factor at 91% for nuclear and over 65% for geothermal, though DOE says geothermal plants generally run at about 90%. Judge any one geothermal plant on its own output history.</p>
+</section>
+<section class="sources"><h2>Sources</h2><ul><li><a href="https://www.eia.gov/energyexplained/geothermal/use-of-geothermal-energy.php" rel="noopener" target="_blank">U.S. Energy Information Administration, Geothermal explained: Use of geothermal energy (2025 data from the February 2026 Electric Power Monthly; checked 2026-11-15)</a></li><li><a href="https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_6_07_b" rel="noopener" target="_blank">U.S. Energy Information Administration, Electric Power Monthly, Table 6.07.B, Capacity factors for utility scale generators primarily using non-fossil fuels (release of October 23, 2026; checked 2026-11-15)</a></li><li><a href="https://www.energy.gov/hgeo/geothermal/geothermal-and-data-centers" rel="noopener" target="_blank">U.S. Department of Energy, Office of Geothermal, Geothermal and Data Centers (last updated October 27, 2026; checked 2026-11-15)</a></li><li><a href="https://www.energy.gov/hgeo/geothermal/office-geothermal-project-spotlight-reducing-data-center-peak-cooling-demand-and" rel="noopener" target="_blank">U.S. Department of Energy, Office of Geothermal, Project spotlight: Reducing data center peak cooling demand and energy costs with underground thermal energy storage (last updated October 27, 2026; checked 2026-11-15)</a></li><li><a href="https://apps.openei.org/GeoCLUSTER/assets/pdfs/DOE%20Report%202024_Pathways%20to%20Commercial%20liftoff.pdf" rel="noopener" target="_blank">U.S. Department of Energy, Pathways to Commercial Liftoff: Next-Generation Geothermal Power (March 2024; DOE report, copy hosted on OpenEI; checked 2026-11-15)</a></li><li><a href="https://www.energy.gov/articles/doe-launches-new-energy-earthshot-slash-cost-geothermal-power" rel="noopener" target="_blank">U.S. Department of Energy, DOE launches new Energy Earthshot to slash the cost of geothermal power, September 8, 2022 (checked 2026-11-15)</a></li><li><a href="https://www.energy.gov/hgeo/geothermal/geothermal-basics" rel="noopener" target="_blank">U.S. Department of Energy, Office of Geothermal, Geothermal basics (last updated September 3, 2026; checked 2026-11-15)</a></li><li><a href="https://www.energy.gov/hgeo/geothermal/geovision" rel="noopener" target="_blank">U.S. Department of Energy, GeoVision: Harnessing the Heat Beneath Our Feet (2019; page last updated August 10, 2026; checked 2026-11-15)</a></li><li><a href="https://www.energy.gov/hgeo/geothermal/geothermal-everywhere" rel="noopener" target="_blank">U.S. Department of Energy, Office of Geothermal, Geothermal Everywhere (last updated September 21, 2026; checked 2026-11-15)</a></li><li><a href="https://www.energy.gov/hgeo/geothermal/forge" rel="noopener" target="_blank">U.S. Department of Energy, Office of Geothermal, FORGE (last updated September 2, 2026; checked 2026-11-15)</a></li><li><a href="https://www.energy.gov/hgeo/geothermal/geothermal-heat-pumps" rel="noopener" target="_blank">U.S. Department of Energy, Office of Geothermal, Geothermal heat pumps (last updated July 15, 2026; checked 2026-11-15)</a></li><li><a href="https://www.blm.gov/sites/default/files/docs/2025-12/BLM_Testimony_12-16-25_HNR_EMR_Legislative_Hearing.pdf" rel="noopener" target="_blank">Bureau of Land Management, Statement of the Nevada State Director to the House Natural Resources Subcommittee on Energy and Mineral Resources, December 16, 2025 (checked 2026-11-15)</a></li><li><a href="https://www.blm.gov/press-release/blm-takes-steps-accelerate-geothermal-energy-development" rel="noopener" target="_blank">Bureau of Land Management, BLM takes steps to accelerate geothermal energy development, April 28, 2026 (checked 2026-11-15)</a></li><li><a href="https://www.blm.gov/programs/energy-and-minerals/renewable-energy/geothermal-energy" rel="noopener" target="_blank">Bureau of Land Management, Geothermal energy program page (checked 2026-11-15)</a></li></ul></section>
+<nav class="keep-reading" aria-label="Keep reading"><h2>Keep reading</h2><ul><li><a href="/guides/data-center-power-companies">The companies that power data centers</a></li><li><a href="/guides/behind-the-meter-data-centers">Behind-the-meter data centers explained</a></li><li><a href="/guides/data-center-vs-nuclear-power-plant">Data center vs nuclear power plant</a></li><li><a href="/submit-a-site">Submit a site for a free sizing</a></li></ul></nav>
+</article>
+  </div>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://accretioncompute.com/guides/geothermal-data-centers#article", "image": "https://accretioncompute.com/assets/og/geothermal-data-centers.png", "headline": "Geothermal Data Centers: What Runs Today and What Comes Next", "description": "Can a geothermal data center run today? Where hydrothermal plants are, when DOE expects enhanced geothermal, and why geothermal cooling is separate.", "datePublished": "2026-11-15", "dateModified": "2026-11-15", "author": {"@type": "Organization", "name": "Accretion Compute team", "url": "https://accretioncompute.com/about"}, "publisher": {"@type": "Organization", "name": "Accretion Compute", "url": "https://accretioncompute.com/", "logo": {"@type": "ImageObject", "url": "https://accretioncompute.com/icon-512.png"}}, "mainEntityOfPage": "https://accretioncompute.com/guides/geothermal-data-centers"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://accretioncompute.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://accretioncompute.com/guides"}, {"@type": "ListItem", "position": 3, "name": "Geothermal Data Centers: What Runs Today and What Comes Next", "item": "https://accretioncompute.com/guides/geothermal-data-centers"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can geothermal power data centers?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, where a plant exists. A conventional hydrothermal plant runs around the clock and can feed a data center through a grid contract or a direct tie next door. The limits are location, since US plants sit in seven western states, and supply, since running plants already sell their output. Enhanced geothermal could widen the map from about 2030."}}, {"@type": "Question", "name": "Can data centers use geothermal cooling?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, as a cooling aid, not a power source. Ground-source systems use the steady temperature underground, about 50°F to 59°F at 30 feet according to DOE, to absorb heat. A DOE-funded study of storing chilled water underground found it a cost-effective way to cut a data center's peak cooling demand. Electricity still has to come from elsewhere."}}, {"@type": "Question", "name": "Is geothermal energy available everywhere in the US?", "acceptedAnswer": {"@type": "Answer", "text": "Heat is everywhere underground, but usable geothermal power is not, yet. Conventional plants need natural reservoirs of hot water, and EIA counts plants in only seven states. DOE estimates about 5.5 TW of next-generation potential nationwide, including hundreds of gigawatts in the East, but reaching it takes enhanced or closed-loop systems still being proven."}}, {"@type": "Question", "name": "How long does it take to build a geothermal power plant?", "acceptedAnswer": {"@type": "Answer", "text": "Usually 7 to 10 years for a project on public land, according to DOE's 2024 Liftoff report, with separate permits for exploration, drilling and the plant itself. BLM approved a faster review for exploration projects up to 10 acres in April 2026, and DOE estimated administrative changes could save up to three years."}}, {"@type": "Question", "name": "Is geothermal power firm like nuclear?", "acceptedAnswer": {"@type": "Answer", "text": "In kind, yes: both run around the clock and neither depends on the weather. In measured output, nuclear is steadier. EIA puts the 2025 capacity factor at 91% for nuclear and over 65% for geothermal, though DOE says geothermal plants generally run at about 90%. Judge any one geothermal plant on its own output history."}}]}]}</script>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-in">
+      <div class="foot-brand">
+        <img class="for-light" src="../assets/logos/accretion-compute-horizontal-black.svg" alt="Accretion Compute" width="1430" height="300">
+        <img class="for-dark" src="../assets/logos/accretion-compute-horizontal-white.svg" alt="Accretion Compute" width="1430" height="300">
+        <p>AI compute, built at the source of energy.</p>
+      </div>
+      <nav class="foot-nav" aria-label="Footer">
+        <div>
+          <h2>Company</h2>
+          <a href="../about">About</a>
+          <a href="../partners">Partners</a>
+          <a href="../contact">Contact</a>
+          <a href="https://www.linkedin.com/company/accretion-compute" rel="noopener">LinkedIn</a>
+          <a href="https://www.crunchbase.com/organization/accretion-compute" rel="noopener">Crunchbase</a>
+        </div>
+        <div>
+          <h2>Platform</h2>
+          <a href="../capacity">Capacity</a>
+          <a href="../energy">Energy</a>
+          <a href="../sites">Site selection</a>
+          <a href="../guides">Guides</a>
+        </div>
+        <div>
+          <h2>More</h2>
+          <a href="https://protonminingco.com/" rel="noopener">Proton Mining</a>
+          <a href="../privacy">Privacy</a>
+        </div>
+      </nav>
+    </div>
+    <p class="foot-legal">&copy; 2026 Accretion Compute LLC.</p>
+  </footer>
+</body>
+</html>
