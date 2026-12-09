@@ -16,6 +16,8 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const layout = readFileSync(join(root, 'src/layout.html'), 'utf8');
 const NAV = ['capacity', 'energy', 'sites', 'partners', 'model', 'about', 'guides', 'contact'];
 
+// Share images get their own content stamp so X/LinkedIn re-fetch a changed picture (their caches key on the URL).
+const ogStamp = (p) => { try { return `${p}?v=${createHash('sha256').update(readFileSync(p)).digest('hex').slice(0, 8)}`; } catch { return p; } };
 // Cache-busting stamp: changes whenever the stylesheet or script changes.
 const version = createHash('sha256')
   .update(readFileSync(join(root, 'styles.css')))
@@ -89,7 +91,7 @@ for (const [dir, prefix] of sources) for (const file of readdirSync(join(root, d
     .replaceAll('{{canonical}}', canonical)
     .replaceAll('{{id}}', id)
     .replaceAll('{{version}}', version)
-    .replaceAll('{{ogImage}}', meta.ogImage || 'assets/og-image.png')
+    .replaceAll('{{ogImage}}', ogStamp(meta.ogImage || 'assets/og-image.png'))
     .replaceAll('{{ogType}}', prefix === 'guides/' ? 'article' : 'website')
     .replace('{{robots}}', meta.noindex ? '<meta name="robots" content="noindex">' : '');
   for (const n of NAV) html = html.replace(`{{nav:${n}}}`, meta.nav === n ? ' aria-current="page"' : '');
