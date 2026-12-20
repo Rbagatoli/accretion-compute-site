@@ -8,43 +8,44 @@
   --xa-glow: drop-shadow(0 0 1.6px rgba(255, 255, 255, .55)) drop-shadow(0 0 7px rgba(255, 255, 255, .16));
   --xa-hot: drop-shadow(0 0 3px rgba(255, 255, 255, .95)) drop-shadow(0 0 12px rgba(255, 255, 255, .45));
 }
-/* White look (the section turns white when the site is in its light theme): an ink engraving on paper.
+/* White look (whenever the section shows white: a plain section in the black theme, or a .dark one in the white theme; job 58):
+   an ink engraving on paper.
    Crisp graphite lines, paper-white bodies, dark beams with a soft grey halo, no grey washes. */
-[data-theme="light"] .xa {
+:is([data-theme="light"] .xa.dark, [data-theme="dark"] .xa:not(.dark)) {
   --xa-fill: #f3f4f5; --xa-ground: rgba(11, 12, 14, .035);
   --xa-glow: none;
   --xa-hot: drop-shadow(0 0 2.5px rgba(11, 12, 14, .32));
 }
-[data-theme="light"] .xa .v3-space { display: none; }
-[data-theme="light"] .xa-lit .m { stroke: rgba(var(--aura), .82); }
-[data-theme="light"] .xa-lit .h { stroke: rgba(var(--aura), .5); }
-[data-theme="light"] .xa-lit .pipe { stroke: rgba(var(--aura), .68); }
-[data-theme="light"] .xa-lit .pipe2 { stroke: rgba(var(--aura), .44); }
-[data-theme="light"] .xa-quiet .k { stroke: rgba(var(--aura), .66); }
-[data-theme="light"] .xa-quiet .m { stroke: rgba(var(--aura), .48); }
-[data-theme="light"] .xa-quiet .h { stroke: rgba(var(--aura), .26); }
-[data-theme="light"] .xa-quiet .hol { stroke: rgba(var(--aura), .5); }
-[data-theme="light"] .xa-quiet :is(.pipe, .pipe2) { stroke: rgba(var(--aura), .4); }
-[data-theme="light"] .xa-quiet .fl-w { fill: rgba(var(--aura), .03); }
-[data-theme="light"] .xa-ghost .m { stroke: rgba(var(--aura), .62); }
-[data-theme="light"] .xa-ghost .h { stroke: rgba(var(--aura), .36); }
-[data-theme="light"] .xa-riser.you { stroke: rgba(var(--aura), .5); }
-[data-theme="light"] .xa-riser.we { stroke: rgba(var(--aura), .78); }
+:is([data-theme="light"] .xa.dark, [data-theme="dark"] .xa:not(.dark)) .v3-space { display: none; }
+:is([data-theme="light"] .xa.dark, [data-theme="dark"] .xa:not(.dark)) .xa-lit .m { stroke: rgba(var(--aura), .82); }
+:is([data-theme="light"] .xa.dark, [data-theme="dark"] .xa:not(.dark)) .xa-lit .h { stroke: rgba(var(--aura), .5); }
+:is([data-theme="light"] .xa.dark, [data-theme="dark"] .xa:not(.dark)) .xa-lit .pipe { stroke: rgba(var(--aura), .68); }
+:is([data-theme="light"] .xa.dark, [data-theme="dark"] .xa:not(.dark)) .xa-lit .pipe2 { stroke: rgba(var(--aura), .44); }
+:is([data-theme="light"] .xa.dark, [data-theme="dark"] .xa:not(.dark)) .xa-quiet .k { stroke: rgba(var(--aura), .66); }
+:is([data-theme="light"] .xa.dark, [data-theme="dark"] .xa:not(.dark)) .xa-quiet .m { stroke: rgba(var(--aura), .48); }
+:is([data-theme="light"] .xa.dark, [data-theme="dark"] .xa:not(.dark)) .xa-quiet .h { stroke: rgba(var(--aura), .26); }
+:is([data-theme="light"] .xa.dark, [data-theme="dark"] .xa:not(.dark)) .xa-quiet .hol { stroke: rgba(var(--aura), .5); }
+:is([data-theme="light"] .xa.dark, [data-theme="dark"] .xa:not(.dark)) .xa-quiet :is(.pipe, .pipe2) { stroke: rgba(var(--aura), .4); }
+:is([data-theme="light"] .xa.dark, [data-theme="dark"] .xa:not(.dark)) .xa-quiet .fl-w { fill: rgba(var(--aura), .03); }
+:is([data-theme="light"] .xa.dark, [data-theme="dark"] .xa:not(.dark)) .xa-ghost .m { stroke: rgba(var(--aura), .62); }
+:is([data-theme="light"] .xa.dark, [data-theme="dark"] .xa:not(.dark)) .xa-ghost .h { stroke: rgba(var(--aura), .36); }
+:is([data-theme="light"] .xa.dark, [data-theme="dark"] .xa:not(.dark)) .xa-riser.you { stroke: rgba(var(--aura), .5); }
+:is([data-theme="light"] .xa.dark, [data-theme="dark"] .xa:not(.dark)) .xa-riser.we { stroke: rgba(var(--aura), .78); }
 /* the split: one crisp ink rule with a tight shadow under it, no haze */
-[data-theme="light"] .xa-split-haze { display: none; }
-[data-theme="light"] .xa-split-line { filter: drop-shadow(0 1px 1px rgba(11, 12, 14, .2)); }
-[data-theme="light"] .xa-node { stroke: var(--bg); stroke-width: 1.5px; filter: drop-shadow(0 0 2px rgba(11, 12, 14, .35)); }
-[data-theme="light"] .xa-bracket.we { filter: none; stroke-width: 1.6px; }
-[data-theme="light"] .xa-bracket.you { stroke: rgba(var(--aura), .5); }
+:is([data-theme="light"] .xa.dark, [data-theme="dark"] .xa:not(.dark)) .xa-split-haze { display: none; }
+:is([data-theme="light"] .xa.dark, [data-theme="dark"] .xa:not(.dark)) .xa-split-line { filter: drop-shadow(0 1px 1px rgba(11, 12, 14, .2)); }
+:is([data-theme="light"] .xa.dark, [data-theme="dark"] .xa:not(.dark)) .xa-node { stroke: var(--bg); stroke-width: 1.5px; filter: drop-shadow(0 0 2px rgba(11, 12, 14, .35)); }
+:is([data-theme="light"] .xa.dark, [data-theme="dark"] .xa:not(.dark)) .xa-bracket.we { filter: none; stroke-width: 1.6px; }
+:is([data-theme="light"] .xa.dark, [data-theme="dark"] .xa:not(.dark)) .xa-bracket.you { stroke: rgba(var(--aura), .5); }
 /* the beams: an ink head with a soft grey halo and an ink tail */
-[data-theme="light"] .xa-beam-halo { opacity: .42; }
-[data-theme="light"] .xa-beam-tail { filter: none; }
-[data-theme="light"] .xa-beam-head { filter: drop-shadow(0 0 3px rgba(11, 12, 14, .4)); }
+:is([data-theme="light"] .xa.dark, [data-theme="dark"] .xa:not(.dark)) .xa-beam-halo { opacity: .42; }
+:is([data-theme="light"] .xa.dark, [data-theme="dark"] .xa:not(.dark)) .xa-beam-tail { filter: none; }
+:is([data-theme="light"] .xa.dark, [data-theme="dark"] .xa:not(.dark)) .xa-beam-head { filter: drop-shadow(0 0 3px rgba(11, 12, 14, .4)); }
 /* labels and controls: no white-glow text shadows or blurred bars on paper */
-[data-theme="light"] .xa-tag.we .xa-tt { text-shadow: none; }
-[data-theme="light"] .xa-levels [role="tab"]::before { box-shadow: none; }
-[data-theme="light"] .xa .v3-seg [aria-selected="true"] { box-shadow: 0 8px 18px -10px rgba(11, 12, 14, .55); }
-[data-theme="light"] .xa .v3-link::after { box-shadow: none; }
+:is([data-theme="light"] .xa.dark, [data-theme="dark"] .xa:not(.dark)) .xa-tag.we .xa-tt { text-shadow: none; }
+:is([data-theme="light"] .xa.dark, [data-theme="dark"] .xa:not(.dark)) .xa-levels [role="tab"]::before { box-shadow: none; }
+:is([data-theme="light"] .xa.dark, [data-theme="dark"] .xa:not(.dark)) .v3-seg [aria-selected="true"] { box-shadow: 0 8px 18px -10px rgba(11, 12, 14, .55); }
+:is([data-theme="light"] .xa.dark, [data-theme="dark"] .xa:not(.dark)) .v3-link::after { box-shadow: none; }
 
 /* no transitions while the theme flips, so every colour changes at once */
 .xa.xa-theming, .xa.xa-theming *, .xa.xa-theming *::before, .xa.xa-theming *::after { transition: none !important; }
@@ -243,3 +244,5 @@ html:not(.js) .xa-level + .xa-level { padding-top: 22px; border-top: 1px solid v
   .xa-lit .fw { animation: none; }
 }
 @media (prefers-reduced-motion: reduce) { .xa .v3-in { animation: none; } }
+/* black look in the white theme (the section is plain since job 58): the same faint starfield as in the black theme */
+[data-theme="light"] .xa:not(.dark) .v3-space::before { opacity: .55; }

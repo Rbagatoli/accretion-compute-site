@@ -1,0 +1,37 @@
+/* The site's curved fade between a black and a white section, as real elements (job 58). Set up by seam.js; the declarations of the
+   two pieces are styles.css's .seam-top.seam-on::after and [data-seam].seam-on::before, copied unchanged. Colours: .sb-* / .sa-* there. */
+.sx-top, .sx-low { position: relative; }
+.sx-low { isolation: isolate; }
+/* room for the fade: the upper section runs on under its content, the lower one starts its content a little lower */
+.sx-top.sx-on { padding-bottom: calc(clamp(80px, 11vw, 144px) + var(--seam-extra, 0px)); }
+.sx-low.sx-on { padding-top: calc(var(--sa-down) * .45); }
+.v3.sx-low.sx-on { padding-top: max(var(--v3-pad), calc(var(--sa-down) * .45)); }
+.sx-b, .sx-a { display: none; position: absolute; left: 0; right: 0; pointer-events: none; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+.sx-on > .sx-b, .sx-on > .sx-a { display: block; }
+/* the lower section's colour, rising into the upper one under the curve */
+.sx-b { bottom: 0; height: var(--sb-up); z-index: 1; background: var(--sb-col);
+  -webkit-mask-size: 100% var(--sb-total); mask-size: 100% var(--sb-total);
+  -webkit-mask-image: var(--sb-mask); mask-image: var(--sb-mask); -webkit-mask-position: 0 0; mask-position: 0 0;
+  -webkit-mask-composite: source-over, source-in; mask-composite: add, intersect; }
+/* the upper section's colour, fading out into the lower one */
+.sx-a { top: 0; height: var(--sa-down); z-index: -2; background: var(--sa-col);
+  -webkit-mask-size: 100% var(--sa-total); mask-size: 100% var(--sa-total);
+  -webkit-mask-image: var(--sa-mask); mask-image: var(--sa-mask); -webkit-mask-position: 0 calc(-1 * var(--sa-up)); mask-position: 0 calc(-1 * var(--sa-up));
+  -webkit-mask-composite: source-in; mask-composite: intersect; }
+
+/* Standalone or cluster: the map paints its own colour edge to edge, so its fade sits on the map, under the widgets */
+.cx > .sx-a { z-index: 1; }
+.cx.sx-low.sx-on { padding-top: 0; }
+@media (min-width: 900px) {
+  .cx.sx-low.sx-on .cx-ui { padding-top: max(clamp(96px, 9vw, 132px), calc(var(--sa-down) * .45)); }
+  .cx.sx-low.sx-on .cx-tools { top: max(clamp(96px, 9vw, 132px), calc(var(--sa-down) * .45)); }
+}
+@media (max-width: 899.98px) {
+  .cx.sx-low.sx-on { padding-top: max(clamp(72px, 16vw, 104px), calc(var(--sa-down) * .45)); }
+}
+
+/* Blocks inside a fade: the thin horizon line (meant for black-to-black) gives way to the fade, and the corner marks of the
+   graph-paper blocks move out of it, just past the content. */
+.sx-low > .v3-horizon { display: none; }
+.v2-marks.sx-top.sx-on::after { bottom: calc(var(--sb-up) + 28px); }
+.v2-marks.sx-low.sx-on::after { top: max(28px, calc(var(--sa-down) * .45 - 40px)); }
