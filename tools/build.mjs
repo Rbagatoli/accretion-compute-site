@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const layout = readFileSync(join(root, 'src/layout.html'), 'utf8');
-const NAV = ['capacity', 'energy', 'sites', 'partners', 'model', 'about', 'guides', 'contact'];
+const NAV = ['hiw', 'capacity', 'energy', 'sites', 'partners', 'model', 'about', 'guides', 'contact'];
 
 // Share images get their own content stamp so X/LinkedIn re-fetch a changed picture (their caches key on the URL).
 const ogStamp = (p) => { try { return `${p}?v=${createHash('sha256').update(readFileSync(p)).digest('hex').slice(0, 8)}`; } catch { return p; } };
