@@ -28,6 +28,13 @@ const version = createHash('sha256')
   .update(readFileSync(join(root, 'assets/sizer/three.js')))
   .digest('hex').slice(0, 8);
 
+// Per-file stamp for files only some pages load (the home blocks, the How it works page): {{hash:assets/blocks/x.js}} in a page
+// becomes that file's own content hash, so a change to it re-fetches it without touching every other page.
+const fileHash = new Map();
+const hashOf = (rel) => {
+  if (!fileHash.has(rel)) fileHash.set(rel, createHash('sha256').update(readFileSync(join(root, rel))).digest('hex').slice(0, 8));
+  return fileHash.get(rel);
+};
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const SITE = 'https://accretioncompute.com';
 // visible text of an HTML snippet: tags dropped, entities decoded, spaces collapsed
@@ -91,6 +98,7 @@ for (const [dir, prefix] of sources) for (const file of readdirSync(join(root, d
     .replaceAll('{{canonical}}', canonical)
     .replaceAll('{{id}}', id)
     .replaceAll('{{version}}', version)
+    .replace(/\{\{hash:([^}]+)\}\}/g, (_, rel) => hashOf(rel))
     .replaceAll('{{ogImage}}', ogStamp(meta.ogImage || 'assets/og-image.png'))
     .replaceAll('{{ogType}}', prefix === 'guides/' ? 'article' : 'website')
     .replace('{{robots}}', meta.noindex ? '<meta name="robots" content="noindex">' : '');

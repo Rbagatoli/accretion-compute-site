@@ -1,0 +1,150 @@
+<!-- How it works D: the "More" sheet of chapter 01. Generated from the round-1 A drawers (_v4r1/src/sections/_hiwA4-01-energy.html);
+     every drawer is one tab, its content kept word for word. Widgets are driven by v4/hiw-D.js. -->
+<dialog class="hD-sheet" id="sh-energy" aria-labelledby="sh-energy-h">
+  <div class="hD-sheet-in" data-v3-tabs>
+    <header class="hD-sheet-head">
+      <div><p class="v3-eyebrow"><b>01</b> Energy</p><h2 class="hD-sheet-t" id="sh-energy-h">Energy, in detail</h2></div>
+      <button type="button" class="hD-x" data-hd-close aria-label="Close the detail sheet"><i aria-hidden="true"></i></button>
+    </header>
+    <div class="v3-tabbar hD-sheet-tabs">
+      <div class="v3-tabs" role="tablist" aria-label="Energy: details">
+        <button type="button" role="tab" id="t-energy-types" aria-controls="energy-types" aria-selected="true">How each connects</button>
+        <button type="button" role="tab" id="t-energy-chain" aria-controls="energy-chain" aria-selected="false">What it changes</button>
+        <button type="button" role="tab" id="t-energy-meter" aria-controls="energy-meter" aria-selected="false">Meter and conditioning</button>
+      </div>
+    </div>
+    <div class="hD-sheet-body">
+      <section role="tabpanel" id="energy-types" aria-labelledby="t-energy-types" class="hD-pane">
+        <header class="hD-pane-head"><h3 class="hD-pane-h">How each energy connects</h3><p class="hD-pane-sub">6 types</p></header>
+        <div class="hD-pane-in">
+          <div class="hA-tabs" data-v3-tabs>
+            <div class="v3-tabbar">
+              <div class="v3-tabs" role="tablist" aria-label="Energy type">
+                <button type="button" role="tab" id="hA-en-gas" aria-controls="hA-en-p1" aria-selected="true"><b>01</b>Pipeline and field gas</button>
+                <button type="button" role="tab" id="hA-en-lfg" aria-controls="hA-en-p2" aria-selected="false"><b>02</b>Landfill and biogas</button>
+                <button type="button" role="tab" id="hA-en-hydro" aria-controls="hA-en-p3" aria-selected="false"><b>03</b>Hydro</button>
+                <button type="button" role="tab" id="hA-en-nuc" aria-controls="hA-en-p4" aria-selected="false"><b>04</b>Nuclear, geothermal</button>
+                <button type="button" role="tab" id="hA-en-ws" aria-controls="hA-en-p5" aria-selected="false"><b>05</b>Wind and solar, stored</button>
+                <button type="button" role="tab" id="hA-en-grid" aria-controls="hA-en-p6" aria-selected="false"><b>06</b>Firm grid</button>
+              </div>
+            </div>
+            <div role="tabpanel" id="hA-en-p1" aria-labelledby="hA-en-gas" class="hA-pane">
+              <figure class="h4-pic" data-h4-acd="oilfield" data-flows="source-pad" role="img" aria-label="Line drawing: pump jacks on their well pads, a gathering line to a gas skid and the meter, then our pad with engines and AI modules."><figcaption>Wells · gathering line · meter · our pad</figcaption></figure>
+              <div>
+                <h3 class="v3-h3">Pipeline and field gas</h3>
+                <p class="v3-p">A metered tap on a pipeline, or gas from a producer's gathering system before the processing plant, with a second supply path in the design. Many producers feed a pipeline, so supply does not hang on one well.</p>
+                <ul class="hA-list">
+                  <li><b>About 9,000 Btu/kWh</b> heat rate, modern lean-burn engines</li>
+                  <li><b>Gas flared today</b> can earn instead, where supply is steady and can be contracted for years</li>
+                  <li><b>Engines already standing</b> at a site can be put to work</li>
+                </ul>
+              </div>
+            </div>
+            <div role="tabpanel" id="hA-en-p2" aria-labelledby="hA-en-lfg" class="hA-pane" hidden>
+              <figure class="h4-pic" data-h4-acd="landfill-site" data-flows="source-pad" role="img" aria-label="Line drawing: a landfill mound with gas wells, the header and flare, and a line to our pad beside it."><figcaption>Wellfield · header · flare · our pad</figcaption></figure>
+              <div>
+                <h3 class="v3-h3">Landfill and biogas</h3>
+                <p class="v3-p">We tie into the header near the flare. The landfill keeps its wellfield, its flare, its reporting and its Title V duties.</p>
+                <ul class="hA-list">
+                  <li><b>Siloxane and H<sub>2</sub>S</b> come out; engines are rated for landfill gas</li>
+                  <li><b>About 11,000 Btu/kWh</b>, inside the US EPA LMOP range of 10,600-11,700</li>
+                  <li><b>Credits</b> the landfill holds today stay with it</li>
+                </ul>
+              </div>
+            </div>
+            <div role="tabpanel" id="hA-en-p3" aria-labelledby="hA-en-hydro" class="hA-pane" hidden>
+              <figure class="h4-pic" data-h4-acd="hydro" data-flows="source-pad" role="img" aria-label="Line drawing: a dam with its spillway and powerhouse, and the plant connection running to our pad below."><figcaption>Dam · powerhouse · plant connection · our pad</figcaption></figure>
+              <div>
+                <h3 class="v3-h3">Hydro</h3>
+                <p class="v3-p">We buy a firm block from the plant next door through its own connection where possible; the plant keeps the rest for its market.</p>
+                <ul class="hA-list">
+                  <li><b>No engines,</b> no conditioning, no engine air permit</li>
+                  <li><b>A plant agreement</b> sized to what the plant reliably delivers</li>
+                  <li><b>Usually a transformer</b> at the plant connection</li>
+                </ul>
+              </div>
+            </div>
+            <div role="tabpanel" id="hA-en-p4" aria-labelledby="hA-en-nuc" class="hA-pane" hidden>
+              <figure class="h4-pic" data-h4-acd="plant" data-flows="source-pad" role="img" aria-label="Line drawing: a thermal plant with its stacks and cooling tower, and a firm block of power running from its own connection to our pad."><figcaption>24/7 · steady output · the plant's own connection · our pad</figcaption></figure>
+              <div>
+                <h3 class="v3-h3">Nuclear and geothermal</h3>
+                <p class="v3-p">Nuclear runs at steady output; geothermal turns heat from the ground into power around the clock. Beside either, the site takes a firm block.</p>
+                <ul class="hA-list">
+                  <li><b>No engines,</b> no conditioning, no engine air permit</li>
+                  <li><b>A plant agreement</b> sized to what the plant reliably delivers</li>
+                  <li><b>Same modules,</b> liquid cooling and fiber as every site</li>
+                </ul>
+              </div>
+            </div>
+            <div role="tabpanel" id="hA-en-p5" aria-labelledby="hA-en-ws" class="hA-pane" hidden>
+              <figure class="h4-pic" data-h4-acd="windsolar" data-flows="source-pad" role="img" aria-label="Line drawing: wind turbines and solar rows with storage, feeding our pad."><figcaption>Wind · solar · storage · our pad</figcaption></figure>
+              <div>
+                <h3 class="v3-h3">Wind and solar, with storage</h3>
+                <p class="v3-p">Wind and solar count only when paired with storage or a backup supply, so the site keeps running when the wind drops or the sun sets.</p>
+                <ul class="hA-list">
+                  <li><b>Storage or backup</b> sized so the supply stays firm</li>
+                  <li><b>Backup engines,</b> where used, are N+1 with their own air permit</li>
+                  <li><b>A plant agreement</b> and usually a transformer</li>
+                </ul>
+              </div>
+            </div>
+            <div role="tabpanel" id="hA-en-p6" aria-labelledby="hA-en-grid" class="hA-pane" hidden>
+              <figure class="h4-pic" data-h4-acd="grid" data-flows="source-pad" role="img" aria-label="Line drawing: transmission towers into a substation, a pad-mount connection and our pad."><figcaption>Line · substation · pad-mount · our pad</figcaption></figure>
+              <div>
+                <h3 class="v3-h3">Firm grid power</h3>
+                <p class="v3-p">Where a utility has firm power to spare, the grid can be the main source: at a substation with room, or beside a standby or peaking plant, as one steady around-the-clock customer.</p>
+                <ul class="hA-list">
+                  <li><b>A pad-mount transformer,</b> NEC 705, IEEE 1547-2018 and the utility's study</li>
+                  <li><b>Interruptible service</b> still needs backup on site</li>
+                  <li><b>Weighed per site</b> on cost, firmness and speed; a tie can bring a queue</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <p class="v3-fine hA-after">Industrial and brownfield sites often already have a substation, a gas tap, water, roads and heavy-use zoning; reusing them shortens the build. A source that is short-lived or can be cut off rules a site out.</p></div>
+      </section>
+      <section role="tabpanel" id="energy-chain" aria-labelledby="t-energy-chain" class="hD-pane" hidden>
+        <header class="hD-pane-head"><h3 class="hD-pane-h">What each energy changes in the chain</h3><p class="hD-pane-sub">12 steps × 6 types</p></header>
+        <div class="hD-pane-in">
+          <div class="hA-scroll">
+            <table class="hA-matrix">
+              <caption class="v3-fine">Gas sites add conditioning, N+1 engines, a battery and an air permit. Plant-power and grid sites drop the engines and add a plant or interconnection agreement, usually with a transformer. Every site keeps the same modules, cooling and fiber.</caption>
+              <thead><tr><th scope="col">Step</th><th scope="col">Pipeline, field gas</th><th scope="col">Landfill, biogas</th><th scope="col">Hydro</th><th scope="col">Nuclear, geothermal</th><th scope="col">Wind, solar, storage</th><th scope="col">Firm grid</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Energy in</th><td>Pipeline or gathering line</td><td>Landfill header</td><td>Hydro plant</td><td>Nuclear or geothermal plant</td><td>Wind, solar, storage</td><td>Substation</td></tr>
+                <tr><th scope="row">Meter</th><td class="y">Used</td><td class="y">Used</td><td class="y">Used</td><td class="y">Used</td><td class="y">Used</td><td class="y">Used</td></tr>
+                <tr><th scope="row">Conditioning</th><td class="y">Used</td><td class="y">Used</td><td class="x">Not used</td><td class="x">Not used</td><td class="o">Where needed</td><td class="x">Not used</td></tr>
+                <tr><th scope="row">Engines N+1</th><td class="y">Used</td><td class="y">Used</td><td class="x">Not used</td><td class="x">Not used</td><td class="o">Where needed</td><td class="o">Where needed</td></tr>
+                <tr><th scope="row">Battery</th><td class="y">Used</td><td class="y">Used</td><td class="o">Where needed</td><td class="o">Where needed</td><td class="y">Used</td><td class="o">Where needed</td></tr>
+                <tr><th scope="row">Switchgear</th><td class="y">Used</td><td class="y">Used</td><td class="y">Used</td><td class="y">Used</td><td class="y">Used</td><td class="y">Used</td></tr>
+                <tr><th scope="row">Transformer</th><td class="o">Where needed</td><td class="o">Where needed</td><td class="y">Usually</td><td class="y">Usually</td><td class="y">Usually</td><td class="y">Usually</td></tr>
+                <tr class="same"><th scope="row">Modules, liquid loop, racks, dry coolers, fiber</th><td colspan="6">The same at every site</td></tr>
+              </tbody>
+            </table>
+          </div></div>
+      </section>
+      <section role="tabpanel" id="energy-meter" aria-labelledby="t-energy-meter" class="hD-pane" hidden>
+        <header class="hD-pane-head"><h3 class="hD-pane-h">The meter and the conditioning</h3><p class="hD-pane-sub">steps 01-02 of 10</p></header>
+        <div class="hD-pane-in hA-two">
+          <div>
+            <h3 class="v3-h3">01 · Energy in, metered</h3>
+            <p class="v3-p">Energy reaches the fence from a pipeline, a producer's gathering line, a landfill header or a plant, and is metered at the boundary.</p>
+            <dl class="hA-dl">
+              <dt>Holds</dt><dd>Filter separator, meter run, two pressure regulators, emergency shut-off</dd>
+              <dt>Size</dt><dd>A skid of about 8 × 3 m</dd>
+              <dt>Does</dt><dd>Measures every unit of energy the site takes, for the owner's statement</dd>
+            </dl>
+          </div>
+          <div>
+            <h3 class="v3-h3">02 · Conditioning</h3>
+            <p class="v3-p">Moisture, H<sub>2</sub>S and siloxane come out, so the engines run clean. Gas sites only.</p>
+            <dl class="hA-dl">
+              <dt>Class</dt><dd>One skid: blower, chiller, H<sub>2</sub>S and siloxane vessels</dd>
+              <dt>Upkeep</dt><dd>Media changeouts on a schedule</dd>
+              <dt>Skipped</dt><dd>On plant-power and grid sites</dd>
+            </dl>
+          </div></div>
+      </section>
+    </div>
+  </div>
+</dialog>

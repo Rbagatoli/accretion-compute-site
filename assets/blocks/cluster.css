@@ -1,0 +1,197 @@
+/* Home block 02, Standalone or cluster (job 46): the film's contour map as a full-bleed live 3D stage, with the switch, the panel and the
+   drawers floating over it as glass widgets. Black and white only; every colour follows the section's band (black in the black look,
+   white in the white look), and cluster.js reads the same band colour for the 3D scene. */
+
+.cx {
+  --cx-glass: rgba(7, 8, 10, .58);
+  --cx-glass-hi: rgba(12, 13, 16, .82);
+  --cx-line: rgba(255, 255, 255, .14);
+  --cx-line-2: rgba(255, 255, 255, .26);
+  --cx-shadow: 0 30px 80px -36px rgba(0, 0, 0, .9);
+  --cx-veil: rgba(5, 5, 6, .9);
+  --cx-veil-soft: rgba(5, 5, 6, .55);
+  --cx-ink: 255, 255, 255;
+  --cx-pad-x: var(--gutter);
+  padding: 0; position: relative; overflow: hidden; isolation: isolate;
+}
+[data-theme="light"] .cx {
+  --cx-glass: rgba(255, 255, 255, .64);
+  --cx-glass-hi: rgba(255, 255, 255, .9);
+  --cx-line: rgba(11, 12, 14, .12);
+  --cx-line-2: rgba(11, 12, 14, .22);
+  --cx-shadow: 0 30px 70px -38px rgba(11, 12, 14, .38);
+  --cx-veil: rgba(255, 255, 255, .92);
+  --cx-veil-soft: rgba(255, 255, 255, .6);
+  --cx-ink: 11, 12, 14;
+}
+
+/* ---------- the stage: the map fills the block edge to edge ---------- */
+.cx-stage { position: absolute; inset: 0; z-index: 0; overflow: hidden; background: var(--bg); }
+.cx-gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .9s ease; touch-action: pan-y; cursor: grab; outline: none; }
+.cx.is-gl .cx-gl { opacity: 1; }
+.cx.is-drag .cx-gl { cursor: grabbing; }
+.cx-gl:focus-visible { box-shadow: inset 0 0 0 1px var(--cx-line-2); }
+
+/* the still (no WebGL, a slow phone, or no JavaScript) */
+.cx-still { position: absolute; inset: 0; }
+.cx-still picture, .cx-still img { display: block; width: 100%; height: 100%; }
+.cx-still img { object-fit: cover; object-position: 50% 50%; }
+[data-theme="light"] .cx-still img { filter: invert(1) grayscale(1) contrast(1.08); }
+.cx.is-gl .cx-still { display: none; }
+
+/* soft veils so the type and the widgets always read over the map */
+.cx-veil { position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  background:
+    linear-gradient(180deg, var(--bg) 0, var(--cx-veil-soft) 7%, transparent 22%, transparent 78%, var(--cx-veil-soft) 92%, var(--bg) 100%),
+    linear-gradient(90deg, var(--cx-veil) 0, var(--cx-veil-soft) 30%, transparent 48%),
+    radial-gradient(60% 50% at 18% 20%, var(--cx-veil) 0, var(--cx-veil) 30%, var(--cx-veil-soft) 55%, transparent 78%),
+    radial-gradient(42% 40% at 14% 92%, var(--cx-veil-soft) 0, transparent 70%); }
+
+/* ---------- labels drawn over the 3D scene (placed by cluster.js) ---------- */
+.cx-labels { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.cx-lab { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); will-change: transform; white-space: nowrap; pointer-events: none;
+  font: 400 11px/1 var(--body); letter-spacing: .24em; text-transform: uppercase; color: var(--fg-strong); transition: opacity .35s ease; }
+.cx-lab.off { opacity: 0 !important; }
+.cx-site { pointer-events: auto; touch-action: pan-y; appearance: none; border: 0; background: none; color: inherit; cursor: pointer; padding: 10px 12px; margin: 0;
+  display: grid; justify-items: center; gap: 6px; text-align: center; font: inherit; letter-spacing: inherit; text-transform: inherit; }
+.cx-site b { font-weight: 400; text-shadow: 0 0 10px rgba(var(--cx-ink), .25), 0 1px 10px var(--bg), 0 0 2px var(--bg); }
+.cx-site span { font: 200 22px/1 var(--display); font-stretch: 125%; letter-spacing: .01em; text-transform: none; color: var(--fg-strong); text-shadow: 0 1px 12px var(--bg); }
+.cx-site span small { font: 300 10px/1 var(--body); letter-spacing: .2em; margin-left: 4px; color: var(--fg-dim); }
+.cx-site:focus-visible { outline: 1px solid var(--cx-line-2); outline-offset: 2px; border-radius: 4px; }
+.cx-lab.dim { opacity: .38; }
+.cx-chip { padding: 8px 12px 7px; border: 1px solid var(--cx-line); border-radius: 999px; background: var(--cx-glass); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-size: 10.5px; }
+.cx-pill { padding: 6px 10px 5px; border: 1px solid var(--cx-line); border-radius: 999px; background: var(--cx-glass); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  font: 400 11px/1 var(--body); letter-spacing: .04em; text-transform: none; color: var(--fg); }
+.cx-tag { font-size: 11px; letter-spacing: .24em; color: var(--fg-strong); text-shadow: 0 1px 10px var(--bg), 0 0 2px var(--bg); }
+.cx-tag.dim { color: var(--fg); }
+
+/* ---------- the popup card (hover on desktop, tap on touch) ---------- */
+.cx-pop { position: absolute; left: 0; top: 0; z-index: 7; width: min(340px, calc(100% - 24px)); padding: 20px 22px 18px; pointer-events: auto;
+  background: var(--cx-glass-hi); border: 1px solid var(--cx-line-2); border-radius: 3px; box-shadow: var(--cx-shadow);
+  -webkit-backdrop-filter: blur(18px) saturate(1.05); backdrop-filter: blur(18px) saturate(1.05); color: var(--fg);
+  opacity: 0; transform: translateY(6px); transition: opacity .22s ease, transform .22s ease; }
+.cx-pop.on { opacity: 1; transform: none; }
+.cx-pop:not(.pinned) { pointer-events: none; }   /* a hover card never blocks the map under it */
+.cx-pop[hidden] { display: block; visibility: hidden; }
+.cx-pop-k { margin: 0 0 10px; font: 400 10.5px/1.2 var(--body); letter-spacing: .26em; text-transform: uppercase; color: var(--fg-dim); }
+.cx-pop h3 { margin: 0 0 14px; font: 300 24px/1.12 var(--display); font-stretch: 125%; color: var(--fg-strong); }
+.cx-pop h3 small { font: 300 12px/1 var(--body); letter-spacing: .16em; margin-left: 8px; color: var(--fg-dim); text-transform: uppercase; }
+.cx-pop dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 9px 14px; border-top: 1px solid var(--cx-line); padding-top: 12px; }
+.cx-pop dt { font: 400 10px/1.5 var(--body); letter-spacing: .22em; text-transform: uppercase; color: var(--fg-dim); padding-top: 2px; }
+.cx-pop dd { margin: 0; font: 300 14px/1.45 var(--body); color: var(--fg); }
+.cx-pop-x { position: absolute; right: 8px; top: 8px; width: 32px; height: 32px; border: 0; background: none; color: var(--fg-dim); cursor: pointer; display: none; }
+.cx-pop-x::before, .cx-pop-x::after { content: ""; position: absolute; left: 9px; right: 9px; top: 50%; height: 1px; background: currentColor; transform: rotate(45deg); }
+.cx-pop-x::after { transform: rotate(-45deg); }
+.cx-pop.pinned .cx-pop-x { display: block; }
+
+/* ---------- hint and reset ---------- */
+.cx-tools { position: absolute; z-index: 5; right: var(--cx-pad-x); display: flex; align-items: center; gap: 12px; pointer-events: none; }
+.cx-tools[hidden] { display: none; }
+.cx-hint { margin: 0; padding: 8px 14px 7px; border: 1px solid var(--cx-line); border-radius: 999px; background: var(--cx-glass);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font: 300 12.5px/1.2 var(--body); color: var(--fg); transition: opacity .4s ease; }
+.cx-hint.flash { border-color: var(--cx-line-2); color: var(--fg-strong); }
+.cx-hint:empty { display: none; }
+.cx-reset { pointer-events: auto; appearance: none; cursor: pointer; padding: 8px 14px 7px; border: 1px solid var(--cx-line); border-radius: 999px; background: var(--cx-glass);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: var(--fg-strong); font: 400 10.5px/1.2 var(--body); letter-spacing: .24em; text-transform: uppercase;
+  opacity: 0; transition: opacity .3s ease; }
+.cx-reset.on { opacity: 1; }
+.cx-reset:not(.on) { pointer-events: none; }
+
+/* ---------- glass widgets ---------- */
+.cx-panel, .cx-drawer, .cx-seg { background: var(--cx-glass); border: 1px solid var(--cx-line); box-shadow: var(--cx-shadow);
+  -webkit-backdrop-filter: blur(16px) saturate(1.05); backdrop-filter: blur(16px) saturate(1.05); }
+.cx-seg { border-color: var(--cx-line-2); }
+.cx-panel { padding: 26px 28px 22px; border-radius: 3px; }
+.cx-panel .v3-h3 { font-size: clamp(20px, 1.6vw, 24px); margin-bottom: 18px; max-width: 22ch; }
+.cx-stats { border-top-color: var(--cx-line); }
+.cx-stats > div { gap: 8px; }
+.cx-stats > div + div { border-left-color: var(--cx-line); }
+.cx-stats .v3-num.m { font-size: clamp(30px, 2.5vw, 38px); white-space: nowrap; }
+.cx-k { font: 300 13.5px/1.4 var(--body); color: var(--fg-dim); }
+.cx-drawer { border-radius: 3px; border-top: 1px solid var(--cx-line); }
+.cx .cx-drawer:last-of-type { border-bottom: 1px solid var(--cx-line); }
+.cx-drawer > summary { padding: 16px 20px; font-size: 11.5px; }
+.cx-drawer > .v3-drawer-in { padding: 4px 20px 22px; max-height: min(52vh, 460px); overflow: auto; overscroll-behavior: contain; }
+.cx-why { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+.cx-why li { display: grid; gap: 6px; padding-top: 14px; border-top: 1px solid var(--cx-line); }
+.cx-why b { font: 400 12px/1.3 var(--body); letter-spacing: .2em; text-transform: uppercase; color: var(--fg-strong); }
+.cx-why span { font: 300 15px/1.55 var(--body); color: var(--fg-dim); }
+.cx-cmp { display: grid; }
+.cx-row { display: grid; grid-template-columns: minmax(90px, .55fr) 1fr 1fr; gap: 6px 22px; padding: 12px 0; border-top: 1px solid var(--cx-line); font: 300 14.5px/1.5 var(--body); color: var(--fg-dim); }
+.cx-row:first-child { border-top: 0; }
+.cx-row b { font: 400 11.5px/1.6 var(--body); letter-spacing: .2em; text-transform: uppercase; color: var(--fg-strong); }
+.cx-row-h span { font: 400 11.5px/1.3 var(--body); letter-spacing: .22em; text-transform: uppercase; color: var(--fg-strong); }
+.cx-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px 32px; flex-wrap: wrap; }
+.cx-foot .v3-fine { text-shadow: 0 1px 8px var(--bg); }
+
+/* the no-JavaScript still keeps its own labels */
+.cx-pin { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -130%); z-index: 2; white-space: nowrap;
+  font: 400 11px/1 var(--body); letter-spacing: .22em; text-transform: uppercase; color: var(--fg-strong); text-shadow: 0 1px 8px var(--bg); }
+.cx-pin b { font-weight: 300; letter-spacing: .08em; margin-left: 6px; }
+.cx-pin.hub { transform: translate(-50%, 60%); padding: 7px 11px 6px; border: 1px solid var(--cx-line); border-radius: 999px; background: var(--cx-glass); }
+
+/* ---------- desktop: the map is the whole block; the widgets float over it ---------- */
+@media (min-width: 900px) {
+  .cx { min-height: clamp(780px, 100svh, 1020px); }
+  .cx-ui { position: relative; z-index: 3; pointer-events: none; min-height: inherit; max-width: 1440px;
+    display: grid; grid-template-columns: minmax(0, 700px) minmax(0, 1fr); grid-template-rows: auto auto 1fr auto auto; column-gap: 40px;
+    padding-top: clamp(96px, 9vw, 132px); padding-bottom: 36px; }
+  .cx-ui :is(a, button, summary, details, [role="tab"], .cx-panel, .cx-drawer) { pointer-events: auto; }
+  .cx-head { grid-column: 1; grid-row: 1; margin-bottom: 30px; display: block; }
+  .cx .cx-head h2.v3-title { font-size: clamp(38px, 3.6vw, 56px); max-width: 21ch; }
+  .cx-head .v3-lede { margin-top: 22px; max-width: 40ch; text-shadow: 0 1px 14px var(--bg); }
+  .cx-bar { grid-column: 1; grid-row: 2; }
+  .cx-panel { grid-column: 1; grid-row: 4; align-self: end; width: min(480px, 100%); }
+  .cx-dock { grid-column: 2; grid-row: 4; align-self: end; justify-self: end; width: min(440px, 100%); display: grid; gap: 10px; }
+  .cx-dock .cx-drawer:last-of-type { border-bottom: 1px solid var(--cx-line); }
+  .cx-foot { grid-column: 1 / -1; grid-row: 5; margin-top: 22px; }
+  .cx-tools { top: clamp(96px, 9vw, 132px); }
+}
+
+/* ---------- phone and tablet: head, then the map (switch on top, stats at the bottom), then the drawers ---------- */
+@media (max-width: 899.98px) {
+  .cx { display: grid; grid-template-columns: var(--gutter) minmax(0, 1fr) var(--gutter);
+    grid-template-rows: auto auto minmax(0, auto) auto auto; padding: clamp(72px, 16vw, 104px) 0 40px; }
+  .cx-ui { display: contents; }
+  .cx-head { grid-column: 2; grid-row: 1; margin-bottom: 22px; display: block; }
+  .cx-head .v3-lede { margin-top: 16px; }
+  .cx-stage { position: relative; inset: auto; grid-column: 1 / -1; grid-row: 3; height: clamp(520px, 78svh, 720px); }
+  .cx-veil { background: linear-gradient(180deg, var(--bg) 0, transparent 14%, transparent 70%, var(--cx-veil-soft) 86%, var(--bg) 100%); }
+  .cx-bar { grid-column: 2; grid-row: 3; align-self: start; justify-self: center; z-index: 4; margin-top: 14px; }
+  .cx-seg [role="tab"] { padding: 11px 16px; font-size: 11px; }
+  .cx-panel { grid-column: 2; grid-row: 3; align-self: end; z-index: 4; margin-bottom: 14px; padding: 16px 16px 12px; }
+  .cx-panel .v3-h3 { font-size: 17px; margin-bottom: 10px; max-width: none; }
+  .cx-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--cx-line); }
+  .cx-stats > div, .cx-stats > div + div { display: grid; grid-template-columns: none; gap: 4px; padding: 10px 6px 0 0; border-top: 0; align-items: start; }
+  .cx-stats > div + div { padding-left: 10px; border-left: 1px solid var(--cx-line); }
+  .cx-stats .v3-num.m { font-size: 24px; }
+  .cx-k { font-size: 11.5px; line-height: 1.3; }
+  .cx-dock { grid-column: 2; grid-row: 4; margin-top: 18px; display: grid; gap: 8px; }
+  .cx-foot { grid-column: 2; grid-row: 5; margin-top: 18px; }
+  .cx-drawer > .v3-drawer-in { max-height: none; }
+  .cx-row { grid-template-columns: 1fr 1fr; font-size: 14px; gap: 4px 14px; }
+  .cx-row b { grid-column: 1 / -1; }
+  .cx-row-h span:first-child { display: none; }
+  .cx-drawer > summary small { display: none; }
+  .cx-tools { top: 70px; right: 12px; }
+  .cx-hint { font-size: 11.5px; }
+  .cx-site span { font-size: 17px; }
+  .cx-site { padding: 8px; gap: 4px; }
+  .cx-lab { font-size: 10px; letter-spacing: .2em; }
+  .cx-pin { left: var(--px); top: var(--py); font-size: 9.5px; letter-spacing: .16em; }
+  /* the popup becomes a bottom sheet over the stats */
+  .cx-pop.sheet { transform: translateY(10px); background: var(--bg); box-shadow: 0 -10px 40px -10px rgba(0, 0, 0, .35); }
+  .cx-pop.sheet.on { transform: none; }
+  .cx.has-sheet .cx-panel { opacity: 0; pointer-events: none; transition: opacity .2s; }
+}
+@media (max-width: 899.98px) and (min-width: 600px) { .cx-panel { justify-self: start; width: min(480px, 100%); } }
+
+/* no JavaScript: the still keeps its true shape so the labels sit on their sites */
+html:not(.js) .cx-stage { position: relative; height: auto; aspect-ratio: 2 / 1; }
+html:not(.js) .cx { display: block; min-height: 0; padding-bottom: 40px; }
+html:not(.js) .cx-ui { display: block; padding-top: 40px; }
+html:not(.js) .cx-head { margin-bottom: 24px; }
+html:not(.js) .cx-panel, html:not(.js) .cx-dock, html:not(.js) .cx-foot { margin-top: 16px; }
+@media (max-width: 899.98px) { html:not(.js) .cx-stage { aspect-ratio: 5 / 8; } }
+
+@media (prefers-reduced-motion: reduce) { .cx-gl, .cx-pop, .cx-lab, .cx-hint, .cx-reset { transition: none; } }

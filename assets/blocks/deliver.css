@@ -1,0 +1,245 @@
+/* What we deliver, option A "Exploded section" (v4 round 2, job 37). Scoped to #deliver.xa. Kit: pages/v3/v3.css (not edited).
+   The drawing is built by deliver-A.js as a flat front elevation: each band holds a lit and a quiet copy (.xa-lit / .xa-quiet)
+   that cross-fade over 1 s. Stroke classes: k (main), m (secondary), h (hair detail), fl (opaque fill), hol (the hollow spare),
+   pipe/pipe2 (lines and loops), fw (slow flow along a line), dsh (dashed). */
+
+.xa {
+  --xa-fill: #0b0c0e; --xa-ground: rgba(255, 255, 255, .035);
+  --xa-glow: drop-shadow(0 0 1.6px rgba(255, 255, 255, .55)) drop-shadow(0 0 7px rgba(255, 255, 255, .16));
+  --xa-hot: drop-shadow(0 0 3px rgba(255, 255, 255, .95)) drop-shadow(0 0 12px rgba(255, 255, 255, .45));
+}
+/* White look (the section turns white when the site is in its light theme): an ink engraving on paper.
+   Crisp graphite lines, paper-white bodies, dark beams with a soft grey halo, no grey washes. */
+[data-theme="light"] .xa {
+  --xa-fill: #f3f4f5; --xa-ground: rgba(11, 12, 14, .035);
+  --xa-glow: none;
+  --xa-hot: drop-shadow(0 0 2.5px rgba(11, 12, 14, .32));
+}
+[data-theme="light"] .xa .v3-space { display: none; }
+[data-theme="light"] .xa-lit .m { stroke: rgba(var(--aura), .82); }
+[data-theme="light"] .xa-lit .h { stroke: rgba(var(--aura), .5); }
+[data-theme="light"] .xa-lit .pipe { stroke: rgba(var(--aura), .68); }
+[data-theme="light"] .xa-lit .pipe2 { stroke: rgba(var(--aura), .44); }
+[data-theme="light"] .xa-quiet .k { stroke: rgba(var(--aura), .66); }
+[data-theme="light"] .xa-quiet .m { stroke: rgba(var(--aura), .48); }
+[data-theme="light"] .xa-quiet .h { stroke: rgba(var(--aura), .26); }
+[data-theme="light"] .xa-quiet .hol { stroke: rgba(var(--aura), .5); }
+[data-theme="light"] .xa-quiet :is(.pipe, .pipe2) { stroke: rgba(var(--aura), .4); }
+[data-theme="light"] .xa-quiet .fl-w { fill: rgba(var(--aura), .03); }
+[data-theme="light"] .xa-ghost .m { stroke: rgba(var(--aura), .62); }
+[data-theme="light"] .xa-ghost .h { stroke: rgba(var(--aura), .36); }
+[data-theme="light"] .xa-riser.you { stroke: rgba(var(--aura), .5); }
+[data-theme="light"] .xa-riser.we { stroke: rgba(var(--aura), .78); }
+/* the split: one crisp ink rule with a tight shadow under it, no haze */
+[data-theme="light"] .xa-split-haze { display: none; }
+[data-theme="light"] .xa-split-line { filter: drop-shadow(0 1px 1px rgba(11, 12, 14, .2)); }
+[data-theme="light"] .xa-node { stroke: var(--bg); stroke-width: 1.5px; filter: drop-shadow(0 0 2px rgba(11, 12, 14, .35)); }
+[data-theme="light"] .xa-bracket.we { filter: none; stroke-width: 1.6px; }
+[data-theme="light"] .xa-bracket.you { stroke: rgba(var(--aura), .5); }
+/* the beams: an ink head with a soft grey halo and an ink tail */
+[data-theme="light"] .xa-beam-halo { opacity: .42; }
+[data-theme="light"] .xa-beam-tail { filter: none; }
+[data-theme="light"] .xa-beam-head { filter: drop-shadow(0 0 3px rgba(11, 12, 14, .4)); }
+/* labels and controls: no white-glow text shadows or blurred bars on paper */
+[data-theme="light"] .xa-tag.we .xa-tt { text-shadow: none; }
+[data-theme="light"] .xa-levels [role="tab"]::before { box-shadow: none; }
+[data-theme="light"] .xa .v3-seg [aria-selected="true"] { box-shadow: 0 8px 18px -10px rgba(11, 12, 14, .55); }
+[data-theme="light"] .xa .v3-link::after { box-shadow: none; }
+
+/* no transitions while the theme flips, so every colour changes at once */
+.xa.xa-theming, .xa.xa-theming *, .xa.xa-theming *::before, .xa.xa-theming *::after { transition: none !important; }
+/* without JavaScript there is no drawing: hide its empty stage (the text and the drawer carry everything) */
+html:not(.js) .xa-stage { display: none; }
+/* without JavaScript the level tabs cannot switch: stack all three levels instead of overlapping them */
+html:not(.js) .xa-level { grid-row: auto; }
+html:not(.js) .xa-levels [role="tab"] { color: var(--fg-strong); cursor: default; }
+html:not(.js) .xa-levels [role="tab"]::before { width: 0; }
+html:not(.js) .xa-level + .xa-level { padding-top: 22px; border-top: 1px solid var(--v3-hair); }
+
+/* ---------- head and controls ---------- */
+.v3.xa h2.xa-title { max-width: none; }
+@media (min-width: 600px) { .xa-br { display: block; } }
+.xa-head { margin-bottom: clamp(36px, 4vw, 56px); }
+@media (min-width: 1000px) { .xa-head.split { grid-template-columns: minmax(0, 1fr) auto; } }
+.xa-seg-row { padding-bottom: 10px; }
+
+.xa-aud { display: grid; gap: 28px clamp(40px, 5vw, 80px); align-items: start; }
+@media (min-width: 1000px) {
+  .xa-aud { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+  .xa-level { grid-column: 2; grid-row: 1; }
+}
+
+/* level steps: three in a row, the selected one lit along its top edge */
+.xa-levels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 18px; }
+.xa-levels [role="tab"] {
+  appearance: none; background: none; border: 0; border-top: 1px solid var(--v3-hair-2); cursor: pointer; text-align: left;
+  position: relative; display: grid; gap: 10px; align-content: start; padding: 18px 8px 6px 0;
+  font: 300 16px/1.35 var(--body); letter-spacing: .01em; color: var(--fg-dim); transition: color .35s;
+}
+.xa-levels [role="tab"] b { font: 200 17px/1 var(--display); font-stretch: 125%; letter-spacing: .04em; opacity: .7; }
+.xa-levels [role="tab"]::before {
+  content: ""; position: absolute; left: 0; top: -1px; height: 2px; width: 0; background: var(--fg-strong);
+  box-shadow: 0 0 10px 1px var(--v3-glow); transition: width .6s var(--v3-ease);
+}
+.xa-levels [role="tab"]:hover { color: var(--fg-strong); }
+.xa-levels [role="tab"][aria-selected="true"] { color: var(--fg-strong); }
+.xa-levels [role="tab"][aria-selected="true"] b { opacity: 1; }
+.xa-levels [role="tab"][aria-selected="true"]::before { width: 100%; }
+.xa-levels [role="tab"]:focus-visible { outline: 1px solid var(--fg-strong); outline-offset: 3px; }
+
+.xa-level .v3-p { margin: 0 0 18px; }
+.xa-fig { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 22px; }
+.xa-fig .v3-num { font-size: clamp(44px, 4vw, 60px); white-space: nowrap; }
+.xa-cap { font: 300 15px/1.45 var(--body); color: var(--fg-dim); -webkit-text-fill-color: currentColor; max-width: 24ch; }
+.xa-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: -1px; }
+
+/* ---------- the stage ---------- */
+.xa-stage { position: relative; margin: clamp(40px, 5vw, 64px) 0 0; }
+.xa-art { position: relative; aspect-ratio: var(--xa-ar, 1280 / 780); color: var(--fg-strong); }
+.xa-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; display: block; }
+.xa-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; margin-top: 18px; }
+.xa-links { display: flex; flex-wrap: wrap; gap: 4px 36px; }
+.xa-note { margin: 0; font: 300 13px/1.4 var(--body); color: var(--fg-dim); opacity: .8; }
+.xa-inline { justify-self: start; color: var(--fg-strong); text-decoration: none; border-bottom: 1px solid var(--v3-hair-2); -webkit-text-fill-color: currentColor; }
+.xa-inline:hover { border-color: var(--fg-strong); }
+
+/* strokes: every line keeps its width at any size */
+.xa-svg path, .xa-svg line { vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
+.xa-v path { fill: none; }
+.xa-v .fl { fill: var(--xa-fill); }
+.xa-v .fl-g { fill: url(#xa-ground); stroke: none; }
+.xa-v .fl-w { fill: rgba(var(--aura), .06); stroke: none; }
+.xa-quiet .fl-w { fill: rgba(var(--aura), .025); }
+
+.xa-lit .k { stroke: var(--fg-strong); stroke-width: 1.5px; }
+.xa-lit .k.thick { stroke-width: 2.6px; }
+.xa-lit .m { stroke: rgba(var(--aura), .72); stroke-width: 1.1px; }
+.xa-lit .h { stroke: rgba(var(--aura), .36); stroke-width: .8px; }
+.xa-lit .hol { stroke: var(--fg-strong); stroke-width: 1.2px; stroke-dasharray: 5 4; fill: none; }
+.xa-lit .pipe { stroke: rgba(var(--aura), .55); stroke-width: 1.3px; }
+.xa-lit .pipe2 { stroke: rgba(var(--aura), .32); stroke-width: 1.1px; fill: none; }
+.xa-lit .fw { stroke: var(--fg-strong); stroke-width: 1.8px; stroke-dasharray: 2 14; filter: var(--xa-hot); animation: xa-flow 3.2s linear infinite; }
+.xa-lit .fw.r { animation-direction: reverse; }
+.xa-lit .fw.slow { stroke-dasharray: 2 22; animation-duration: 5.5s; }
+.xa-v .dsh { stroke-dasharray: 3 4; }
+.xa-lit { filter: var(--xa-glow); }
+@keyframes xa-flow { to { stroke-dashoffset: -32; } }
+
+.xa-quiet .k { stroke: rgba(var(--aura), .58); stroke-width: 1px; stroke-dasharray: 5 4; }
+.xa-quiet .k.thick { stroke-width: 1.4px; }
+.xa-quiet .m { stroke: rgba(var(--aura), .38); stroke-width: .8px; stroke-dasharray: 3 3; }
+.xa-quiet .h { stroke: rgba(var(--aura), .17); stroke-width: .7px; }
+.xa-quiet .hol { stroke: rgba(var(--aura), .4); stroke-width: 1px; stroke-dasharray: 3 4; }
+.xa-quiet .pipe, .xa-quiet .pipe2 { stroke: rgba(var(--aura), .3); stroke-width: 1px; stroke-dasharray: 3 4; }
+.xa-quiet .fl { fill: var(--bg); }
+.xa-quiet .fl-g { fill: none; }
+
+/* the two copies of each band cross-fade */
+.xa-v { transition: opacity 1s var(--v3-ease); }
+.xa-band .xa-lit { opacity: 0; }
+.xa-band.is-we .xa-lit { opacity: 1; }
+.xa-band.is-ten .xa-lit { opacity: .5; }
+.xa-band.is-we .xa-quiet, .xa-band.is-ten .xa-quiet { opacity: 0; }
+.xa-ghost { opacity: 0; transition: opacity .8s; }
+.xa-ghost path { fill: none; }
+.xa-ghost .m { stroke: rgba(var(--aura), .55); stroke-width: 1px; }
+.xa-ghost .h { stroke: rgba(var(--aura), .3); stroke-width: .8px; }
+
+/* the riser and its beams */
+.xa-riser { stroke-width: 1px; }
+.xa-riser.you { stroke: rgba(var(--aura), .4); stroke-dasharray: 3 5; }
+.xa-riser.we { stroke: rgba(var(--aura), .6); stroke-width: 1.2px; }
+.xa-beam-tail { filter: drop-shadow(0 0 5px rgba(var(--aura), .9)); }
+.xa-beam-halo { color: var(--fg-strong); }
+.xa-beam-head { fill: var(--fg-strong); filter: var(--xa-hot); }
+
+/* the split */
+.xa-split-line { stroke-width: 2px; filter: var(--xa-hot); }
+.xa-node { fill: var(--fg-strong); filter: var(--xa-hot); }
+.xa-bracket { fill: none; transition: stroke .8s, opacity .8s; }
+.xa-bracket.we { stroke: var(--fg-strong); stroke-width: 1.4px; filter: var(--xa-hot); }
+.xa-bracket.you { stroke: rgba(var(--aura), .4); stroke-width: 1px; stroke-dasharray: 4 4; }
+
+/* labels (HTML over the drawing, so they stay 13 px or more at any size) */
+.xa-labs { position: absolute; inset: 0; pointer-events: none; }
+.xa-lab { position: absolute; left: 0; transform: translateY(-50%); display: grid; grid-template-columns: auto 1fr; column-gap: 12px; row-gap: 5px; align-items: baseline;
+  width: 196px; text-shadow: 0 0 8px var(--bg), 0 0 2px var(--bg); transition: opacity .8s; }
+.xa-ln { font: 200 16px/1 var(--display); font-stretch: 125%; letter-spacing: .04em; color: var(--fg-dim); }
+.xa-lt { grid-column: 2; font: 400 16px/1.25 var(--body); letter-spacing: .01em; color: var(--fg-strong); transition: color .8s; }
+.xa-ls { grid-column: 2; font: 300 13.5px/1.35 var(--body); color: var(--fg-dim); }
+.xa-ls:empty { display: none; }
+.xa-ls.xa-state { color: var(--fg); }
+.xa-short { display: none; }
+.xa-lab.is-you .xa-lt { color: var(--fg-dim); }
+.xa-lab.is-you .xa-ln { opacity: .6; }
+.xa-lab.is-ten .xa-lt { color: var(--fg); }
+
+.xa-more { position: absolute; transform: translate(-100%, -50%); font: 300 italic 15px/1 var(--body); color: var(--fg); letter-spacing: .02em; white-space: nowrap; pointer-events: none; text-shadow: 0 0 6px var(--bg); }
+
+.xa-tags { position: absolute; width: 176px; height: 0; pointer-events: none; }
+.xa-tag { position: absolute; left: 0; display: grid; gap: 6px; width: 100%; }
+.xa-tag.up { bottom: 10px; }
+.xa-tag.down { top: 10px; }
+.xa-tt { display: flex; align-items: center; gap: 10px; font: 500 13.5px/1 var(--body); letter-spacing: .24em; text-transform: uppercase; color: var(--fg-strong); white-space: nowrap; }
+.xa-ts { font: 300 14px/1.35 var(--body); color: var(--fg-dim); transition: color .8s; }
+.xa-tag.we .xa-ts { color: var(--fg); }
+.xa-tt i { width: 9px; height: 9px; border-left: 1.5px solid currentColor; border-top: 1.5px solid currentColor; transform: translateY(2px) rotate(45deg); flex: none; }
+.xa-tag.down .xa-tt i { transform: translateY(-3px) rotate(225deg); }
+.xa-tag.you .xa-tt { color: var(--fg-dim); }
+.xa-tag.we .xa-tt { text-shadow: 0 0 12px rgba(var(--aura), .6); }
+
+/* ---------- drawer ---------- */
+.xa-drawer { margin-top: clamp(48px, 6vw, 80px); }
+.xa-cols { display: grid; gap: 48px clamp(40px, 6vw, 96px); }
+@media (min-width: 900px) { .xa-cols { grid-template-columns: 1fr 1fr; } .xa-finep { grid-column: 1 / -1; } }
+.xa-dl { margin: 18px 0 28px; }
+.xa-dl dt { margin: 26px 0 10px; font: 400 12.5px/1.4 var(--body); letter-spacing: .22em; text-transform: uppercase; color: var(--fg-strong); }
+.xa-dl dt:first-child { margin-top: 0; }
+.xa-dl dt b { font: 200 15px/1 var(--display); font-stretch: 125%; margin-right: 12px; }
+.xa-dl dt span { display: block; margin-top: 6px; font: 300 14px/1.5 var(--body); letter-spacing: 0; text-transform: none; color: var(--fg-dim); }
+.xa-dl dd { margin: 0 0 6px; font: 300 16px/1.55 var(--body); color: var(--fg); display: grid; grid-template-columns: 9.5em 1fr; gap: 14px; }
+.xa-dl dd i { font-style: normal; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--fg-dim); padding-top: 3px; }
+.xa-terms { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.xa-terms li { padding: 9px 16px; border: 1px solid var(--v3-hair-2); border-radius: 999px; font: 300 14px/1.2 var(--body); color: var(--fg); }
+
+/* ---------- phone: its own layout (labels in the gaps, chips on the split, end elevations) ---------- */
+@media (max-width: 599.98px) {
+  .v3.xa h2.xa-title { font-size: clamp(32px, 9vw, 40px); }
+  .xa-head { margin-bottom: 28px; gap: 26px; }
+  .xa-seg { display: flex; width: 100%; }
+  .xa-seg [role="tab"] { flex: 1; padding: 13px 8px; letter-spacing: .14em; }
+  .xa-aud { gap: 22px; }
+  .xa-levels { gap: 0 10px; }
+  .xa-levels [role="tab"] { font-size: 14px; gap: 8px; padding: 14px 4px 4px 0; line-height: 1.3; }
+  .xa-levels [role="tab"] b { font-size: 15px; }
+  .xa-level .v3-p { font-size: 16px; margin-bottom: 14px; }
+  .xa-fig { gap: 16px; }
+  .xa-fig .v3-num { font-size: 42px; }
+  .xa-cap { font-size: 14px; }
+  .xa-stage { margin-top: 30px; }
+  .xa-lab { transform: translateY(-100%); width: 220px; column-gap: 9px; row-gap: 3px; }
+  .xa-ln { font-size: 14px; }
+  .xa-lt { font-size: 15px; }
+  .xa-ls { font-size: 13px; }
+  .xa-ls:not(.xa-state) { display: none; }
+  .xa-long { display: none; } .xa-short { display: inline; }
+  .xa-more { right: 0; transform: translateY(-50%); font-size: 14px; }
+  .xa-tags { left: auto !important; right: 0; width: 150px; }
+  .xa-tag { left: auto; right: 0; width: auto; justify-items: end; }
+  .xa-tag.up { bottom: 9px; } .xa-tag.down { top: 9px; }
+  .xa-tt { padding: 7px 11px; border-radius: 999px; background: var(--bg); border: 1px solid var(--v3-hair-2); font-size: 13px; letter-spacing: .18em; }
+  .xa-tag.we .xa-tt { border-color: rgba(var(--aura), .6); }
+  .xa-ts { display: none; }
+  .xa-foot { margin-top: 14px; }
+  .xa-dl dd { grid-template-columns: 1fr; gap: 2px; margin-bottom: 10px; }
+  .xa-drawer > summary small { display: none; }
+}
+
+/* ---------- stills and reduced motion ---------- */
+.xa-settled .xa-v, .xa-settled .xa-lab, .xa-settled .xa-ghost, .xa-settled .xa-bracket { transition: none !important; }
+.xa-settled .xa-lit .fw, .xa-paused .xa-lit .fw { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .xa-v, .xa-lab, .xa-ghost, .xa-bracket, .xa-levels [role="tab"]::before { transition: none !important; }
+  .xa-lit .fw { animation: none; }
+}
+@media (prefers-reduced-motion: reduce) { .xa .v3-in { animation: none; } }

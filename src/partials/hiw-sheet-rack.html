@@ -1,0 +1,57 @@
+<!-- How it works D: the "More" sheet of chapter 04. Generated from the round-1 A drawers (_v4r1/src/sections/_hiwA4-04-rack.html);
+     every drawer is one tab, its content kept word for word. Widgets are driven by v4/hiw-D.js. -->
+<dialog class="hD-sheet" id="sh-rack" aria-labelledby="sh-rack-h">
+  <div class="hD-sheet-in" data-v3-tabs>
+    <header class="hD-sheet-head">
+      <div><p class="v3-eyebrow"><b>04</b> Rack and fiber</p><h2 class="hD-sheet-t" id="sh-rack-h">Rack and fiber, in detail</h2></div>
+      <button type="button" class="hD-x" data-hd-close aria-label="Close the detail sheet"><i aria-hidden="true"></i></button>
+    </header>
+    <div class="v3-tabbar hD-sheet-tabs">
+      <div class="v3-tabs" role="tablist" aria-label="Rack and fiber: details">
+        <button type="button" role="tab" id="t-rack-density" aria-controls="rack-density" aria-selected="true">Cooling by density</button>
+        <button type="button" role="tab" id="t-rack-rack" aria-controls="rack-rack" aria-selected="false">The rack</button>
+        <button type="button" role="tab" id="t-rack-fiber" aria-controls="rack-fiber" aria-selected="false">The fiber</button>
+      </div>
+    </div>
+    <div class="hD-sheet-body">
+      <section role="tabpanel" id="rack-density" aria-labelledby="t-rack-density" class="hD-pane">
+        <header class="hD-pane-head"><h3 class="hD-pane-h">Cooling matched to rack density</h3><p class="hD-pane-sub">from about 20 kW to over 130 kW</p></header>
+        <div class="hD-pane-in">
+          <div class="hA-bands" role="img" aria-label="Rack density scale from about 20 kW to over 130 kW: air with containment up to about 40 kW, rear-door heat exchangers at about 40 to 80 kW, direct-to-chip cold plates from about 80 kW.">
+            <div class="hA-band" style="--a:0;--b:20"><b>Air</b><span>Hot and cold aisle containment, up to about 40 kW</span></div>
+            <div class="hA-band" style="--a:20;--b:40"><b>Rear door</b><span>Rear-door heat exchangers, about 40-80 kW</span></div>
+            <div class="hA-band k" style="--a:40;--b:100"><b>Direct to chip</b><span>Cold plates on a sealed loop, from about 80 kW to 130 kW and up</span></div>
+            <div class="hA-bands-axis" aria-hidden="true"><span style="left:0">20 kW</span><span style="left:20%">40</span><span style="left:40%">80</span><span style="left:70%">130</span><span style="left:100%">220+ kW</span></div>
+          </div></div>
+      </section>
+      <section role="tabpanel" id="rack-rack" aria-labelledby="t-rack-rack" class="hD-pane" hidden>
+        <header class="hD-pane-head"><h3 class="hD-pane-h">The rack</h3><p class="hD-pane-sub">step 08 of 10</p></header>
+        <div class="hD-pane-in hA-two">
+          <figure class="h4-pic" data-h4-acd="tray" role="img" aria-label="Line drawing: an opened compute tray with its GPU packages under cold plates and the quick-disconnect liquid fittings."><figcaption>A compute tray · cold plates on every chip</figcaption></figure>
+          <div>
+            <p class="v3-p">GB300 NVL72-class racks at over 130 kW today, with room for over 220 kW next. You own your hardware; we power, cool, house and connect it.</p>
+            <dl class="hA-dl">
+              <dt>Power</dt><dd>Rack power shelves take 415-480 V directly, from an overhead busway tap-off</dd>
+              <dt>Density</dt><dd>From about 20 kW air-cooled to 130 kW and up</dd>
+              <dt>Hardware</dt><dd>Yours stays yours; a landlord waiver lets your GPU lender reach its collateral</dd>
+              <dt>The line</dt><dd>We run everything up to the rack; you run everything inside it</dd>
+            </dl>
+          </div></div>
+      </section>
+      <section role="tabpanel" id="rack-fiber" aria-labelledby="t-rack-fiber" class="hD-pane" hidden>
+        <header class="hD-pane-head"><h3 class="hD-pane-h">The fiber</h3><p class="hD-pane-sub">step 10 of 10</p></header>
+        <div class="hD-pane-in hA-two">
+          <figure class="h4-pic" data-h4-acd="fiberhut" role="img" aria-label="Line drawing: the fiber meet-me hut on its pad, with the handhole and conduit entry where the routes come in."><figcaption>The fiber hut · routes in, cross-connects to the racks</figcaption></figure>
+          <div>
+            <p class="v3-p">Routes come into the site and cross-connects carry them to the racks. Route, carriers and diversity are set out before the lease is signed.</p>
+            <dl class="hA-dl">
+              <dt>Routes</dt><dd>Two diverse routes where the site allows</dd>
+              <dt>In a module</dt><dd>Fiber in, an overhead tray, a cabinet for the tenant's network gear</dd>
+              <dt>Carriers</dt><dd>The tenant may bring its own</dd>
+              <dt>Clusters</dt><dd>Each cluster site has its own fiber</dd>
+            </dl>
+          </div></div>
+      </section>
+    </div>
+  </div>
+</dialog>

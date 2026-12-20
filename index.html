@@ -215,7 +215,264 @@
   </div>
 </section>
 
-<section class="band" aria-labelledby="why-h">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/blocks/kit.css?v=6816e7bc">
+<link rel="stylesheet" href="assets/blocks/deliver.css?v=22f3546d">
+<link rel="stylesheet" href="assets/blocks/cluster.css?v=d108c798">
+<link rel="stylesheet" href="assets/blocks/wait.css?v=23c86bb0">
+<link rel="stylesheet" href="assets/blocks/partner.css?v=2792f8ea">
+<link rel="stylesheet" href="assets/blocks/hiw.css?v=fcd93ebf">
+
+<!-- What we deliver, option A "Exploded section" (v4 round 2, job 37). The same idea as round 1 (a site pulled apart into six
+     layers, a bright split between "You bring" and "We deliver"), drawn in a different language from Partner a site A:
+     a flat front elevation, like an architect's section, with six wide bands spread apart vertically (land, energy at the meter,
+     power made on site, the hall, racks and the liquid loop, servers). Drawn by deliver-A.js as our own SVG; no ACD drawings,
+     no renders. Energy rises up one central riser as a slow beam; the stack breathes apart and together slowly.
+     Stills: default = owners, level 02. ?tab=xa-o1|xa-o2|xa-o3 or ?tab=xa-aud-t,xa-t1|xa-t2|xa-t3. -->
+<section class="v3 dark xa" id="deliver" aria-labelledby="xa-h">
+  <div class="v3-space" aria-hidden="true"></div>
+  <div class="v3-horizon" aria-hidden="true"></div>
+  <div class="wrap" data-v3-tabs>
+    <header class="v3-head split xa-head">
+      <div>
+        <p class="v3-eyebrow v3-rise"><b>01</b> What we deliver</p>
+        <h2 class="v3-title xa-title v3-rise" id="xa-h">Bring what you have. <span class="xa-br">We deliver the&nbsp;rest.</span></h2>
+      </div>
+      <div class="xa-seg-row v3-rise">
+        <div class="v3-seg xa-seg" role="tablist" aria-label="Who you are">
+          <button type="button" role="tab" id="xa-aud-o" aria-controls="xa-pa-o" aria-selected="true">Energy owners</button>
+          <button type="button" role="tab" id="xa-aud-t" aria-controls="xa-pa-t" aria-selected="false">AI companies</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Energy owners: they bring the bottom of the stack -->
+    <div class="xa-aud" role="tabpanel" id="xa-pa-o" aria-labelledby="xa-aud-o" data-v3-tabs>
+      <div class="xa-levels" role="tablist" aria-label="Levels for energy owners">
+        <button type="button" role="tab" id="xa-o1" aria-controls="xa-l-o1" aria-selected="false"><b>01</b><span>Lease the land</span></button>
+        <button type="button" role="tab" id="xa-o2" aria-controls="xa-l-o2" aria-selected="true"><b>02</b><span>Supply the energy</span></button>
+        <button type="button" role="tab" id="xa-o3" aria-controls="xa-l-o3" aria-selected="false"><b>03</b><span>The full site on your energy</span></button>
+      </div>
+      <div class="xa-level" role="tabpanel" id="xa-l-o1" aria-labelledby="xa-o1" data-cut="1"
+           data-you="The land" data-we="Everything built on it">
+        <p class="v3-p">You lease us the land. We permit, build and run everything on it, and your operations carry on.</p>
+        <div class="xa-fig"><span class="v3-num">~11<small>acres</small></span><span class="xa-cap">For a sample 5&nbsp;MW site</span></div>
+      </div>
+      <div class="xa-level" role="tabpanel" id="xa-l-o2" aria-labelledby="xa-o2" data-cut="2"
+           data-you="Land and energy" data-we="Everything past your meter">
+        <p class="v3-p">Add the energy your site produces, metered at your fence. It earns where it had no buyer.</p>
+        <div class="xa-fig"><span class="v3-num">5–10<small>yr</small></span><span class="xa-cap">Energy agreement, matched to the tenant lease</span></div>
+      </div>
+      <div class="xa-level" role="tabpanel" id="xa-l-o3" aria-labelledby="xa-o3" data-cut="2" data-crown="1"
+           data-you="Land and energy" data-we="The whole site, leased to an AI tenant">
+        <p class="v3-p">Your land and energy run a whole AI data center, built and run by us and leased to an AI tenant.</p>
+        <div class="xa-fig"><span class="v3-num">4 + 1</span><span class="xa-cap">Engines share the load, one spare designed in</span></div>
+      </div>
+    </div>
+
+    <!-- AI companies: they bring the top of the stack -->
+    <div class="xa-aud" role="tabpanel" id="xa-pa-t" aria-labelledby="xa-aud-t" data-v3-tabs hidden>
+      <div class="xa-levels" role="tablist" aria-label="Levels for AI companies">
+        <button type="button" role="tab" id="xa-t1" aria-controls="xa-l-t1" aria-selected="true"><b>01</b><span>Powered hall</span></button>
+        <button type="button" role="tab" id="xa-t2" aria-controls="xa-l-t2" aria-selected="false"><b>02</b><span>Rack-ready</span></button>
+        <button type="button" role="tab" id="xa-t3" aria-controls="xa-l-t3" aria-selected="false"><b>03</b><span>Across a region</span></button>
+      </div>
+      <div class="xa-level" role="tabpanel" id="xa-l-t1" aria-labelledby="xa-t1" data-cut="4"
+           data-you="Racks and servers" data-we="A powered, cooled hall">
+        <p class="v3-p">A secure hall of factory-built modules with firm power made on site. You bring the racks and do the fit-out.</p>
+        <div class="xa-fig"><span class="v3-num">~1<small>MW</small></span><span class="xa-cap">Of IT per factory-built, liquid-cooled module</span></div>
+      </div>
+      <div class="xa-level" role="tabpanel" id="xa-l-t2" aria-labelledby="xa-t2" data-cut="5"
+           data-you="Your servers" data-we="Racks, power and cooling">
+        <p class="v3-p">Plus racks, power and liquid cooling to each rack, and fiber to your cage. You roll in your servers.</p>
+        <div class="xa-fig"><span class="v3-num">130+<small>kW</small></span><span class="xa-cap">Per liquid-cooled rack, GB300 NVL72-class</span></div>
+      </div>
+      <div class="xa-level" role="tabpanel" id="xa-l-t3" aria-labelledby="xa-t3" data-cut="5" data-region="1"
+           data-you="Your servers" data-we="Rack-ready, across a region">
+        <p class="v3-p">Rack-ready at several sites in one region, under one master lease. Each site joins as it is ready.</p>
+        <div class="xa-fig"><span class="v3-num">1<small>lease</small></span><span class="xa-cap">One master lease for several sites of about 1–5&nbsp;MW</span></div>
+      </div>
+    </div>
+
+    <!-- The exploded section. deliver-A.js draws it (our own flat elevation, not the ACD drawings); bands, labels and the split move with the level. -->
+    <figure class="xa-stage">
+      <div class="xa-art" data-xa-art role="img" aria-label="A section through an AI data center, pulled apart into six horizontal bands: the land with a level pad, energy at the meter, power made on site with four engines and a spare, the hall of AI modules and dry coolers, a rack row with its liquid loop, and the servers. A bright line splits what you bring from what we deliver, and energy rises up a central riser."></div>
+      <p class="xa-sr" aria-live="polite" data-xa-live></p>
+    </figure>
+    <div class="xa-foot">
+      <div class="xa-links">
+        <a class="v3-link" href="how-it-works#deliver">How a site comes together</a>
+        <a class="v3-link xa-cl" href="#cluster">Standalone or cluster</a>
+      </div>
+      <p class="xa-note">Section drawing, for illustration. Each layer is drawn at its own scale.</p>
+    </div>
+
+    <details class="v3-drawer xa-drawer v3-rise">
+      <summary>What each level includes <small>Six levels, each with the one before it</small></summary>
+      <div class="v3-drawer-in xa-cols">
+        <div>
+          <h3 class="v3-h3">Energy owners</h3>
+          <dl class="xa-dl">
+            <dt><b>01</b> Lease the land <span>~11 acres for a sample 5 MW site (5 acres + 1.2 per MW)</span></dt>
+            <dd><i>You provide</i> The land, with road access.</dd>
+            <dd><i>We deliver</i> Permits, the build and the crew: everything on the land, built and run by us.</dd>
+            <dd><i>You get</i> An option while studies run, then a long-term ground lease. Your operations carry on.</dd>
+            <dd><i>Suits</i> Landowners and site owners next to firm energy.</dd>
+
+            <dt><b>02</b> Supply the energy <span>5–10 yr energy agreement, matched to the tenant lease</span></dt>
+            <dd><i>You provide</i> Level 01, plus a long-term agreement for the gas, power or other energy your site produces, metered at your fence.</dd>
+            <dd><i>We deliver</i> Everything past the meter.</dd>
+            <dd><i>You get</i> Earnings on energy you could not use or sell. Your environmental credits stay yours.</dd>
+            <dd><i>Suits</i> Producers with energy that has no buyer nearby, or is flared or curtailed.</dd>
+
+            <dt><b>03</b> The full site on your energy <span>4 + 1 engines share the load, one spare</span></dt>
+            <dd><i>You provide</i> The land and the energy, as in level 02.</dd>
+            <dd><i>We deliver</i> Power made on site, the module hall, cooling, fiber and the crew that runs it, leased to an AI tenant.</dd>
+            <dd><i>You get</i> The whole site put to work beside your own operations.</dd>
+            <dd><i>Suits</i> Owners with steady energy who want the whole site put to work.</dd>
+          </dl>
+          <ul class="xa-terms" aria-label="For energy owners, at every level">
+            <li>A land lease</li><li>Earnings on energy you could not use or sell</li><li>You keep the credits you hold today</li><li>Your operations carry on</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="v3-h3">AI companies</h3>
+          <dl class="xa-dl">
+            <dt><b>01</b> Powered hall <span>~1 MW of IT per factory-built, liquid-cooled module</span></dt>
+            <dd><i>We deliver</i> A secure hall of factory-built modules with firm power made on site, a spare engine designed in, cooling and fiber.</dd>
+            <dd><i>You bring</i> Racks, servers and the fit-out.</dd>
+            <dd><i>Suits</i> Teams with their own rack designs and an operations crew.</dd>
+
+            <dt><b>02</b> Rack-ready <span>130+ kW per liquid-cooled rack, GB300 NVL72-class</span></dt>
+            <dd><i>We deliver</i> Level 01, plus racks, power to each rack, liquid cooling to the rack, fiber to your cage and remote hands.</dd>
+            <dd><i>You bring</i> Your servers, network gear and workloads.</dd>
+            <dd><i>Suits</i> Teams who want to install hardware and start.</dd>
+
+            <dt><b>03</b> Across a region <span>1 master lease for several sites of about 1–5 MW</span></dt>
+            <dd><i>We deliver</i> Level 02 at several sites in one region, with one crew and shared spares. Each site joins as it is ready.</dd>
+            <dd><i>You bring</i> Inference workloads spread across the sites.</dd>
+            <dd><i>See</i> <a class="xa-inline" href="#cluster">Standalone or cluster</a></dd>
+          </dl>
+          <ul class="xa-terms" aria-label="For AI companies, at every level">
+            <li>Leased per kW of IT, monthly</li><li>Power and fuel passed through at cost</li><li>Multi-year terms</li><li>Your hardware stays yours</li>
+          </ul>
+        </div>
+        <p class="v3-fine xa-finep">Sample figures, for illustration; each site is sized once it is studied.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- Home block 02, Standalone or cluster (B1 "Comet"), full-bleed. Our film's contour map, rebuilt as a live 3D scene (assets/blocks/cluster.js,
+     WebGL, from the film's own terrain): drag to rotate, scroll or pinch to zoom, hover or tap a site, a route, the crew base or the lease ring
+     for its card. The switch, the panel and the drawers float over the map as glass widgets. Without WebGL (or on a slow phone) the same map
+     shows as the Blender still with the same hotspots; without JavaScript, the still with its labels. -->
+<section class="v3 dark cx" id="cluster" aria-labelledby="cx-h" data-cx>
+  <div class="cx-stage" data-cx-stage>
+    <canvas class="cx-gl" aria-hidden="true"></canvas>
+    <div class="cx-still" aria-hidden="true">
+      <noscript>
+        <picture>
+          <source media="(max-width: 899.98px)" type="image/webp" srcset="assets/blocks/cluster/cluster-b1-phone-s.webp 800w, assets/blocks/cluster/cluster-b1-phone.webp 1200w" sizes="100vw">
+          <source media="(max-width: 899.98px)" srcset="assets/blocks/cluster/cluster-b1-phone-s.jpg">
+          <source type="image/webp" srcset="assets/blocks/cluster/cluster-b1-desktop-s.webp 1600w, assets/blocks/cluster/cluster-b1-desktop.webp 2880w" sizes="100vw">
+          <img src="assets/blocks/cluster/cluster-b1-desktop-s.jpg" alt="" width="1600" height="800" loading="lazy" decoding="async">
+        </picture>
+        <span class="cx-pin" style="--x:64.5%;--y:24.8%;--px:39%;--py:30.4%">Landfill gas <b>2&nbsp;MW</b></span>
+        <span class="cx-pin" style="--x:33.8%;--y:47.8%;--px:17.6%;--py:65.5%">Field gas <b>3&nbsp;MW</b></span>
+        <span class="cx-pin" style="--x:81.8%;--y:42.5%;--px:81.3%;--py:36.9%">Hydro <b>4&nbsp;MW</b></span>
+        <span class="cx-pin" style="--x:58.4%;--y:73.1%;--px:79.5%;--py:68.4%">Biogas <b>1.5&nbsp;MW</b></span>
+        <span class="cx-pin" style="--x:46.3%;--y:80.2%;--px:71.5%;--py:78.8%">Pipeline gas <b>5&nbsp;MW</b></span>
+        <span class="cx-pin hub" style="--x:59%;--y:45.9%;--px:53.5%;--py:50%">Crew base · shared spares</span>
+      </noscript>
+    </div>
+    <div class="cx-labels" data-cx-labels></div>
+    <div class="cx-veil" aria-hidden="true"></div>
+    <div class="cx-tools" data-cx-tools hidden>
+      <p class="cx-hint" data-cx-hint aria-live="polite"></p>
+      <button class="cx-reset" type="button" data-cx-reset>Reset view</button>
+    </div>
+  </div>
+
+  <div class="cx-pop" data-cx-pop role="tooltip" id="cx-pop" hidden></div>
+
+  <div class="wrap cx-ui" data-v3-tabs>
+    <header class="v3-head cx-head">
+      <p class="v3-eyebrow v3-rise"><b>02</b> Standalone or cluster</p>
+      <h2 class="v3-title v3-rise" id="cx-h">One fence, or one region under one&nbsp;lease.</h2>
+      <p class="v3-lede v3-rise">A source big enough to fill a hall stands alone. Sites of about 1 to 5&nbsp;MW join a regional&nbsp;cluster.</p>
+    </header>
+
+    <div class="cx-bar v3-rise">
+      <div class="v3-seg cx-seg" role="tablist" aria-label="Show a standalone site or a regional cluster">
+        <button type="button" role="tab" id="cx-t-solo" aria-controls="cx-p-solo" aria-selected="false">Standalone</button>
+        <button type="button" role="tab" id="cx-t-cluster" aria-controls="cx-p-cluster" aria-selected="true">Regional cluster</button>
+      </div>
+    </div>
+
+    <p class="sr" id="cx-desc">A sample region on a 3D contour map: contour lines on the land, sites as lit clusters and our fenced campus. Regional cluster: five sample sites of 1.5 to 5 MW (landfill gas, field gas, hydro, biogas and pipeline gas), each linked to one crew base with shared spares by a route that follows the valleys, all within about a two-hour drive and inside one ring that stands for one master lease and one tenant. Standalone: one site inside one fence, with its energy source, 4 + 1 engines and AI modules, and its own fiber leaving along the land. Each site below has its details.</p>
+
+    <div class="cx-panel v3-rise">
+      <div class="cx-pan" role="tabpanel" id="cx-p-solo" aria-labelledby="cx-t-solo" hidden>
+        <h3 class="v3-h3">One source fills a hall, inside one&nbsp;fence.</h3>
+        <div class="v3-stats cx-stats" style="--n:3">
+          <div><span class="v3-num m">4&thinsp;+&thinsp;1</span><span class="cx-k">engines share the load</span></div>
+          <div><span class="v3-num m">~1<small>MW</small></span><span class="cx-k">of IT per module, added as the site grows</span></div>
+          <div><span class="v3-num m">1<small>fence</small></span><span class="cx-k">energy, power, modules and fiber</span></div>
+        </div>
+      </div>
+      <div class="cx-pan" role="tabpanel" id="cx-p-cluster" aria-labelledby="cx-t-cluster">
+        <h3 class="v3-h3">Sites of 1 to 5&nbsp;MW share one crew and one&nbsp;lease.</h3>
+        <div class="v3-stats cx-stats" style="--n:3">
+          <div><span class="v3-num m">1–5<small>MW</small></span><span class="cx-k">per site, each sized on its own</span></div>
+          <div><span class="v3-num m">~2<small>h</small></span><span class="cx-k">drive, one crew</span></div>
+          <div><span class="v3-num m">1<small>lease</small></span><span class="cx-k">master lease, one tenant</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cx-dock v3-rise">
+      <details class="v3-drawer cx-drawer">
+        <summary>Why clusters <small>7 reasons</small></summary>
+        <div class="v3-drawer-in">
+          <ul class="cx-why">
+            <li><b>Built for inference</b><span>Distributed inference runs well across spread-out sites. Training does not, so it stays on one site.</span></li>
+            <li><b>One crew, shared spares</b><span>Sites sit within about a 2-hour drive, so one crew covers the region, with shared spares and insurance.</span></li>
+            <li><b>Mixed firm energy</b><span>A cluster can mix landfill gas, field gas, hydro, biogas and more, so it does not hang on one source.</span></li>
+            <li><b>One spare, two sites</b><span>One spare engine can be shared between nearby sites, rather than one per site.</span></li>
+            <li><b>One master lease</b><span>Each site joins as a schedule under the master lease when it is ready. Rent starts at its handover.</span></li>
+            <li><b>Big sources stand alone</b><span>Where one source fills a hall, it stands alone inside one fence, with room to grow.</span></li>
+            <li><b>Build type by size</b><span>Under 20&nbsp;MW of IT: factory modules of about 1&nbsp;MW of IT each. 50&nbsp;MW of IT and up: a modular building with 25&nbsp;MW halls. In between, we compare both.</span></li>
+          </ul>
+        </div>
+      </details>
+      <details class="v3-drawer cx-drawer">
+        <summary>Side by side <small>Standalone and cluster, 9 rows</small></summary>
+        <div class="v3-drawer-in">
+          <div class="cx-cmp" role="table" aria-label="Standalone and regional cluster compared">
+            <div class="cx-row cx-row-h" role="row"><span role="columnheader"></span><span role="columnheader">Standalone</span><span role="columnheader">Regional cluster</span></div>
+            <div class="cx-row" role="row"><b role="rowheader">Size</b><span role="cell">One source big enough to fill a hall, over about 5&nbsp;MW, up to campus scale</span><span role="cell">Sites of about 1–5&nbsp;MW each, within about a 2-hour drive</span></div>
+            <div class="cx-row" role="row"><b role="rowheader">Lease</b><span role="cell">One lease for the site, multi-year, priced per kW of IT</span><span role="cell">One master lease; each site joins as a schedule, rent from its handover</span></div>
+            <div class="cx-row" role="row"><b role="rowheader">Crew</b><span role="cell">Our crew on site</span><span role="cell">One crew for the region</span></div>
+            <div class="cx-row" role="row"><b role="rowheader">Spares</b><span role="cell">A spare engine in every block of engines</span><span role="cell">Shared spares and insurance; one spare engine can serve nearby sites</span></div>
+            <div class="cx-row" role="row"><b role="rowheader">Energy</b><span role="cell">One source big enough to fill a hall</span><span role="cell">Mixed firm sources: landfill gas, field gas, hydro, biogas and more</span></div>
+            <div class="cx-row" role="row"><b role="rowheader">Workloads</b><span role="cell">Training or inference</span><span role="cell">Distributed inference</span></div>
+            <div class="cx-row" role="row"><b role="rowheader">Grows by</b><span role="cell">Modules about 1&nbsp;MW of IT at a time, or 25&nbsp;MW halls</span><span role="cell">Adding sites under the master lease</span></div>
+            <div class="cx-row" role="row"><b role="rowheader">Build type</b><span role="cell">Modules under 20&nbsp;MW of IT; a modular building from 50&nbsp;MW of IT; we compare both in between</span><span role="cell">Factory-built modules, about 1&nbsp;MW of IT each</span></div>
+            <div class="cx-row" role="row"><b role="rowheader">Power path</b><span role="cell">Engines N+1, 15&nbsp;kV switchgear, step-down at the hall</span><span role="cell">On most sites up to about 3&nbsp;MW: 480&nbsp;V from the engines straight to the hall, no transformer</span></div>
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <div class="cx-foot v3-rise">
+      <p class="v3-fine">Sample sites and drive times, for illustration. Every site is sized on its own and has its own fiber.</p>
+      <a class="v3-link" href="how-it-works#cluster">How a cluster works</a>
+    </div>
+  </div>
+</section>
+
+<section class="band why-lead" aria-labelledby="why-h">
   <div class="wrap">
     <div class="split">
       <div>
@@ -229,21 +486,301 @@
         <a class="link reveal d2" href="/guides/data-center-interconnection-queue">Why grid connections take so long <span class="arrow"></span></a>
       </div>
     </div>
-    <div class="compare" style="margin-top:clamp(48px,7vw,80px)">
-      <div class="card reveal">
-        <h3>Waiting on the grid</h3>
-        <p>Apply for interconnection, join the queue, wait for studies and upgrades, then build.</p>
-        <div class="track queue"><span></span></div>
-        <div class="track-labels"><span>Apply</span><span>Queue and studies</span><span>Power</span></div>
+  </div>
+</section>
+
+<!-- Option A "Two bars": one shared time axis (0-6 years), two bars on the same scale that grow at the same speed.
+     Details sit in one closed disclosure. Logic: v2/sec-wait.js -->
+<section class="v2 v2-paper v2-marks wait wt" id="wait" data-wait="A" aria-labelledby="wA-h">
+  <div class="wrap">
+    <div class="v2-head">
+      <div>
+        <p class="v2-eyebrow"><b>03</b> // The grid wait vs power on site</p>
+        <h2 id="wA-h">Power made on site skips the grid&nbsp;queue.</h2>
       </div>
-      <div class="card reveal d1">
-        <h3>Building at the source</h3>
-        <p>Start where fuel and land are already in place, generate on site, and build around it.</p>
-        <div class="track source"><span></span></div>
-        <div class="track-labels"><span>Site</span><span>Build</span><span>Power</span></div>
+      <p class="lede">Permits run alongside the build, so the equipment sets the date, not a place in&nbsp;line.</p>
+    </div>
+
+    <figure class="v2-fig wt-fig" role="img" aria-label="Two bars on one scale of 0 to 6 years. Grid connection: median over 5 years from interconnection request to operation. Power on site: typically 12 to 16 months from equipment order to ready for service.">
+      <span class="v2-figlabel">Fig 03 · Two clocks, one scale · 0–6 years</span>
+      <div class="wt-chart" data-wt aria-hidden="true">
+        <div class="wt-years"><i style="--y:0"></i><i style="--y:1"></i><i style="--y:2"></i><i style="--y:3"></i><i style="--y:4"></i><i style="--y:5"></i><i style="--y:6"></i></div>
+
+        <div class="wt-row is-grid">
+          <p class="wt-lab"><b>Grid connection</b><span>Median · interconnection request to operation</span></p>
+          <div class="wt-num g"><span class="v2-num"><small class="pre">over</small>5<small>yrs</small></span></div>
+          <div class="wt-track">
+            <span class="wt-bar g" data-end="60"><i></i></span>
+            <span class="wt-tail"></span>
+            <span class="wt-tick g"></span>
+            <span class="wt-still">Half take longer →</span>
+          </div>
+        </div>
+
+        <div class="wt-row is-site">
+          <p class="wt-lab"><b>Power on site</b><span>Typical · equipment order to ready for service</span></p>
+          <div class="wt-track">
+            <span class="wt-bar s" data-end="12"><i></i></span>
+            <span class="wt-bar r" data-end="16"><i></i></span>
+            <div class="wt-num s"><span class="v2-num">12–16<small>mo</small></span><span class="wt-rfs">Ready for service</span></div>
+          </div>
+        </div>
+
+        <div class="wt-axis"><span style="--y:0">0</span><span style="--y:1">1 yr</span><span style="--y:2">2 yrs</span><span style="--y:3">3 yrs</span><span style="--y:4">4 yrs</span><span style="--y:5">5 yrs</span><span style="--y:6">6 yrs</span></div>
+      </div>
+    </figure>
+
+    <details class="wait-more" id="wA-more">
+      <summary><span>See every step</span><i aria-hidden="true"></i></summary>
+      <div class="wait-steps">
+        <div class="wait-path is-grid">
+          <span class="v2-k">Grid connection · public medians</span>
+          <ol>
+            <li><b>Request</b>a place in the interconnection queue</li>
+            <li><b>Studies</b>feasibility, system impact, facilities</li>
+            <li><b>Signed agreement</b>median over 3 years</li>
+            <li><b>Upgrades and construction</b>the network upgrades the studies call for</li>
+            <li><b>Operation</b>median over 5 years from the request</li>
+          </ol>
+        </div>
+        <div class="wait-path is-site">
+          <span class="v2-k">Power on site · our build plan · typical</span>
+          <ol>
+            <li><b>Week 0</b>energy agreement and ground lease; every permit starts, in parallel</li>
+            <li><b>Tenant lease signed</b>equipment is ordered</li>
+            <li><b>Modules built in the factory</b>7–14 months</li>
+            <li><b>Set and commission</b>8–12 weeks once the modules land</li>
+            <li><b>Ready for service</b>typically 12–16 months after the order</li>
+          </ol>
+        </div>
+      </div>
+      <a class="v2-more" href="how-it-works#time">The full timeline, month by month <span class="arrow"></span></a>
+    </details>
+    <p class="v2-note wait-src">Grid: median, power projects built in 2025, regions with data; no national median is published for data-center loads. Lawrence Berkeley National Laboratory, <a href="https://emp.lbl.gov/publications/queued-2026-edition-characteristics" rel="noopener">Queued Up: 2026 Edition</a> (May 2026). On-site dates are estimates, set site by site.</p>
+  </div>
+</section>
+
+<!-- Partner a site, option A "Scene tabs". Script: assets/blocks/partner.js. Each stage holds its drawing's shape (--ar = ACD.ar) so nothing shifts while it loads. -->
+<section class="v2 v2-paper v2-marks dark sp sp-a" id="partner" aria-labelledby="pA-h">
+  <div class="wrap">
+    <div class="v2-head sp-head">
+      <div>
+        <p class="v2-eyebrow"><b>04</b> // Partner a site</p>
+        <h2 id="pA-h">Your energy and land, our AI data center</h2>
+      </div>
+      <p class="lede">Bring steady energy and land. We build, run and lease the AI data center beside it.</p>
+    </div>
+    <div class="sp-root" data-v2-tabs data-sp="A">
+      <div class="v2-tabs sp-tabs" role="tablist" aria-label="Energy partner types">
+        <button type="button" role="tab" id="pA-t-oil" aria-controls="pA-p-oil" aria-selected="true"><span class="mono">01</span>Oil and gas</button>
+        <button type="button" role="tab" id="pA-t-landfill" aria-controls="pA-p-landfill" aria-selected="false"><span class="mono">02</span>Landfills and biogas</button>
+        <button type="button" role="tab" id="pA-t-plant" aria-controls="pA-p-plant" aria-selected="false"><span class="mono">03</span>Hydro, nuclear, geothermal</button>
+        <button type="button" role="tab" id="pA-t-windsolar" aria-controls="pA-p-windsolar" aria-selected="false"><span class="mono">04</span>Wind and solar</button>
+        <button type="button" role="tab" id="pA-t-utility" aria-controls="pA-p-utility" aria-selected="false"><span class="mono">05</span>Utilities and co-ops</button>
+        <button type="button" role="tab" id="pA-t-industrial" aria-controls="pA-p-industrial" aria-selected="false"><span class="mono">06</span>Industrial sites</button>
+        <span class="v2-tabbar" aria-hidden="true"></span>
+      </div>
+      <div role="tabpanel" id="pA-p-oil" aria-labelledby="pA-t-oil" class="sp-panel">
+        <div class="sp-top">
+          <h3 class="v2-h3 sp-verdict">Gas that is flared today can earn instead</h3>
+          <p class="sp-p">Our pad sits beside your wells, gathering system or pipeline tap, where supply is steady and can be contracted for years.</p>
+        </div>
+        <figure class="v2-fig sp-fig is-wide">
+          <span class="v2-figlabel">Fig 04.01 · Oil and gas fields<span class="sp-fl2"> · our pad beside it</span></span>
+          <div class="sp-pan"><div class="v2-stage sp-stage" style="--ar:2.9529" data-acd="oilfield" data-callouts="[{&quot;a&quot;:&quot;source&quot;,&quot;t&quot;:&quot;Your wells&quot;,&quot;dx&quot;:170,&quot;dy&quot;:-50},{&quot;a&quot;:&quot;tie&quot;,&quot;t&quot;:&quot;Meter at your fence&quot;,&quot;dx&quot;:0,&quot;dy&quot;:70},{&quot;a&quot;:&quot;pad&quot;,&quot;t&quot;:&quot;Our pad&quot;,&quot;s&quot;:&quot;4 + 1 engines · AI modules&quot;,&quot;dx&quot;:0,&quot;dy&quot;:-80}]" data-callouts-phone="[{&quot;a&quot;:&quot;pad&quot;,&quot;t&quot;:&quot;Our pad&quot;,&quot;s&quot;:&quot;4 + 1 engines · AI modules&quot;,&quot;dx&quot;:0,&quot;dy&quot;:-80}]" data-flows="[&quot;source-pad&quot;]" aria-label="Line drawing: pump jacks and a gathering line, tied in at a meter to our pad of engines and AI modules"></div></div>
+          <span class="sp-swipe" aria-hidden="true">Swipe to see the whole site</span>
+          <figcaption><span class="sp-leg"><i></i>Energy along the tie-in</span><span>Schematic</span></figcaption>
+        </figure>
+        <div class="sp-bot">
+          <div class="sp-sizing">
+            <span class="sp-k sp-sample">Sample field · 2 MMcf/d of gas</span>
+            <div class="sp-nums">
+            <div class="sp-n"><span class="sp-nv">9-10<small>MW</small></span><span class="sp-nk">on site</span></div>
+            <div class="sp-n"><span class="sp-nv">4 + 1</span><span class="sp-nk">engines · 2.5 MW class</span></div>
+            <div class="sp-n"><span class="sp-nv">~17</span><span class="sp-nk">acres of land</span></div>
+          </div>
+          </div>
+          <div class="sp-act">
+            <div class="sp-gets"><span class="sp-k">Every energy owner gets</span><ul><li>A land lease</li><li>Earnings on energy you could not use or sell</li><li>You keep the credits you hold today</li><li>Your operations carry on</li></ul></div>
+            <a class="sp-cta" href="submit-a-site">Get a free sizing <span class="arrow"></span></a>
+          </div>
+        </div>
+      </div>
+      <div role="tabpanel" id="pA-p-landfill" aria-labelledby="pA-t-landfill" hidden class="sp-panel">
+        <div class="sp-top">
+          <h3 class="v2-h3 sp-verdict">Landfill gas can run AI, right beside your flare</h3>
+          <p class="sp-p">We tie in at your header near the flare. Your wellfield, flare, reporting and Title V duties stay with you.</p>
+        </div>
+        <figure class="v2-fig sp-fig is-wide">
+          <span class="v2-figlabel">Fig 04.02 · Landfills and biogas<span class="sp-fl2"> · our pad beside it</span></span>
+          <div class="sp-pan"><div class="v2-stage sp-stage" style="--ar:2.2658" data-acd="landfill-site" data-callouts="[{&quot;a&quot;:&quot;source&quot;,&quot;t&quot;:&quot;Your landfill&quot;,&quot;dx&quot;:330,&quot;dy&quot;:-10},{&quot;a&quot;:&quot;tie&quot;,&quot;t&quot;:&quot;Header, near the flare&quot;,&quot;dx&quot;:0,&quot;dy&quot;:70},{&quot;a&quot;:&quot;pad&quot;,&quot;t&quot;:&quot;Our pad&quot;,&quot;s&quot;:&quot;5 + 1 engines · AI modules&quot;,&quot;dx&quot;:0,&quot;dy&quot;:-80}]" data-callouts-phone="[{&quot;a&quot;:&quot;pad&quot;,&quot;t&quot;:&quot;Our pad&quot;,&quot;s&quot;:&quot;5 + 1 engines · AI modules&quot;,&quot;dx&quot;:0,&quot;dy&quot;:-80}]" data-flows="[&quot;source-pad&quot;]" aria-label="Line drawing: a capped landfill with gas wells and a header, tied in near the flare to our pad"></div></div>
+          <span class="sp-swipe" aria-hidden="true">Swipe to see the whole site</span>
+          <figcaption><span class="sp-leg"><i></i>Energy along the tie-in</span><span>Schematic</span></figcaption>
+        </figure>
+        <div class="sp-bot">
+          <div class="sp-sizing">
+            <span class="sp-k sp-sample">Sample landfill · 2,000 scfm at 50% methane</span>
+            <div class="sp-nums">
+            <div class="sp-n"><span class="sp-nv">~5.5<small>MW</small></span><span class="sp-nk">on site</span></div>
+            <div class="sp-n"><span class="sp-nv">5 + 1</span><span class="sp-nk">engines · 1.2 MW class</span></div>
+            <div class="sp-n"><span class="sp-nv">~12</span><span class="sp-nk">acres of land</span></div>
+          </div>
+          </div>
+          <div class="sp-act">
+            <div class="sp-gets"><span class="sp-k">Every energy owner gets</span><ul><li>A land lease</li><li>Earnings on energy you could not use or sell</li><li>You keep the credits you hold today</li><li>Your operations carry on</li></ul></div>
+            <a class="sp-cta" href="submit-a-site">Get a free sizing <span class="arrow"></span></a>
+          </div>
+        </div>
+      </div>
+      <div role="tabpanel" id="pA-p-plant" aria-labelledby="pA-t-plant" hidden class="sp-panel">
+        <div class="sp-top">
+          <h3 class="v2-h3 sp-verdict">Sell a firm block to the AI data center next door</h3>
+          <p class="sp-p">We buy a firm block sized to what your plant reliably delivers, through its own connection where possible. You keep the rest.</p>
+        </div>
+        <figure class="v2-fig sp-fig is-wide">
+          <span class="v2-figlabel">Fig 04.03 · Hydro, nuclear and geothermal plants<span class="sp-fl2"> · our pad beside it</span></span>
+          <div class="sp-pan"><div class="v2-stage sp-stage" style="--ar:1.9845" data-acd="hydro" data-callouts="[{&quot;a&quot;:&quot;source&quot;,&quot;t&quot;:&quot;Your plant&quot;,&quot;dx&quot;:0,&quot;dy&quot;:-70},{&quot;a&quot;:&quot;tie&quot;,&quot;t&quot;:&quot;Its own connection&quot;,&quot;dx&quot;:250,&quot;dy&quot;:40},{&quot;a&quot;:&quot;pad&quot;,&quot;t&quot;:&quot;Our pad&quot;,&quot;s&quot;:&quot;AI modules · no engines&quot;,&quot;dx&quot;:210,&quot;dy&quot;:-110}]" data-callouts-phone="[{&quot;a&quot;:&quot;pad&quot;,&quot;t&quot;:&quot;Our pad&quot;,&quot;s&quot;:&quot;AI modules · no engines&quot;,&quot;dx&quot;:210,&quot;dy&quot;:-110}]" data-flows="[&quot;source-pad&quot;]" aria-label="Line drawing: a dam and powerhouse with a short line to our pad of AI modules"></div></div>
+          <span class="sp-swipe" aria-hidden="true">Swipe to see the whole site</span>
+          <figcaption><span class="sp-leg"><i></i>Energy along the tie-in</span><span>Schematic</span></figcaption>
+        </figure>
+        <div class="sp-bot">
+          <div class="sp-sizing">
+            <span class="sp-k sp-sample">Sample plant · 10 MW firm block · no engines</span>
+            <div class="sp-nums">
+            <div class="sp-n"><span class="sp-nv">10<small>MW</small></span><span class="sp-nk">firm block</span></div>
+            <div class="sp-n"><span class="sp-nv">9</span><span class="sp-nk">AI modules, ~1 MW each</span></div>
+            <div class="sp-n"><span class="sp-nv">~17</span><span class="sp-nk">acres of land</span></div>
+          </div>
+          </div>
+          <div class="sp-act">
+            <div class="sp-gets"><span class="sp-k">Every energy owner gets</span><ul><li>A land lease</li><li>Earnings on energy you could not use or sell</li><li>You keep the credits you hold today</li><li>Your operations carry on</li></ul></div>
+            <a class="sp-cta" href="submit-a-site">Get a free sizing <span class="arrow"></span></a>
+          </div>
+        </div>
+      </div>
+      <div role="tabpanel" id="pA-p-windsolar" aria-labelledby="pA-t-windsolar" hidden class="sp-panel">
+        <div class="sp-top">
+          <h3 class="v2-h3 sp-verdict">Firmed by storage, wind and solar run AI</h3>
+          <p class="sp-p">Wind and solar count when paired with storage or a backup supply, so the supply stays firm. Our pad sits beside your farm.</p>
+        </div>
+        <figure class="v2-fig sp-fig">
+          <span class="v2-figlabel">Fig 04.04 · Wind and solar with storage<span class="sp-fl2"> · our pad beside it</span></span>
+          <div class="sp-pan"><div class="v2-stage sp-stage" style="--ar:1.3393" data-acd="windsolar" data-callouts="[{&quot;a&quot;:&quot;source&quot;,&quot;t&quot;:&quot;Wind, solar, storage&quot;,&quot;dx&quot;:-150,&quot;dy&quot;:-40},{&quot;a&quot;:&quot;tie&quot;,&quot;t&quot;:&quot;Firm block&quot;,&quot;dx&quot;:-170,&quot;dy&quot;:70},{&quot;a&quot;:&quot;pad&quot;,&quot;t&quot;:&quot;Our pad&quot;,&quot;s&quot;:&quot;AI modules · no engines&quot;,&quot;dx&quot;:200,&quot;dy&quot;:-70}]" data-callouts-phone="[{&quot;a&quot;:&quot;pad&quot;,&quot;t&quot;:&quot;Our pad&quot;,&quot;s&quot;:&quot;AI modules · no engines&quot;,&quot;dx&quot;:200,&quot;dy&quot;:-70}]" data-flows="[&quot;source-pad&quot;]" aria-label="Line drawing: wind turbines, solar rows and storage, tied in to our pad of AI modules"></div></div>
+          <span class="sp-swipe" aria-hidden="true">Swipe to see the whole site</span>
+          <figcaption><span class="sp-leg"><i></i>Energy along the tie-in</span><span>Schematic</span></figcaption>
+        </figure>
+        <div class="sp-bot">
+          <div class="sp-sizing">
+            <span class="sp-k sp-sample">Sample farm · 8 MW firm, with storage</span>
+            <div class="sp-nums">
+            <div class="sp-n"><span class="sp-nv">8<small>MW</small></span><span class="sp-nk">firm, with storage</span></div>
+            <div class="sp-n"><span class="sp-nv">7</span><span class="sp-nk">AI modules, ~1 MW each</span></div>
+            <div class="sp-n"><span class="sp-nv">~15</span><span class="sp-nk">acres of land</span></div>
+          </div>
+          </div>
+          <div class="sp-act">
+            <div class="sp-gets"><span class="sp-k">Every energy owner gets</span><ul><li>A land lease</li><li>Earnings on energy you could not use or sell</li><li>You keep the credits you hold today</li><li>Your operations carry on</li></ul></div>
+            <a class="sp-cta" href="submit-a-site">Get a free sizing <span class="arrow"></span></a>
+          </div>
+        </div>
+      </div>
+      <div role="tabpanel" id="pA-p-utility" aria-labelledby="pA-t-utility" hidden class="sp-panel">
+        <div class="sp-top">
+          <h3 class="v2-h3 sp-verdict">Spare capacity, sold to one steady customer</h3>
+          <p class="sp-p">We take a block at a substation with room to spare, or beside a standby or peaking plant, around the clock.</p>
+        </div>
+        <figure class="v2-fig sp-fig">
+          <span class="v2-figlabel">Fig 04.05 · Utilities and co-ops<span class="sp-fl2"> · our pad beside it</span></span>
+          <div class="sp-pan"><div class="v2-stage sp-stage" style="--ar:1.0789" data-acd="grid" data-callouts="[{&quot;a&quot;:&quot;source&quot;,&quot;t&quot;:&quot;Your substation&quot;,&quot;dx&quot;:0,&quot;dy&quot;:-70},{&quot;a&quot;:&quot;tie&quot;,&quot;t&quot;:&quot;Feeder&quot;,&quot;dx&quot;:0,&quot;dy&quot;:70},{&quot;a&quot;:&quot;pad&quot;,&quot;t&quot;:&quot;Our pad&quot;,&quot;s&quot;:&quot;AI modules · no engines&quot;,&quot;dx&quot;:0,&quot;dy&quot;:-80}]" data-callouts-phone="[{&quot;a&quot;:&quot;pad&quot;,&quot;t&quot;:&quot;Our pad&quot;,&quot;s&quot;:&quot;AI modules · no engines&quot;,&quot;dx&quot;:0,&quot;dy&quot;:-80}]" data-flows="[&quot;source-pad&quot;]" aria-label="Line drawing: a substation and transmission line with a feeder to our pad of AI modules"></div></div>
+          <span class="sp-swipe" aria-hidden="true">Swipe to see the whole site</span>
+          <figcaption><span class="sp-leg"><i></i>Energy along the tie-in</span><span>Schematic</span></figcaption>
+        </figure>
+        <div class="sp-bot">
+          <div class="sp-sizing">
+            <span class="sp-k sp-sample">Sample substation · 20 MW of firm service</span>
+            <div class="sp-nums">
+            <div class="sp-n"><span class="sp-nv">20<small>MW</small></span><span class="sp-nk">steady load</span></div>
+            <div class="sp-n"><span class="sp-nv">18</span><span class="sp-nk">AI modules, ~1 MW each</span></div>
+            <div class="sp-n"><span class="sp-nv">~29</span><span class="sp-nk">acres of land</span></div>
+          </div>
+          </div>
+          <div class="sp-act">
+            <div class="sp-gets"><span class="sp-k">Every energy owner gets</span><ul><li>A land lease</li><li>Earnings on energy you could not use or sell</li><li>You keep the credits you hold today</li><li>Your operations carry on</li></ul></div>
+            <a class="sp-cta" href="submit-a-site">Get a free sizing <span class="arrow"></span></a>
+          </div>
+        </div>
+      </div>
+      <div role="tabpanel" id="pA-p-industrial" aria-labelledby="pA-t-industrial" hidden class="sp-panel">
+        <div class="sp-top">
+          <h3 class="v2-h3 sp-verdict">Reuse the power, roads and zoning already there</h3>
+          <p class="sp-p">Closed plants, industrial parks and energized buildings often have a substation, gas tap, roads and heavy-use zoning. Reusing them shortens the build.</p>
+        </div>
+        <figure class="v2-fig sp-fig is-wide">
+          <span class="v2-figlabel">Fig 04.06 · Industrial sites<span class="sp-fl2"> · our pad beside it</span></span>
+          <div class="sp-pan"><div class="v2-stage sp-stage" style="--ar:3.0141" data-acd="site-4" data-callouts="[{&quot;a&quot;:&quot;meter&quot;,&quot;t&quot;:&quot;Gas tap or substation, in place&quot;,&quot;dx&quot;:0,&quot;dy&quot;:-70},{&quot;a&quot;:&quot;modules&quot;,&quot;t&quot;:&quot;4 AI modules&quot;,&quot;dx&quot;:0,&quot;dy&quot;:-80}]" data-callouts-phone="[{&quot;a&quot;:&quot;modules&quot;,&quot;t&quot;:&quot;4 AI modules&quot;,&quot;dx&quot;:0,&quot;dy&quot;:-80}]" data-flows="[&quot;energy-engines&quot;,&quot;engines-switchgear&quot;,&quot;switchgear-modules&quot;]" aria-label="Line drawing: a site with a gas tap at the fence, engines and four AI modules"></div></div>
+          <span class="sp-swipe" aria-hidden="true">Swipe to see the whole site</span>
+          <figcaption><span class="sp-leg"><i></i>Energy along the tie-in</span><span>Schematic</span></figcaption>
+        </figure>
+        <div class="sp-bot">
+          <div class="sp-sizing">
+            <span class="sp-k sp-sample">Sample park · 4.5 MW in place</span>
+            <div class="sp-nums">
+            <div class="sp-n"><span class="sp-nv">4.5<small>MW</small></span><span class="sp-nk">in place</span></div>
+            <div class="sp-n"><span class="sp-nv">4</span><span class="sp-nk">AI modules</span></div>
+            <div class="sp-n"><span class="sp-nv">~10</span><span class="sp-nk">acres · existing pads count</span></div>
+          </div>
+          </div>
+          <div class="sp-act">
+            <div class="sp-gets"><span class="sp-k">Every energy owner gets</span><ul><li>A land lease</li><li>Earnings on energy you could not use or sell</li><li>You keep the credits you hold today</li><li>Your operations carry on</li></ul></div>
+            <a class="sp-cta" href="submit-a-site">Get a free sizing <span class="arrow"></span></a>
+          </div>
+        </div>
       </div>
     </div>
-    <p class="dim" style="font-size:14px;margin-top:20px">Illustrative only. Timelines vary by site and jurisdiction.</p>
+    <div class="sp-path" aria-label="The path from first email to a running site">
+      <ol class="sp-steps">
+        <li class="is-free"><i></i><span class="sp-sn">01</span><span class="sp-sl">Introduction</span></li>
+        <li class="is-free"><i></i><span class="sp-sn">02</span><span class="sp-sl">Review</span></li>
+        <li class="is-sign"><i></i><span class="sp-sn">03</span><span class="sp-sl">Agreement</span></li>
+        <li><i></i><span class="sp-sn">04</span><span class="sp-sl">Design</span></li>
+        <li><i></i><span class="sp-sn">05</span><span class="sp-sl">Build</span></li>
+        <li><i></i><span class="sp-sn">06</span><span class="sp-sl">Operate</span></li>
+      </ol>
+      <div class="sp-path-foot">
+        <p class="sp-note">You can stop at any point before the agreement is signed.</p>
+        <a class="sp-more" href="how-it-works#partner">Does my site fit? Every step <span class="arrow"></span></a>
+      </div>
+    </div>
+    <p class="sp-cap"><span class="sp-k">Capital partners</span> Site equity and project debt. <a href="contact">Talk to us <span class="arrow"></span></a></p>
+  </div>
+</section>
+
+<!-- Home block 05, How it works teaser: one thread through six line marks, a slow beam lights each mark as it passes.
+     Phone: the thread runs down the left. Marks are drawn by assets/blocks/hiw.js; each links to its chapter on how-it-works.html. -->
+<section class="v3 dark wide hDt" id="hiw-teaser-D" aria-labelledby="hDt-h" data-hdt>
+  <div class="v3-space" aria-hidden="true"></div>
+  <div class="v3-horizon" aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="v3-head split">
+      <div><p class="v3-eyebrow"><b>05</b> How it works</p><h2 class="v3-title" id="hDt-h">One site, from the energy to the&nbsp;chip.</h2></div>
+      <p class="v3-lede">Energy comes in at a meter and leaves as AI compute on fiber. Follow the thread through six short&nbsp;chapters.</p>
+    </header>
+    <div class="hDt-stage">
+      <svg class="hDt-thread" data-hdt-thread aria-hidden="true" focusable="false"></svg>
+      <ol class="hDt-list" aria-label="Chapters of How it works">
+        <li><a href="how-it-works#energy"><span class="hDt-mk" data-mk="energy" aria-hidden="true"></span><span class="hDt-tx"><b>Energy</b><small>Many sources, one meter</small></span></a></li>
+        <li><a href="how-it-works#power"><span class="hDt-mk" data-mk="power" aria-hidden="true"></span><span class="hDt-tx"><b>Power</b><small>4 + 1 engines, one spare</small></span></a></li>
+        <li><a href="how-it-works#hall"><span class="hDt-mk" data-mk="hall" aria-hidden="true"></span><span class="hDt-tx"><b>The hall</b><small>About 1 MW of IT a module</small></span></a></li>
+        <li><a href="how-it-works#rack"><span class="hDt-mk" data-mk="rack" aria-hidden="true"></span><span class="hDt-tx"><b>Rack and fiber</b><small>Over 130 kW a rack</small></span></a></li>
+        <li><a href="how-it-works#time"><span class="hDt-mk" data-mk="time" aria-hidden="true"></span><span class="hDt-tx"><b>Time</b><small>Ready while grid studies run</small></span></a></li>
+        <li><a href="how-it-works#deal"><span class="hDt-mk" data-mk="deal" aria-hidden="true"></span><span class="hDt-tx"><b>The deal</b><small>Three parties, a clear split</small></span></a></li>
+      </ol>
+      <p class="sr">A glowing thread runs through six line drawings: sources merging into one meter, five engines with their load bars, a module with its liquid loop and dry cooler, a rack beside a gauge, two time bars of very different length, and three parties linked by flows.</p>
+    </div>
+    <div class="hDt-go">
+      <a class="v3-link" href="how-it-works">See how a site works</a>
+      <p class="v3-fine">Line drawings, for illustration.</p>
+    </div>
   </div>
 </section>
 
@@ -334,6 +871,14 @@
     </div>
   </div>
 </section>
+
+<script src="assets/blocks/acd.js?v=3808831b" defer></script>
+<script src="assets/blocks/kit.js?v=e6569c65" defer></script>
+<script src="assets/blocks/deliver.js?v=c8afada3" defer></script>
+<script src="assets/blocks/cluster.js?v=b7902307" defer></script>
+<script src="assets/blocks/wait.js?v=84f619cb" defer></script>
+<script src="assets/blocks/partner.js?v=37af79dd" defer></script>
+<script src="assets/blocks/hiw.js?v=954b4b38" defer></script>
   </main>
 
   <footer class="foot">

@@ -1,0 +1,139 @@
+<!-- What we deliver, option A "Exploded section" (v4 round 2, job 37). The same idea as round 1 (a site pulled apart into six
+     layers, a bright split between "You bring" and "We deliver"), drawn in a different language from Partner a site A:
+     a flat front elevation, like an architect's section, with six wide bands spread apart vertically (land, energy at the meter,
+     power made on site, the hall, racks and the liquid loop, servers). Drawn by deliver-A.js as our own SVG; no ACD drawings,
+     no renders. Energy rises up one central riser as a slow beam; the stack breathes apart and together slowly.
+     Stills: default = owners, level 02. ?tab=xa-o1|xa-o2|xa-o3 or ?tab=xa-aud-t,xa-t1|xa-t2|xa-t3. -->
+<section class="v3 dark xa" id="deliver" aria-labelledby="xa-h">
+  <div class="v3-space" aria-hidden="true"></div>
+  <div class="v3-horizon" aria-hidden="true"></div>
+  <div class="wrap" data-v3-tabs>
+    <header class="v3-head split xa-head">
+      <div>
+        <p class="v3-eyebrow v3-rise"><b>01</b> What we deliver</p>
+        <h2 class="v3-title xa-title v3-rise" id="xa-h">Bring what you have. <span class="xa-br">We deliver the&nbsp;rest.</span></h2>
+      </div>
+      <div class="xa-seg-row v3-rise">
+        <div class="v3-seg xa-seg" role="tablist" aria-label="Who you are">
+          <button type="button" role="tab" id="xa-aud-o" aria-controls="xa-pa-o" aria-selected="true">Energy owners</button>
+          <button type="button" role="tab" id="xa-aud-t" aria-controls="xa-pa-t" aria-selected="false">AI companies</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Energy owners: they bring the bottom of the stack -->
+    <div class="xa-aud" role="tabpanel" id="xa-pa-o" aria-labelledby="xa-aud-o" data-v3-tabs>
+      <div class="xa-levels" role="tablist" aria-label="Levels for energy owners">
+        <button type="button" role="tab" id="xa-o1" aria-controls="xa-l-o1" aria-selected="false"><b>01</b><span>Lease the land</span></button>
+        <button type="button" role="tab" id="xa-o2" aria-controls="xa-l-o2" aria-selected="true"><b>02</b><span>Supply the energy</span></button>
+        <button type="button" role="tab" id="xa-o3" aria-controls="xa-l-o3" aria-selected="false"><b>03</b><span>The full site on your energy</span></button>
+      </div>
+      <div class="xa-level" role="tabpanel" id="xa-l-o1" aria-labelledby="xa-o1" data-cut="1"
+           data-you="The land" data-we="Everything built on it">
+        <p class="v3-p">You lease us the land. We permit, build and run everything on it, and your operations carry on.</p>
+        <div class="xa-fig"><span class="v3-num">~11<small>acres</small></span><span class="xa-cap">For a sample 5&nbsp;MW site</span></div>
+      </div>
+      <div class="xa-level" role="tabpanel" id="xa-l-o2" aria-labelledby="xa-o2" data-cut="2"
+           data-you="Land and energy" data-we="Everything past your meter">
+        <p class="v3-p">Add the energy your site produces, metered at your fence. It earns where it had no buyer.</p>
+        <div class="xa-fig"><span class="v3-num">5–10<small>yr</small></span><span class="xa-cap">Energy agreement, matched to the tenant lease</span></div>
+      </div>
+      <div class="xa-level" role="tabpanel" id="xa-l-o3" aria-labelledby="xa-o3" data-cut="2" data-crown="1"
+           data-you="Land and energy" data-we="The whole site, leased to an AI tenant">
+        <p class="v3-p">Your land and energy run a whole AI data center, built and run by us and leased to an AI tenant.</p>
+        <div class="xa-fig"><span class="v3-num">4 + 1</span><span class="xa-cap">Engines share the load, one spare designed in</span></div>
+      </div>
+    </div>
+
+    <!-- AI companies: they bring the top of the stack -->
+    <div class="xa-aud" role="tabpanel" id="xa-pa-t" aria-labelledby="xa-aud-t" data-v3-tabs hidden>
+      <div class="xa-levels" role="tablist" aria-label="Levels for AI companies">
+        <button type="button" role="tab" id="xa-t1" aria-controls="xa-l-t1" aria-selected="true"><b>01</b><span>Powered hall</span></button>
+        <button type="button" role="tab" id="xa-t2" aria-controls="xa-l-t2" aria-selected="false"><b>02</b><span>Rack-ready</span></button>
+        <button type="button" role="tab" id="xa-t3" aria-controls="xa-l-t3" aria-selected="false"><b>03</b><span>Across a region</span></button>
+      </div>
+      <div class="xa-level" role="tabpanel" id="xa-l-t1" aria-labelledby="xa-t1" data-cut="4"
+           data-you="Racks and servers" data-we="A powered, cooled hall">
+        <p class="v3-p">A secure hall of factory-built modules with firm power made on site. You bring the racks and do the fit-out.</p>
+        <div class="xa-fig"><span class="v3-num">~1<small>MW</small></span><span class="xa-cap">Of IT per factory-built, liquid-cooled module</span></div>
+      </div>
+      <div class="xa-level" role="tabpanel" id="xa-l-t2" aria-labelledby="xa-t2" data-cut="5"
+           data-you="Your servers" data-we="Racks, power and cooling">
+        <p class="v3-p">Plus racks, power and liquid cooling to each rack, and fiber to your cage. You roll in your servers.</p>
+        <div class="xa-fig"><span class="v3-num">130+<small>kW</small></span><span class="xa-cap">Per liquid-cooled rack, GB300 NVL72-class</span></div>
+      </div>
+      <div class="xa-level" role="tabpanel" id="xa-l-t3" aria-labelledby="xa-t3" data-cut="5" data-region="1"
+           data-you="Your servers" data-we="Rack-ready, across a region">
+        <p class="v3-p">Rack-ready at several sites in one region, under one master lease. Each site joins as it is ready.</p>
+        <div class="xa-fig"><span class="v3-num">1<small>lease</small></span><span class="xa-cap">One master lease for several sites of about 1–5&nbsp;MW</span></div>
+      </div>
+    </div>
+
+    <!-- The exploded section. deliver-A.js draws it (our own flat elevation, not the ACD drawings); bands, labels and the split move with the level. -->
+    <figure class="xa-stage">
+      <div class="xa-art" data-xa-art role="img" aria-label="A section through an AI data center, pulled apart into six horizontal bands: the land with a level pad, energy at the meter, power made on site with four engines and a spare, the hall of AI modules and dry coolers, a rack row with its liquid loop, and the servers. A bright line splits what you bring from what we deliver, and energy rises up a central riser."></div>
+      <p class="xa-sr" aria-live="polite" data-xa-live></p>
+    </figure>
+    <div class="xa-foot">
+      <div class="xa-links">
+        <a class="v3-link" href="how-it-works.html#deliver">How a site comes together</a>
+        <a class="v3-link xa-cl" href="#cluster">Standalone or cluster</a>
+      </div>
+      <p class="xa-note">Section drawing, for illustration. Each layer is drawn at its own scale.</p>
+    </div>
+
+    <details class="v3-drawer xa-drawer v3-rise">
+      <summary>What each level includes <small>Six levels, each with the one before it</small></summary>
+      <div class="v3-drawer-in xa-cols">
+        <div>
+          <h3 class="v3-h3">Energy owners</h3>
+          <dl class="xa-dl">
+            <dt><b>01</b> Lease the land <span>~11 acres for a sample 5 MW site (5 acres + 1.2 per MW)</span></dt>
+            <dd><i>You provide</i> The land, with road access.</dd>
+            <dd><i>We deliver</i> Permits, the build and the crew: everything on the land, built and run by us.</dd>
+            <dd><i>You get</i> An option while studies run, then a long-term ground lease. Your operations carry on.</dd>
+            <dd><i>Suits</i> Landowners and site owners next to firm energy.</dd>
+
+            <dt><b>02</b> Supply the energy <span>5–10 yr energy agreement, matched to the tenant lease</span></dt>
+            <dd><i>You provide</i> Level 01, plus a long-term agreement for the gas, power or other energy your site produces, metered at your fence.</dd>
+            <dd><i>We deliver</i> Everything past the meter.</dd>
+            <dd><i>You get</i> Earnings on energy you could not use or sell. Your environmental credits stay yours.</dd>
+            <dd><i>Suits</i> Producers with energy that has no buyer nearby, or is flared or curtailed.</dd>
+
+            <dt><b>03</b> The full site on your energy <span>4 + 1 engines share the load, one spare</span></dt>
+            <dd><i>You provide</i> The land and the energy, as in level 02.</dd>
+            <dd><i>We deliver</i> Power made on site, the module hall, cooling, fiber and the crew that runs it, leased to an AI tenant.</dd>
+            <dd><i>You get</i> The whole site put to work beside your own operations.</dd>
+            <dd><i>Suits</i> Owners with steady energy who want the whole site put to work.</dd>
+          </dl>
+          <ul class="xa-terms" aria-label="For energy owners, at every level">
+            <li>A land lease</li><li>Earnings on energy you could not use or sell</li><li>You keep the credits you hold today</li><li>Your operations carry on</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="v3-h3">AI companies</h3>
+          <dl class="xa-dl">
+            <dt><b>01</b> Powered hall <span>~1 MW of IT per factory-built, liquid-cooled module</span></dt>
+            <dd><i>We deliver</i> A secure hall of factory-built modules with firm power made on site, a spare engine designed in, cooling and fiber.</dd>
+            <dd><i>You bring</i> Racks, servers and the fit-out.</dd>
+            <dd><i>Suits</i> Teams with their own rack designs and an operations crew.</dd>
+
+            <dt><b>02</b> Rack-ready <span>130+ kW per liquid-cooled rack, GB300 NVL72-class</span></dt>
+            <dd><i>We deliver</i> Level 01, plus racks, power to each rack, liquid cooling to the rack, fiber to your cage and remote hands.</dd>
+            <dd><i>You bring</i> Your servers, network gear and workloads.</dd>
+            <dd><i>Suits</i> Teams who want to install hardware and start.</dd>
+
+            <dt><b>03</b> Across a region <span>1 master lease for several sites of about 1–5 MW</span></dt>
+            <dd><i>We deliver</i> Level 02 at several sites in one region, with one crew and shared spares. Each site joins as it is ready.</dd>
+            <dd><i>You bring</i> Inference workloads spread across the sites.</dd>
+            <dd><i>See</i> <a class="xa-inline" href="#cluster">Standalone or cluster</a></dd>
+          </dl>
+          <ul class="xa-terms" aria-label="For AI companies, at every level">
+            <li>Leased per kW of IT, monthly</li><li>Power and fuel passed through at cost</li><li>Multi-year terms</li><li>Your hardware stays yours</li>
+          </ul>
+        </div>
+        <p class="v3-fine xa-finep">Sample figures, for illustration; each site is sized once it is studied.</p>
+      </div>
+    </details>
+  </div>
+</section>

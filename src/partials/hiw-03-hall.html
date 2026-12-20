@@ -1,0 +1,72 @@
+<!-- How it works D, chapter 03 The hall. Scene: a section through one factory-built module (power container, busway, racks, CDU),
+     its sealed liquid loop circulating below, and two dry coolers giving the heat away. The thread is the power: container, busway, out. -->
+<article class="hD-ch" id="hall" data-ch="hall" data-side="l" aria-labelledby="hD-hall-h">
+  <figure class="hD-scene" data-scene="hall" role="img" aria-label="Line drawing, a section through one AI module: power comes in through the power container and runs along an overhead busway to six liquid-cooled racks and a coolant distribution unit. Below, a sealed liquid loop circulates slowly from the racks out to two dry coolers on the right, which give the heat to the air, with no evaporative water.">
+    <svg viewBox="0 0 1000 700" aria-hidden="true" focusable="false">
+      <!-- the liquid loop, sealed: warm out along the top run, cool back along the bottom -->
+      <path class="m loop" d="M280 498 H930 A28 28 0 0 1 958 526 V530 A28 28 0 0 1 930 558 H280 A28 28 0 0 1 252 530 V526 A28 28 0 0 1 280 498 Z"/>
+      <path class="lp" d="M280 498 H930 A28 28 0 0 1 958 526 V530 A28 28 0 0 1 930 558 H280 A28 28 0 0 1 252 530 V526 A28 28 0 0 1 280 498 Z"/>
+      <g class="m"><line x1="276" y1="460" x2="276" y2="498"/><line x1="344" y1="460" x2="344" y2="498"/><line x1="412" y1="460" x2="412" y2="498"/><line x1="480" y1="460" x2="480" y2="498"/><line x1="548" y1="460" x2="548" y2="498"/><line x1="616" y1="460" x2="616" y2="498"/><line x1="670" y1="460" x2="670" y2="498"/><line x1="800" y1="432" x2="800" y2="498"/><line x1="910" y1="432" x2="910" y2="498"/></g>
+      <!-- power container -->
+      <g>
+        <rect class="k fb" x="56" y="250" width="148" height="222" rx="3"/>
+        <rect class="h" x="72" y="300" width="52" height="156"/><rect class="h" x="136" y="300" width="52" height="156"/>
+        <g class="h"><line x1="72" y1="276" x2="188" y2="276"/><line x1="72" y1="284" x2="188" y2="284"/></g>
+      </g>
+      <!-- the module: shell, floor, six racks, the CDU, busway tap-offs -->
+      <g>
+        <rect class="k fb" x="218" y="220" width="484" height="262" rx="4"/>
+        <line class="h" x1="218" y1="236" x2="702" y2="236"/>
+        <line class="h" x1="218" y1="466" x2="702" y2="466"/>
+        <g class="m"><line x1="276" y1="262" x2="276" y2="300"/><line x1="344" y1="262" x2="344" y2="300"/><line x1="412" y1="262" x2="412" y2="300"/><line x1="480" y1="262" x2="480" y2="300"/><line x1="548" y1="262" x2="548" y2="300"/><line x1="616" y1="262" x2="616" y2="300"/></g>
+        <g class="rk">
+          <rect class="k fb" x="250" y="300" width="52" height="160"/><rect class="k fb" x="318" y="300" width="52" height="160"/><rect class="k fb" x="386" y="300" width="52" height="160"/>
+          <rect class="k fb" x="454" y="300" width="52" height="160"/><rect class="k fb" x="522" y="300" width="52" height="160"/><rect class="k fb" x="590" y="300" width="52" height="160"/>
+        </g>
+        <g class="h">
+          <path d="M256 318 h40 M256 334 h40 M256 350 h40 M256 366 h40 M256 382 h40 M256 398 h40 M256 414 h40 M256 430 h40 M256 446 h40"/>
+          <path d="M324 318 h40 M324 334 h40 M324 350 h40 M324 366 h40 M324 382 h40 M324 398 h40 M324 414 h40 M324 430 h40 M324 446 h40"/>
+          <path d="M392 318 h40 M392 334 h40 M392 350 h40 M392 366 h40 M392 382 h40 M392 398 h40 M392 414 h40 M392 430 h40 M392 446 h40"/>
+          <path d="M460 318 h40 M460 334 h40 M460 350 h40 M460 366 h40 M460 382 h40 M460 398 h40 M460 414 h40 M460 430 h40 M460 446 h40"/>
+          <path d="M528 318 h40 M528 334 h40 M528 350 h40 M528 366 h40 M528 382 h40 M528 398 h40 M528 414 h40 M528 430 h40 M528 446 h40"/>
+          <path d="M596 318 h40 M596 334 h40 M596 350 h40 M596 366 h40 M596 382 h40 M596 398 h40 M596 414 h40 M596 430 h40 M596 446 h40"/>
+        </g>
+        <g class="led"><circle cx="294" cy="312" r="2.2"/><circle cx="362" cy="312" r="2.2"/><circle cx="430" cy="312" r="2.2"/><circle cx="498" cy="312" r="2.2"/><circle cx="566" cy="312" r="2.2"/><circle cx="634" cy="312" r="2.2"/></g>
+        <rect class="k fb" x="652" y="330" width="38" height="130"/><circle class="m" cx="671" cy="360" r="10"/><line class="h" x1="660" y1="392" x2="682" y2="392"/><line class="h" x1="660" y1="402" x2="682" y2="402"/>
+      </g>
+      <!-- two dry coolers, V-bank, in elevation; heat leaving above -->
+      <g>
+        <rect class="k fb" x="746" y="336" width="108" height="96" rx="2"/><polyline class="m" points="752,342 800,426 848,342"/><line class="h" x1="760" y1="426" x2="840" y2="426"/>
+        <rect class="k fb" x="756" y="322" width="22" height="14"/><rect class="k fb" x="789" y="322" width="22" height="14"/><rect class="k fb" x="822" y="322" width="22" height="14"/>
+        <rect class="k fb" x="856" y="336" width="108" height="96" rx="2"/><polyline class="m" points="862,342 910,426 958,342"/><line class="h" x1="870" y1="426" x2="950" y2="426"/>
+        <rect class="k fb" x="866" y="322" width="22" height="14"/><rect class="k fb" x="899" y="322" width="22" height="14"/><rect class="k fb" x="932" y="322" width="22" height="14"/>
+        <g class="heat"><path d="M767 306 q -6 -12 0 -24 t 0 -24"/><path d="M800 306 q -6 -12 0 -24 t 0 -24" style="--d:-1.4s"/><path d="M833 306 q -6 -12 0 -24 t 0 -24" style="--d:-2.6s"/><path d="M877 306 q -6 -12 0 -24 t 0 -24" style="--d:-.7s"/><path d="M910 306 q -6 -12 0 -24 t 0 -24" style="--d:-2s"/><path d="M943 306 q -6 -12 0 -24 t 0 -24" style="--d:-3.1s"/></g>
+      </g>
+      <line class="h" x1="40" y1="600" x2="980" y2="600"/>
+      <!-- the thread: into the power container, along the busway over the racks, out past the module -->
+      <path class="th" data-th d="M130 0 L130 262 L720 262 L720 700"/>
+    </svg>
+    <div class="dls" aria-hidden="true">
+      <span class="dl up" style="left:46%;top:30.5%">AI module<small class="ph-x">about 1 MW of IT</small></span>
+      <span class="dl" style="left:13%;top:69%">Power<br>container</span>
+      <span class="dl up ph-x" style="left:67.1%;top:46.6%">CDU</span>
+      <span class="dl up" style="left:85.5%;top:38.5%">Dry coolers<small class="ph-x">no evaporative water</small></span>
+      <span class="dl" style="left:46%;top:81.5%">Liquid loop, sealed</span>
+    </div>
+  </figure>
+  <div class="hD-say">
+    <p class="v3-eyebrow"><b>03</b> The hall</p>
+    <h2 class="v3-title" id="hD-hall-h">Built in a factory, about 1&nbsp;MW at a&nbsp;time.</h2>
+    <p class="hD-lede">Each module is factory-built and liquid-cooled, with its own power container. Heat leaves through dry coolers on a sealed loop, with no evaporative water by design. Past 50&nbsp;MW of IT, a prefab building takes&nbsp;over.</p>
+    <div class="hD-stats">
+      <div><span class="v3-num m">~1<small>MW</small></span><p>Of IT per factory-built module</p></div>
+      <div><span class="v3-num m">25<small>MW</small></span><p>A hall, in a prefab building past 50&nbsp;MW of IT</p></div>
+      <div><span class="v3-num m">1.2</span><p>Design PUE, a design figure, not measured</p></div>
+    </div>
+    <div class="hD-go">
+      <button type="button" class="hD-more" data-hd-open="sh-hall" aria-haspopup="dialog">More on the hall</button>
+      <p class="hD-inside">Build type by size, why a building past 50 MW, the module, the liquid loop and the dry coolers</p>
+    </div>
+  </div>
+<!--include:hiw-sheet-hall-->
+</article>

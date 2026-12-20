@@ -1,0 +1,73 @@
+<!-- How it works D, chapter 04 Rack and fiber. Scene: one rack in elevation (power shelf, 18 trays, liquid manifolds), a tray opened
+     to its cold plates, a big gauge past 130 kW, and fiber leaving by two routes. The thread is the power down through the rack. -->
+<article class="hD-ch" id="rack" data-ch="rack" data-side="r" aria-labelledby="hD-rack-h">
+  <figure class="hD-scene" data-scene="rack" role="img" aria-label="Line drawing, front on: one liquid-cooled rack with its power shelf on top, eighteen compute trays and the coolant manifolds on both sides. One tray is drawn open beside it, with a cold plate on every chip and coolant flowing through. A large gauge reads past 130 kilowatts a rack, with a dashed arc on to over 220 kilowatts next. Fiber leaves the rack by two diverse routes.">
+    <svg viewBox="0 0 1000 700" aria-hidden="true" focusable="false">
+      <!-- the gauge: 0 to 240 kW over the top, filled past 130 -->
+      <path class="h gtrk" d="M590 300 A170 170 0 0 1 930 300"/>
+      <path class="gnx" d="M808.3 137 A170 170 0 0 1 924.2 256"/>
+      <path class="gfill" pathLength="100" d="M590 300 A170 170 0 0 1 808.3 137"/>
+      <g class="k"><line x1="610" y1="300" x2="578" y2="300"/><line x1="630.1" y1="225" x2="602.4" y2="209"/><line x1="685" y1="170.1" x2="669" y2="142.4"/><line x1="779.6" y1="151.3" x2="783.8" y2="119.6"/><line x1="904.9" y1="261.2" x2="935.8" y2="252.9"/></g>
+      <line class="k gndl" x1="760" y1="300" x2="802.6" y2="156.2"/>
+      <circle class="k fb" cx="760" cy="300" r="7"/>
+      <line class="h" x1="560" y1="300" x2="960" y2="300"/>
+      <!-- fiber: two diverse routes leaving the rack -->
+      <path class="m" d="M470 500 C 600 500 640 470 1000 470"/>
+      <path class="m" d="M470 500 C 600 500 660 610 1000 610"/>
+      <g class="fo"><path d="M470 500 C 600 500 640 470 1000 470"/><path d="M470 500 C 600 500 660 610 1000 610" style="--d:-1.9s"/></g>
+      <rect class="k fb" x="470" y="490" width="22" height="20"/>
+      <!-- the rack -->
+      <rect class="k fb" x="300" y="70" width="170" height="570" rx="3"/>
+      <rect class="h" x="312" y="82" width="146" height="546"/>
+      <rect class="m fb" x="322" y="92" width="126" height="28"/>
+      <line class="h" x1="334" y1="106" x2="368" y2="106"/><line class="h" x1="402" y1="106" x2="436" y2="106"/>
+      <g><rect class="h" x="324" y="132" width="122" height="18"/><rect class="h" x="324" y="158" width="122" height="18"/><rect class="h" x="324" y="184" width="122" height="18"/><rect class="h" x="324" y="210" width="122" height="18"/><rect class="h" x="324" y="236" width="122" height="18"/><rect class="h" x="324" y="262" width="122" height="18"/><rect class="h" x="324" y="288" width="122" height="18"/><rect class="h" x="324" y="314" width="122" height="18"/><rect class="h" x="324" y="340" width="122" height="18"/><rect class="h" x="324" y="366" width="122" height="18"/><rect class="h" x="324" y="392" width="122" height="18"/><rect class="h" x="324" y="418" width="122" height="18"/><rect class="h" x="324" y="444" width="122" height="18"/><rect class="h" x="324" y="470" width="122" height="18"/><rect class="h" x="324" y="496" width="122" height="18"/><rect class="h" x="324" y="522" width="122" height="18"/><rect class="h" x="324" y="548" width="122" height="18"/><rect class="h" x="324" y="574" width="122" height="18"/></g>
+<g class="qd"><circle cx="316" cy="141" r="2.6"/><circle cx="454" cy="141" r="2.6"/><circle cx="316" cy="167" r="2.6"/><circle cx="454" cy="167" r="2.6"/><circle cx="316" cy="193" r="2.6"/><circle cx="454" cy="193" r="2.6"/><circle cx="316" cy="219" r="2.6"/><circle cx="454" cy="219" r="2.6"/><circle cx="316" cy="245" r="2.6"/><circle cx="454" cy="245" r="2.6"/><circle cx="316" cy="271" r="2.6"/><circle cx="454" cy="271" r="2.6"/><circle cx="316" cy="297" r="2.6"/><circle cx="454" cy="297" r="2.6"/><circle cx="316" cy="323" r="2.6"/><circle cx="454" cy="323" r="2.6"/><circle cx="316" cy="349" r="2.6"/><circle cx="454" cy="349" r="2.6"/><circle cx="316" cy="375" r="2.6"/><circle cx="454" cy="375" r="2.6"/><circle cx="316" cy="401" r="2.6"/><circle cx="454" cy="401" r="2.6"/><circle cx="316" cy="427" r="2.6"/><circle cx="454" cy="427" r="2.6"/><circle cx="316" cy="453" r="2.6"/><circle cx="454" cy="453" r="2.6"/><circle cx="316" cy="479" r="2.6"/><circle cx="454" cy="479" r="2.6"/><circle cx="316" cy="505" r="2.6"/><circle cx="454" cy="505" r="2.6"/><circle cx="316" cy="531" r="2.6"/><circle cx="454" cy="531" r="2.6"/><circle cx="316" cy="557" r="2.6"/><circle cx="454" cy="557" r="2.6"/><circle cx="316" cy="583" r="2.6"/><circle cx="454" cy="583" r="2.6"/></g>
+<g class="chip"><rect x="352" y="136" width="18" height="10"/><rect x="392" y="136" width="18" height="10"/><rect x="352" y="162" width="18" height="10"/><rect x="392" y="162" width="18" height="10"/><rect x="352" y="188" width="18" height="10"/><rect x="392" y="188" width="18" height="10"/><rect x="352" y="214" width="18" height="10"/><rect x="392" y="214" width="18" height="10"/><rect x="352" y="240" width="18" height="10"/><rect x="392" y="240" width="18" height="10"/><rect x="352" y="266" width="18" height="10"/><rect x="392" y="266" width="18" height="10"/><rect x="352" y="292" width="18" height="10"/><rect x="392" y="292" width="18" height="10"/><rect x="352" y="318" width="18" height="10"/><rect x="392" y="318" width="18" height="10"/><rect x="352" y="344" width="18" height="10"/><rect x="392" y="344" width="18" height="10"/><rect x="352" y="370" width="18" height="10"/><rect x="392" y="370" width="18" height="10"/><rect x="352" y="396" width="18" height="10"/><rect x="392" y="396" width="18" height="10"/><rect x="352" y="422" width="18" height="10"/><rect x="392" y="422" width="18" height="10"/><rect x="352" y="448" width="18" height="10"/><rect x="392" y="448" width="18" height="10"/><rect x="352" y="474" width="18" height="10"/><rect x="392" y="474" width="18" height="10"/><rect x="352" y="500" width="18" height="10"/><rect x="392" y="500" width="18" height="10"/><rect x="352" y="526" width="18" height="10"/><rect x="392" y="526" width="18" height="10"/><rect x="352" y="552" width="18" height="10"/><rect x="392" y="552" width="18" height="10"/><rect x="352" y="578" width="18" height="10"/><rect x="392" y="578" width="18" height="10"/></g>
+      <path class="m mf" d="M316 120 V612"/><path class="m mf" d="M454 120 V612"/>
+      <g class="cl"><path d="M316 120 V612"/><path d="M454 612 V120" style="--d:-1.2s"/></g>
+      <line class="h" x1="290" y1="648" x2="480" y2="648"/>
+      <!-- one tray, opened: a cold plate on every chip -->
+      <path class="h lead" d="M322 349 L250 362"/>
+      <rect class="k fb" x="30" y="300" width="220" height="124" rx="3"/>
+      <line class="m" x1="42" y1="326" x2="238" y2="326"/><line class="m" x1="42" y1="398" x2="238" y2="398"/>
+      <g class="cl"><path d="M42 326 H238"/><path d="M238 398 H42" style="--d:-.9s"/></g>
+      <g class="cp">
+        <rect class="k fb" x="46" y="342" width="38" height="38" rx="2"/><path class="h" d="M52 350 h26 v7 h-26 v7 h26 v7 h-26"/>
+        <rect class="k fb" x="96" y="342" width="38" height="38" rx="2"/><path class="h" d="M102 350 h26 v7 h-26 v7 h26 v7 h-26"/>
+        <rect class="k fb" x="146" y="342" width="38" height="38" rx="2"/><path class="h" d="M152 350 h26 v7 h-26 v7 h26 v7 h-26"/>
+        <rect class="k fb" x="196" y="342" width="38" height="38" rx="2"/><path class="h" d="M202 350 h26 v7 h-26 v7 h26 v7 h-26"/>
+      </g>
+      <g class="m"><line x1="58" y1="326" x2="58" y2="342"/><line x1="108" y1="326" x2="108" y2="342"/><line x1="158" y1="326" x2="158" y2="342"/><line x1="208" y1="326" x2="208" y2="342"/><line x1="72" y1="380" x2="72" y2="398"/><line x1="122" y1="380" x2="122" y2="398"/><line x1="172" y1="380" x2="172" y2="398"/><line x1="222" y1="380" x2="222" y2="398"/></g>
+      <!-- the thread: power into the shelf and down through the rack -->
+      <path class="th" data-th d="M385 0 L385 700"/>
+    </svg>
+    <div class="dls" aria-hidden="true">
+      <span class="dl gk ph-x" style="left:56%;top:46.5%">0</span>
+      <span class="dl gk" style="left:58.2%;top:27.8%">40</span>
+      <span class="dl gk" style="left:65.6%;top:17%">80</span>
+      <span class="dl gk on" style="left:78.6%;top:12.4%">130</span>
+      <span class="dl gk" style="left:95%;top:34%">220</span>
+      <span class="dl gauge" style="left:76%;top:45.5%"><b>130 kW +</b><small class="ph-x">a rack today, over 220 kW next</small></span>
+      <span class="dl up ph-x" style="left:14%;top:42%">A compute tray</span>
+      <span class="dl" style="left:14%;top:62%">Cold plates<br>on every chip</span>
+      <span class="dl r up" style="left:98%;top:66%;--pt:68.5%;--tf:translate(-100%,0)">Fiber, route 1</span>
+      <span class="dl r" style="left:98%;top:88.5%">Route 2<small class="ph-x">diverse, where the site allows</small></span>
+    </div>
+  </figure>
+  <div class="hD-say">
+    <p class="v3-eyebrow"><b>04</b> The rack and the fiber</p>
+    <h2 class="v3-title" id="hD-rack-h">Liquid to the chip. Fiber out two&nbsp;ways.</h2>
+    <p class="hD-lede">Racks run at over 130&nbsp;kW today, with room for over 220&nbsp;kW next. Power shelves take 480&nbsp;V directly, cold plates sit on every chip, and fiber leaves by two diverse routes where the site&nbsp;allows.</p>
+    <div class="hD-stats">
+      <div><span class="v3-num m">130<small>kW +</small></span><p>A rack today, liquid-cooled</p></div>
+      <div><span class="v3-num m">220<small>kW +</small></span><p>A rack next; the hall is designed for it</p></div>
+      <div><span class="v3-num m">2<small>routes</small></span><p>Of diverse fiber, where the site allows</p></div>
+    </div>
+    <div class="hD-go">
+      <button type="button" class="hD-more" data-hd-open="sh-rack" aria-haspopup="dialog">More on the rack and fiber</button>
+      <p class="hD-inside">Cooling matched to rack density, the rack, the fiber</p>
+    </div>
+  </div>
+<!--include:hiw-sheet-rack-->
+</article>

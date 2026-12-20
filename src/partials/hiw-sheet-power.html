@@ -1,0 +1,120 @@
+<!-- How it works D: the "More" sheet of chapter 02. Generated from the round-1 A drawers (_v4r1/src/sections/_hiwA4-02-power.html);
+     every drawer is one tab, its content kept word for word. Widgets are driven by v4/hiw-D.js. -->
+<dialog class="hD-sheet" id="sh-power" aria-labelledby="sh-power-h">
+  <div class="hD-sheet-in" data-v3-tabs>
+    <header class="hD-sheet-head">
+      <div><p class="v3-eyebrow"><b>02</b> Power made on site</p><h2 class="hD-sheet-t" id="sh-power-h">Power, in detail</h2></div>
+      <button type="button" class="hD-x" data-hd-close aria-label="Close the detail sheet"><i aria-hidden="true"></i></button>
+    </header>
+    <div class="v3-tabbar hD-sheet-tabs">
+      <div class="v3-tabs" role="tablist" aria-label="Power made on site: details">
+        <button type="button" role="tab" id="t-power-drill" aria-controls="power-drill" aria-selected="true">Take one engine out</button>
+        <button type="button" role="tab" id="t-power-example" aria-controls="power-example" aria-selected="false">Worked example</button>
+        <button type="button" role="tab" id="t-power-campus" aria-controls="power-campus" aria-selected="false">Campus scale</button>
+        <button type="button" role="tab" id="t-power-parts" aria-controls="power-parts" aria-selected="false">Engines, battery, switchgear</button>
+      </div>
+    </div>
+    <div class="hD-sheet-body">
+      <section role="tabpanel" id="power-drill" aria-labelledby="t-power-drill" class="hD-pane">
+        <header class="hD-pane-head"><h3 class="hD-pane-h">Take one engine out: watch the spare and the battery</h3><p class="hD-pane-sub">a sample 1.4 MW site</p></header>
+        <div class="hD-pane-in">
+          <div class="hA-n1" data-hA-n1 data-phase="normal">
+            <div class="hA-n1-top">
+              <dl class="hA-n1-tot">
+                <div><dt>Site load</dt><dd>1.4 MW</dd></div>
+                <div><dt>Running</dt><dd data-n1-run>4 × 400 kW</dd></div>
+                <div><dt>Installed</dt><dd>2.0 MW</dd></div>
+                <div><dt>Battery</dt><dd data-n1-bat>0 kW</dd></div>
+              </dl>
+              <button type="button" class="hA-btn" data-n1-go aria-pressed="false"><span data-n1-label>Take one engine out</span></button>
+            </div>
+            <ol class="hA-gens" aria-label="Five engines and a battery">
+              <li data-g="1" data-s="run"><b>E1</b><span data-gs>Running</span><i class="hA-bar"><i style="--l:.875"></i></i><em data-gk>350 kW · 88%</em></li>
+              <li data-g="2" data-s="run"><b>E2</b><span data-gs>Running</span><i class="hA-bar"><i style="--l:.875"></i></i><em data-gk>350 kW · 88%</em></li>
+              <li data-g="3" data-s="run"><b>E3</b><span data-gs>Running</span><i class="hA-bar"><i style="--l:.875"></i></i><em data-gk>350 kW · 88%</em></li>
+              <li data-g="4" data-s="run"><b>E4</b><span data-gs>Running</span><i class="hA-bar"><i style="--l:.875"></i></i><em data-gk>350 kW · 88%</em></li>
+              <li data-g="5" data-s="spare"><b>E5</b><span data-gs>Spare</span><i class="hA-bar"><i style="--l:0"></i></i><em data-gk>0 kW</em></li>
+              <li data-g="b" data-s="idle" class="bat"><b>Battery</b><span data-gs>Swings</span><i class="hA-bar"><i style="--l:0"></i></i><em data-gk>0 kW</em></li>
+            </ol>
+            <ol class="hA-n1-steps">
+              <li data-p="normal"><b>1</b>Four engines carry 1.4 MW at about 88% each. E5 stands by. The battery takes the fast swings in AI load.</li>
+              <li data-p="bridge"><b>2</b>E2 trips. The battery picks up its 350 kW at once while E5 starts and synchronizes. The site load stays at 1.4 MW.</li>
+              <li data-p="pickup"><b>3</b>E5 is on the bus and takes the load; the battery hands it over.</li>
+              <li data-p="done"><b>4</b>Four engines carry 1.4 MW again, E2 is out for service, and the others carried the load throughout. That is N+1.</li>
+            </ol>
+            <p class="sr" aria-live="polite" data-n1-log></p>
+          </div></div>
+      </section>
+      <section role="tabpanel" id="power-example" aria-labelledby="t-power-example" class="hD-pane" hidden>
+        <header class="hD-pane-head"><h3 class="hD-pane-h">Worked example: the same load on 1.2 MW less engine</h3><p class="hD-pane-sub">N+1 against one big pair</p></header>
+        <div class="hD-pane-in">
+          <div class="hA-ex">
+            <div class="hA-ex-row">
+              <p><b>N+1, 400 kW units</b><span>5 × about 400 kW · 4 running + 1 spare</span></p>
+              <div class="hA-ex-track"><i style="width:12.5%"></i><i style="width:12.5%"></i><i style="width:12.5%"></i><i style="width:12.5%"></i><i class="sp" style="width:12.5%"></i></div>
+              <em>2.0 MW installed</em>
+            </div>
+            <div class="hA-ex-row">
+              <p><b>One big plus one big spare</b><span>2 × 1.6 MW · 1 running + 1 spare</span></p>
+              <div class="hA-ex-track"><i style="width:50%"></i><i class="sp" style="width:50%"></i></div>
+              <em>3.2 MW installed</em>
+            </div>
+            <div class="hA-ex-axis" aria-hidden="true"><span style="left:0">0</span><span style="left:25%">0.8</span><span style="left:50%">1.6</span><span style="left:75%">2.4</span><span style="left:100%">3.2 MW</span><i style="left:43.75%"><span>Load 1.4 MW</span></i></div>
+          </div>
+          <p class="v3-fine">Both cover the load with one unit out. The 400 kW units keep installed capacity close to the load; the big pair installs 60% more engine for the same 1.4 MW. Never one big engine running with one big spare.</p></div>
+      </section>
+      <section role="tabpanel" id="power-campus" aria-labelledby="t-power-campus" class="hD-pane" hidden>
+        <header class="hD-pane-head"><h3 class="hD-pane-h">Campus scale: 5 + 1 blocks on one bus</h3><p class="hD-pane-sub">about 10 MW-class engines</p></header>
+        <div class="hD-pane-in hA-two">
+          <div class="hA-scroll"><svg class="hA-camp" viewBox="0 0 560 230" role="img" aria-label="Diagram: a bridge yard of used engines and a block of five running engines plus one spare, all on one campus bus; a dashed next block and the 25 MW halls join the same bus.">
+            <line class="flow" x1="20" y1="118" x2="540" y2="118"></line>
+            <text x="20" y="106" class="t">Campus bus</text>
+            <g><rect class="s" x="24" y="144" width="150" height="50" rx="2"></rect>
+              <rect class="s-dim" x="36" y="156" width="16" height="26"></rect><rect class="s-dim" x="62" y="156" width="16" height="26"></rect><rect class="s-dim" x="88" y="156" width="16" height="26"></rect><rect class="s-dim" x="114" y="156" width="16" height="26"></rect><rect class="s-dim" x="140" y="156" width="16" height="26"></rect>
+              <line class="s" x1="99" y1="144" x2="99" y2="118"></line><text x="24" y="218" class="t-dim">Bridge yard · used 2.5 MW-class</text></g>
+            <g><rect class="s" x="196" y="22" width="196" height="70" rx="2"></rect>
+              <rect class="s" x="208" y="38" width="22" height="38"></rect><rect class="s" x="237" y="38" width="22" height="38"></rect><rect class="s" x="266" y="38" width="22" height="38"></rect><rect class="s" x="295" y="38" width="22" height="38"></rect><rect class="s" x="324" y="38" width="22" height="38"></rect><rect class="s-dim" x="356" y="38" width="22" height="38" stroke-dasharray="4 4"></rect>
+              <line class="s" x1="294" y1="92" x2="294" y2="118"></line><text x="196" y="12" class="t">Block · 5 + 1</text></g>
+            <g><rect class="s-dim" x="414" y="22" width="126" height="70" rx="2" stroke-dasharray="5 5"></rect><line class="s-dim" x1="477" y1="92" x2="477" y2="118"></line><text x="414" y="12" class="t-dim">Next block</text></g>
+            <g><rect class="s" x="330" y="144" width="210" height="50" rx="2"></rect><line class="s" x1="435" y1="144" x2="435" y2="118"></line><text x="346" y="174" class="t">25 MW halls</text></g>
+          </svg></div>
+          <div>
+            <p class="v3-p">About 10 MW-class engines in 5 + 1 blocks. A used fleet of 2.5 MW-class units brings each phase to first power while large engines take 18-24 months or more to arrive, then moves on to the next site or is sold.</p>
+            <p class="v3-p">All phases sit on one campus bus, so the bridge engines never move between phases and the units cover for each other. Many mid-size units can ride through two failures at once; a few very large ones cannot. One spare can also be shared between two nearby sites.</p>
+          </div></div>
+      </section>
+      <section role="tabpanel" id="power-parts" aria-labelledby="t-power-parts" class="hD-pane" hidden>
+        <header class="hD-pane-head"><h3 class="hD-pane-h">Engines, battery and switchgear</h3><p class="hD-pane-sub">steps 03-05 of 10</p></header>
+        <div class="hD-pane-in hA-three">
+          <div>
+            <h3 class="v3-h3">03 · Engines, N+1</h3>
+            <p class="v3-p">4 + 1 or 5 + 1: any one can come out, the load holds. Engines we own and run.</p>
+            <dl class="hA-dl">
+              <dt>Class</dt><dd>Jenbacher J620-class or Cat G3520-class gas gensets, sized to the energy supply</dd>
+              <dt>Size</dt><dd>About 12.2 × 3.0 m walk-in sound enclosure; a 400 kW-class unit fits a 20 ft enclosure</dd>
+              <dt>At 480 V</dt><dd>Every engine class we use under 3 MW is offered at 480 V, 60 Hz</dd>
+              <dt>Fleet</dt><dd>Reconditioned units are inspected before purchase: hours, control logs, oil analysis, borescope</dd>
+            </dl>
+          </div>
+          <div>
+            <h3 class="v3-h3">04 · Battery</h3>
+            <p class="v3-p">Takes the fast AI load swings so the engines see a steady demand, and bridges an engine trip.</p>
+            <dl class="hA-dl">
+              <dt>Chemistry</dt><dd>LFP, grid-forming inverter</dd>
+              <dt>Code</dt><dd>Designed to NFPA 855, with fire marshal review</dd>
+              <dt>Size</dt><dd>Cabinet line about 8.1 × 1.6 m</dd>
+            </dl>
+          </div>
+          <div>
+            <h3 class="v3-h3">05 · Switchgear</h3>
+            <p class="v3-p">One bus. 480 V to the hall up to about 3 MW, because rack power shelves take 415-480 V directly.</p>
+            <dl class="hA-dl">
+              <dt>Up to ~3 MW</dt><dd>480 V paralleling gear, bus up to 6,000 A, feeders of 500 ft or less</dd>
+              <dt>Above</dt><dd>15 kV metal-clad outdoor lineup, about 9.4 × 2.4 m</dd>
+              <dt>Transformer</dt><dd>Only for larger plants, feeders over about 500 ft, a utility tie, or tenant gear that takes only 200-240 V</dd>
+            </dl>
+          </div></div>
+      </section>
+    </div>
+  </div>
+</dialog>

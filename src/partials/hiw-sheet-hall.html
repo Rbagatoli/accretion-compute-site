@@ -1,0 +1,91 @@
+<!-- How it works D: the "More" sheet of chapter 03. Generated from the round-1 A drawers (_v4r1/src/sections/_hiwA4-03-hall.html);
+     every drawer is one tab, its content kept word for word. Widgets are driven by v4/hiw-D.js. -->
+<dialog class="hD-sheet" id="sh-hall" aria-labelledby="sh-hall-h">
+  <div class="hD-sheet-in" data-v3-tabs>
+    <header class="hD-sheet-head">
+      <div><p class="v3-eyebrow"><b>03</b> The hall</p><h2 class="hD-sheet-t" id="sh-hall-h">The hall, in detail</h2></div>
+      <button type="button" class="hD-x" data-hd-close aria-label="Close the detail sheet"><i aria-hidden="true"></i></button>
+    </header>
+    <div class="v3-tabbar hD-sheet-tabs">
+      <div class="v3-tabs" role="tablist" aria-label="The hall: details">
+        <button type="button" role="tab" id="t-hall-size" aria-controls="hall-size" aria-selected="true">Build type by size</button>
+        <button type="button" role="tab" id="t-hall-why" aria-controls="hall-why" aria-selected="false">Why a building</button>
+        <button type="button" role="tab" id="t-hall-parts" aria-controls="hall-parts" aria-selected="false">Module, loop, coolers</button>
+      </div>
+    </div>
+    <div class="hD-sheet-body">
+      <section role="tabpanel" id="hall-size" aria-labelledby="t-hall-size" class="hD-pane">
+        <header class="hD-pane-head"><h3 class="hD-pane-h">Build type by size: drag to size a site</h3><p class="hD-pane-sub">modules, compare, building</p></header>
+        <div class="hD-pane-in">
+          <div class="hA-size" data-hA-size>
+            <div class="hA-size-top">
+              <label class="v3-label" for="hA-size-r">Drag to size a site · MW of IT</label>
+              <output class="v3-num m" for="hA-size-r" data-sz-out>8 MW IT</output>
+            </div>
+            <input class="hA-range" id="hA-size-r" type="range" min="0" max="1000" step="1" value="392" aria-describedby="hA-size-read">
+            <div class="hA-lanes" aria-hidden="true">
+              <div class="hA-axis"><span style="left:0%">1</span><span style="left:13.08%">2</span><span style="left:30.38%">5</span><span style="left:43.46%">10</span><span style="left:56.54%">20</span><span style="left:73.84%">50</span><span style="left:86.92%">100</span><span style="left:100%">200</span></div>
+              <div class="hA-lane" data-z="cluster"><i style="left:0%;width:26.9%"></i><b>Regional cluster <small>sites of about 1-5 MW</small></b></div>
+              <div class="hA-lane" data-z="modules"><i style="left:0%;width:56.54%"></i><i class="cmp" style="left:56.54%;width:17.3%"></i><b>Factory-built modules <small>about 1 MW of IT each, to about 20 MW IT</small></b></div>
+              <div class="hA-lane" data-z="building"><i class="cmp" style="left:56.54%;width:17.3%"></i><i style="left:73.84%;width:26.16%"></i><b style="left:57%">Prefab modular building <small>25 MW halls from 50 MW IT</small></b></div>
+              <div class="hA-lane" data-z="convert"><i class="dash" style="left:43.46%;width:56.54%"></i><b style="left:43.9%">Energized building conversion <small>from about 10 MW IT, where one fits</small></b></div>
+              <div class="hA-either" style="left:56.54%;width:17.3%"><span>20-50 MW IT · compare both</span></div>
+              <i class="hA-cursor" data-sz-cursor style="left:39.2%"></i>
+            </div>
+            <div class="hA-read" id="hA-size-read" aria-live="polite">
+              <p class="hA-read-route" data-sz="route">Stands alone on modules</p>
+              <dl class="hA-read-dl">
+                <div><dt>IT load</dt><dd data-sz="it">8 MW</dd></div>
+                <div><dt>Build</dt><dd data-sz="build">9 modules</dd></div>
+                <div><dt>Racks</dt><dd data-sz="racks">66</dd></div>
+                <div><dt>Land</dt><dd data-sz="land">about 17 acres</dd></div>
+              </dl>
+              <p class="v3-fine">Planning illustration only: site power = IT × 1.2; racks about 120 kW; modules about 1 MW of IT; land 5 acres + 1.2 acres per MW. Stick-built is never the default.</p>
+            </div>
+          </div></div>
+      </section>
+      <section role="tabpanel" id="hall-why" aria-labelledby="t-hall-why" class="hD-pane" hidden>
+        <header class="hD-pane-head"><h3 class="hD-pane-h">Why a building once a site passes 50 MW of IT</h3><p class="hD-pane-sub">4 reasons</p></header>
+        <div class="hD-pane-in">
+          <ol class="hA-why">
+            <li><b>01</b><strong>Large tenants sign buildings.</strong> A 25 MW hall matches the block a large tenant takes at once.</li>
+            <li><b>02</b><strong>Lenders treat buildings as collateral.</strong> One roof, one cooling plant and one fire system per hall.</li>
+            <li><b>03</b><strong>Rack power keeps rising.</strong> Over 130 kW a rack today, over 220 kW next; a hall can be laid out again.</li>
+            <li><b>04</b><strong>Dozens of boxes are hard to run.</strong> At scale, one building is simpler to operate than many modules.</li>
+          </ol>
+          <p class="v3-fine">A building is built once as a shell for the full size, then fitted out one 25 MW hall at a time, with power rooms and cooling plant delivered as factory-tested skids (Vertiv OneCore class). Build cost alone is within about ±8% across 25-200 MW, so the choice turns on these four. Design PUE is about 1.2 for modules and halls alike. Modules keep one edge: they can move to another powered site if a source runs out.</p></div>
+      </section>
+      <section role="tabpanel" id="hall-parts" aria-labelledby="t-hall-parts" class="hD-pane" hidden>
+        <header class="hD-pane-head"><h3 class="hD-pane-h">The module, the liquid loop and the dry coolers</h3><p class="hD-pane-sub">steps 06, 07 and 09 of 10</p></header>
+        <div class="hD-pane-in hA-three">
+          <div>
+            <h3 class="v3-h3">06 · AI modules</h3>
+            <p class="v3-p">Factory-built, container-sized, liquid-cooled, about 1 MW of IT each, added about 1 MW at a time.</p>
+            <dl class="hA-dl">
+              <dt>Size</dt><dd>About 14 m module plus a 6 m power container</dd>
+              <dt>Busway</dt><dd>Overhead, with a tap-off to each rack, so racks are added without new wiring</dd>
+              <dt>Security</dt><dd>Fenced, cameras, access logs, clean-agent fire suppression</dd>
+            </dl>
+          </div>
+          <div>
+            <h3 class="v3-h3">07 · Liquid loop</h3>
+            <p class="v3-p">A coolant distribution unit feeds cold plates on every chip through rack manifolds, on a sealed loop.</p>
+            <dl class="hA-dl">
+              <dt>Unit</dt><dd>Vertiv CoolChip CDU-class</dd>
+              <dt>Loop</dt><dd>Direct-to-chip cold plates, sealed</dd>
+              <dt>Ready</dt><dd>Every hall designed liquid-cooling-ready</dd>
+            </dl>
+          </div>
+          <div>
+            <h3 class="v3-h3">09 · Dry coolers</h3>
+            <p class="v3-p">They work like radiators: a sealed loop, no evaporation, essentially no water. A hybrid is possible where water use is allowed.</p>
+            <dl class="hA-dl">
+              <dt>Class</dt><dd>V-bank: two finned coils in a V, seven fans on top, about 9.6 × 2.3 m</dd>
+              <dt>Water</dt><dd>Keeps a site under typical water-permit thresholds</dd>
+              <dt>Design PUE</dt><dd>1.2, a design figure</dd>
+            </dl>
+          </div></div>
+      </section>
+    </div>
+  </div>
+</dialog>

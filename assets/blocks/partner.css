@@ -1,0 +1,124 @@
+/* Partner a site (#partner), option A "Scene tabs" (job 23, round 3: understood at a glance).
+   Black and white only; every colour comes from the band tokens (--fg, --fg-strong, --fg-dim, --line, --bg, --aura).
+   Labels are never under 11px on desktop or 12px on phone. */
+
+/* ---------- shared ---------- */
+.sp .sp-k { display: block; font: 400 11px/1.35 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--fg-dim); }
+.sp .v2-head { margin-bottom: clamp(28px, 3vw, 40px); }
+.sp .v2-head h2 { max-width: 16ch; }
+.sp .v2-figlabel, .sp .v2-fig figcaption { font-size: 11px; }
+.sp .v2-h3.sp-verdict { font-size: clamp(24px, 2.2vw, 31px); line-height: 1.16; margin: 0 0 14px; max-width: 19ch; }
+.sp .sp-p { margin: 0; font-size: 17px; line-height: 1.55; color: var(--fg); max-width: 40ch; }
+.sp .sp-sample { margin: 26px 0 0; }
+
+/* three big numbers */
+.sp-nums { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, .9fr); margin-top: 12px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.sp-n { padding: 16px 12px 15px 0; min-width: 0; }
+.sp-n + .sp-n { padding-left: 16px; border-left: 1px solid var(--line-soft); }
+.sp-nv { display: block; white-space: nowrap; font: 200 clamp(34px, 3.1vw, 46px)/1 var(--display); font-stretch: 125%; letter-spacing: 0;
+  background: var(--metal); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sp-nv small { font-size: .4em; letter-spacing: .06em; margin-left: .25em; }
+.sp-nk { display: block; margin-top: 9px; font: 400 11px/1.35 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--fg-dim); }
+
+/* what every energy owner gets: four chips */
+.sp-gets { margin-top: 22px; }
+.sp-gets ul { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.sp-gets li { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px 8px 10px; border: 1px solid var(--line); border-radius: 999px;
+  font: 400 14px/1.2 var(--body); color: var(--fg-strong); background: rgba(var(--aura), .03); -webkit-background-clip: border-box; background-clip: border-box; -webkit-text-fill-color: currentColor; }
+.sp-gets li::before { content: "+"; font: 500 12px/1 var(--mono); color: var(--fg-dim); }
+
+/* the one CTA: a plain link styled as a button */
+.sp-cta { display: inline-flex; align-items: center; gap: 14px; margin-top: 24px; padding: 15px 22px; border: 1px solid var(--fg-strong);
+  background: var(--fg-strong); color: var(--bg); text-decoration: none; font: 400 12px/1 var(--body); letter-spacing: .22em; text-transform: uppercase; transition: background .2s, color .2s; }
+.sp-cta:hover { background: transparent; color: var(--fg-strong); }
+.sp-cta:hover .arrow { width: 24px; }
+.sp-cta:focus-visible, .sp-more:focus-visible, .sp-cap a:focus-visible { outline: 1px solid var(--fg-strong); outline-offset: 4px; }
+
+/* the path: one slim stepper line */
+.sp-path { margin-top: clamp(32px, 3.2vw, 44px); }
+.sp-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.sp-steps li { position: relative; padding: 22px 12px 0 0; background: none; -webkit-text-fill-color: currentColor; }
+.sp-steps li::before { content: ""; position: absolute; left: 0; right: 0; top: 5px; border-top: 1px solid var(--fg-dim); }
+.sp-steps li.is-free::before { border-top-style: dashed; opacity: .8; }
+.sp-steps li:last-child::before { right: auto; width: 40%; background: none; }
+.sp-steps i { position: absolute; left: 0; top: 0; width: 11px; height: 11px; border: 1px solid var(--fg-strong); border-radius: 50%; background: var(--bg); }
+.sp-steps li.is-sign i { border-radius: 0; transform: rotate(45deg); background: var(--fg-strong); }
+.sp-sn { display: block; font: 400 11px/1 var(--mono); letter-spacing: .14em; color: var(--fg-dim); }
+.sp-sl { display: block; margin-top: 7px; font: 400 15px/1.2 var(--body); letter-spacing: .02em; color: var(--fg-strong); }
+.sp-path-foot { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px 28px; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line-soft); }
+.sp-note { margin: 0; font-size: 15px; color: var(--fg-dim); }
+.sp-note::before { content: ""; display: inline-block; width: 22px; margin-right: 10px; vertical-align: middle; border-top: 1px dashed var(--fg-dim); }
+.sp-more, .sp-cap a { display: inline-flex; align-items: center; gap: 12px; font: 400 12px/1 var(--body); letter-spacing: .2em; text-transform: uppercase; color: var(--fg-strong); text-decoration: none; }
+.sp-more:hover .arrow, .sp-cap a:hover .arrow { width: 24px; }
+.sp-cap { margin: 8px 0 0; font-size: 15px; color: var(--fg-dim); }
+.sp-cap .sp-k { display: inline; margin-right: 12px; color: var(--fg-strong); }
+.sp-cap a { margin-left: 10px; }
+
+/* ---------- option A: scene tabs ---------- */
+.sp-a .sp-tabs { margin-bottom: clamp(20px, 2.2vw, 28px); flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.sp-a .sp-tabs::-webkit-scrollbar { display: none; }
+.sp-a .sp-tabs [role="tab"] { flex: none; font-size: 12.5px; letter-spacing: .12em; padding: 12px 16px 14px 0; margin-right: 16px; white-space: nowrap; }
+.sp-a .sp-tabs [role="tab"] .mono { font-size: 11px; margin-bottom: 8px; }
+.sp-a .sp-panel { display: block; }
+.sp-a .sp-panel[hidden] { display: none; }
+.sp-a .sp-top { margin-top: 0; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 16px clamp(40px, 6vw, 96px); align-items: end; margin-bottom: 18px; }
+.sp-a .sp-top .sp-verdict { margin: 0; max-width: 24ch; }
+.sp-a .sp-top .sp-p { max-width: 44ch; }
+.sp-a .sp-fig { padding: 42px 22px 12px; }
+.sp-a .sp-fig figcaption { position: absolute; top: 14px; right: 22px; margin: 0; gap: 28px; z-index: 2; }
+.sp-a .sp-bot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px clamp(40px, 5vw, 80px); align-items: end; margin-top: 18px; }
+.sp-a .sp-sample { margin-top: 0; }
+.sp-a .sp-act .sp-gets { margin-top: 0; }
+.sp-a .sp-act { display: flex; flex-direction: column; align-items: flex-start; }
+.sp-a .sp-act .sp-cta { margin-top: 16px; }
+/* the stage is sized to the drawing (--ar = w / h, from ACD.ar before the drawing loads), so its space is held while it
+   loads and the callout pills line up with the svg */
+.sp-a .sp-stage { width: min(100%, calc(320px * var(--ar, 3))); aspect-ratio: var(--ar, 3); margin: 0 auto; }
+.sp-a .sp-stage > svg.acd { width: 100%; height: 100%; }
+.sp-a .sp-swipe { display: none; }
+/* a drawing that could not load, or no JavaScript to load it: leave the figure out (the text carries the content) */
+.sp-a .sp-fig.is-missing, html:not(.js) .sp-a .sp-fig { display: none; }
+.sp-a .sp-fig .v2-co { font-size: 11px; }
+.sp-a .sp-fig .v2-co small { font-size: 11px; }
+.sp-leg { display: inline-flex; align-items: center; gap: 10px; }
+.sp-leg i { display: inline-block; width: 26px; border-top: 2px dotted var(--fg-strong); }
+
+/* ---------- tablet ---------- */
+@media (max-width: 1100px) {
+  .sp-a .sp-top, .sp-a .sp-bot { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- phone ---------- */
+@media (max-width: 640px) {
+  .sp .sp-k, .sp-nk, .sp-sn, .sp .v2-figlabel, .sp .v2-fig figcaption { font-size: 12px; }
+  .sp .sp-p { font-size: 16px; }
+  .sp-a .sp-tabs [role="tab"] { font-size: 13px; letter-spacing: .1em; margin-right: 12px; }
+  .sp-a .sp-tabs [role="tab"] .mono { font-size: 12px; }
+  .sp-a .sp-fig { padding: 14px 10px 12px; margin: 0 -6px; }
+  .sp-a .sp-pan { overflow-x: auto; scrollbar-width: none; margin: 0 -10px; padding: 0 10px; }
+  .sp-a .sp-pan::-webkit-scrollbar { display: none; }
+  .sp-a .sp-stage { width: 100%; }
+  /* a wide scene is 1.65x the width and opens at its right end, where our pad sits (row-reverse starts the scroll there) */
+  .sp-a .sp-fig.is-wide .sp-pan { display: flex; flex-direction: row-reverse; }
+  .sp-a .sp-fig.is-wide .sp-stage { width: 165%; flex: none; margin: 0; }
+  .sp-a .sp-fig.is-wide .sp-swipe { display: block; margin: 8px 0 0 4px; font: 400 12px/1.3 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--fg-dim); }
+  .sp-a .sp-fig.is-wide .sp-swipe::after { content: "  \2190 \2192"; }
+  .sp-a .sp-fl2 { display: none; }
+  .sp-a .v2-figlabel { position: static; display: block; margin: 0 0 12px 4px; }
+  .sp-cap a { margin: 10px 0 0; display: flex; width: max-content; }
+  .sp-a .sp-fig .v2-co, .sp-a .sp-fig .v2-co small { font-size: 12px; }
+  .sp-a .sp-fig figcaption { display: none; }
+  .sp-nv { font-size: 30px; }
+  .sp-n { padding-right: 8px; }
+  .sp-n + .sp-n { padding-left: 10px; }
+  .sp-nk { letter-spacing: .06em; }
+  .sp-gets li { font-size: 14px; }
+  .sp-cta { display: flex; justify-content: space-between; }
+  .sp-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 22px; }
+  .sp-steps li:nth-child(3)::before { right: auto; width: 40%; }
+  .sp-sl { font-size: 15px; }
+  .sp-path-foot { flex-direction: column; align-items: flex-start; }
+}
+/* no transitions while the theme flips, so every colour changes at once */
+.sp.sp-theming, .sp.sp-theming *, .sp.sp-theming *::before, .sp.sp-theming *::after { transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .sp [role="tabpanel"].v2-in { animation: none; } }

@@ -1,0 +1,150 @@
+<!-- How it works D: the "More" sheet of chapter 05. Generated from the round-1 A drawers (_v4r1/src/sections/_hiwA4-05-time.html);
+     every drawer is one tab, its content kept word for word. Widgets are driven by v4/hiw-D.js. -->
+<dialog class="hD-sheet" id="sh-time" aria-labelledby="sh-time-h">
+  <div class="hD-sheet-in" data-v3-tabs>
+    <header class="hD-sheet-head">
+      <div><p class="v3-eyebrow"><b>05</b> Time</p><h2 class="hD-sheet-t" id="sh-time-h">Time and permits, in detail</h2></div>
+      <button type="button" class="hD-x" data-hd-close aria-label="Close the detail sheet"><i aria-hidden="true"></i></button>
+    </header>
+    <div class="v3-tabbar hD-sheet-tabs">
+      <div class="v3-tabs" role="tablist" aria-label="Time: details">
+        <button type="button" role="tab" id="t-wait" aria-controls="wait" aria-selected="true">The grid wait</button>
+        <button type="button" role="tab" id="t-permits" aria-controls="permits" aria-selected="false">Permits library</button>
+        <button type="button" role="tab" id="t-permits-list" aria-controls="permits-list" aria-selected="false">Permit list</button>
+      </div>
+    </div>
+    <div class="hD-sheet-body">
+      <section role="tabpanel" id="wait" aria-labelledby="t-wait" class="hD-pane">
+        <header class="hD-pane-head"><h3 class="hD-pane-h">The grid wait, month by month</h3><p class="hD-pane-sub">two clocks on one ruler</p></header>
+        <div class="hD-pane-in">
+          <div class="hA-wstrip">
+            <div><span class="v3-label">Grid · median</span><span class="v3-num m">over 3<small>yrs</small></span><span class="hA-k">Request to a signed interconnection agreement</span></div>
+            <div><span class="v3-label">Grid · median</span><span class="v3-num m">over 5<small>yrs</small></span><span class="hA-k">Request to operation, projects built in 2025</span></div>
+            <div><span class="v3-label">On site · week 0</span><span class="v3-num m">6<small>at once</small></span><span class="hA-k">Approvals and the tenant LOI start together</span></div>
+            <div><span class="v3-label">On site · typical</span><span class="v3-num m">12–16<small>mo</small></span><span class="hA-k">Equipment order to ready for service</span></div>
+          </div>
+          <div class="hA-wait" data-hA-wait>
+            <div class="hA-wait-ctl">
+              <p class="hA-wait-now"><span class="v3-label">Playhead</span><output data-w-out>Month 18</output><span data-w-yr>1 yr 6 mo</span></p>
+              <div class="v3-seg" role="group" aria-label="Jump the playhead to a month">
+                <button type="button" data-m="6" aria-pressed="false">6 mo</button>
+                <button type="button" data-m="18" aria-pressed="true">18 mo</button>
+                <button type="button" data-m="36" aria-pressed="false">3 yrs</button>
+                <button type="button" data-m="60" aria-pressed="false">5 yrs</button>
+              </div>
+            </div>
+            <div class="hA-wait-read" aria-live="polite">
+              <p><span class="v3-label">Grid · month <b data-w-mo>18</b> after the request</span><span data-w-rg></span></p>
+              <p><span class="v3-label">On site · month <b data-w-mo>18</b> after week 0</span><span data-w-rs></span></p>
+            </div>
+            <div class="hA-wait-chart" data-w-chart></div>
+            <label class="sr" for="hA-w-range">Playhead month</label>
+            <input class="hA-range" id="hA-w-range" type="range" min="0" max="72" step="1" value="18" data-w-range>
+            <p class="v3-fine">Grid figures: Lawrence Berkeley National Laboratory, <i>Queued Up: 2026 Edition</i> (May 2026), medians for power projects built in 2025 in regions with data. A data-center load connection follows a similar study-and-upgrade path, but no national median is published for loads, so we cite the generation figure. Grid stage widths between the two medians show order only. On-site lanes are typical ranges from our build plan placed on a sample schedule (lease signed at month 4, modules land at month 14); every date is an estimate, and we do not quote dates before a site is studied. Solid = typical, faded = typical range.</p>
+          </div></div>
+      </section>
+      <section role="tabpanel" id="permits" aria-labelledby="t-permits" class="hD-pane" hidden>
+        <header class="hD-pane-head"><h3 class="hD-pane-h">The permits library</h3><p class="hD-pane-sub">every US state and eight provinces</p></header>
+        <div class="hD-pane-in">
+          <div class="hA-perm" data-hA-map>
+            <div class="hA-map-wrap">
+              <div class="hA-map" role="group" aria-label="Tile map: 50 US states and 8 Canadian provinces, every tile covered. Choose a tile to read its summary.">
+                <span class="hA-map-lbl" style="--r:1;--c:0">Canada · 8 provinces</span>
+                <span class="hA-map-lbl" style="--r:3;--c:2">United States · 50 states</span>
+                <button type="button" class="hA-tile ca" style="--r:1;--c:9" data-st="NL" data-n="Newfoundland and Labrador" aria-label="Newfoundland and Labrador: file on hand" aria-pressed="false">NL</button>
+                <button type="button" class="hA-tile ca" style="--r:2;--c:1" data-st="BC" data-n="British Columbia" aria-label="British Columbia: file on hand" aria-pressed="false">BC</button>
+                <button type="button" class="hA-tile ca" style="--r:2;--c:2" data-st="AB" data-n="Alberta" data-ex="1" aria-label="Alberta: file on hand" aria-pressed="false">AB</button>
+                <button type="button" class="hA-tile ca" style="--r:2;--c:3" data-st="SK" data-n="Saskatchewan" aria-label="Saskatchewan: file on hand" aria-pressed="false">SK</button>
+                <button type="button" class="hA-tile ca" style="--r:2;--c:4" data-st="MB" data-n="Manitoba" aria-label="Manitoba: file on hand" aria-pressed="false">MB</button>
+                <button type="button" class="hA-tile ca" style="--r:2;--c:6" data-st="ON" data-n="Ontario" aria-label="Ontario: file on hand" aria-pressed="false">ON</button>
+                <button type="button" class="hA-tile ca" style="--r:2;--c:8" data-st="QC" data-n="Quebec" aria-label="Quebec: file on hand" aria-pressed="false">QC</button>
+                <button type="button" class="hA-tile ca" style="--r:2;--c:10" data-st="NS" data-n="Nova Scotia" aria-label="Nova Scotia: file on hand" aria-pressed="false">NS</button>
+                <button type="button" class="hA-tile" style="--r:4;--c:10" data-st="ME" data-n="Maine" aria-label="Maine: file on hand" aria-pressed="false">ME</button>
+                <button type="button" class="hA-tile" style="--r:5;--c:0" data-st="AK" data-n="Alaska" aria-label="Alaska: file on hand" aria-pressed="false">AK</button>
+                <button type="button" class="hA-tile" style="--r:5;--c:9" data-st="VT" data-n="Vermont" aria-label="Vermont: file on hand" aria-pressed="false">VT</button>
+                <button type="button" class="hA-tile" style="--r:5;--c:10" data-st="NH" data-n="New Hampshire" aria-label="New Hampshire: file on hand" aria-pressed="false">NH</button>
+                <button type="button" class="hA-tile" style="--r:6;--c:0" data-st="WA" data-n="Washington" aria-label="Washington: file on hand" aria-pressed="false">WA</button>
+                <button type="button" class="hA-tile" style="--r:6;--c:1" data-st="ID" data-n="Idaho" aria-label="Idaho: file on hand" aria-pressed="false">ID</button>
+                <button type="button" class="hA-tile" style="--r:6;--c:2" data-st="MT" data-n="Montana" aria-label="Montana: file on hand" aria-pressed="false">MT</button>
+                <button type="button" class="hA-tile" style="--r:6;--c:3" data-st="ND" data-n="North Dakota" aria-label="North Dakota: file on hand" aria-pressed="false">ND</button>
+                <button type="button" class="hA-tile" style="--r:6;--c:4" data-st="MN" data-n="Minnesota" aria-label="Minnesota: file on hand" aria-pressed="false">MN</button>
+                <button type="button" class="hA-tile" style="--r:6;--c:5" data-st="IL" data-n="Illinois" aria-label="Illinois: file on hand" aria-pressed="false">IL</button>
+                <button type="button" class="hA-tile" style="--r:6;--c:6" data-st="WI" data-n="Wisconsin" aria-label="Wisconsin: file on hand" aria-pressed="false">WI</button>
+                <button type="button" class="hA-tile" style="--r:6;--c:7" data-st="MI" data-n="Michigan" aria-label="Michigan: file on hand" aria-pressed="false">MI</button>
+                <button type="button" class="hA-tile" style="--r:6;--c:8" data-st="NY" data-n="New York" aria-label="New York: file on hand" aria-pressed="false">NY</button>
+                <button type="button" class="hA-tile" style="--r:6;--c:9" data-st="RI" data-n="Rhode Island" aria-label="Rhode Island: file on hand" aria-pressed="false">RI</button>
+                <button type="button" class="hA-tile" style="--r:6;--c:10" data-st="MA" data-n="Massachusetts" aria-label="Massachusetts: file on hand" aria-pressed="false">MA</button>
+                <button type="button" class="hA-tile" style="--r:7;--c:0" data-st="OR" data-n="Oregon" aria-label="Oregon: file on hand" aria-pressed="false">OR</button>
+                <button type="button" class="hA-tile" style="--r:7;--c:1" data-st="NV" data-n="Nevada" aria-label="Nevada: file on hand" aria-pressed="false">NV</button>
+                <button type="button" class="hA-tile" style="--r:7;--c:2" data-st="WY" data-n="Wyoming" aria-label="Wyoming: file on hand" aria-pressed="false">WY</button>
+                <button type="button" class="hA-tile" style="--r:7;--c:3" data-st="SD" data-n="South Dakota" aria-label="South Dakota: file on hand" aria-pressed="false">SD</button>
+                <button type="button" class="hA-tile" style="--r:7;--c:4" data-st="IA" data-n="Iowa" aria-label="Iowa: file on hand" aria-pressed="false">IA</button>
+                <button type="button" class="hA-tile" style="--r:7;--c:5" data-st="IN" data-n="Indiana" aria-label="Indiana: file on hand" aria-pressed="false">IN</button>
+                <button type="button" class="hA-tile" style="--r:7;--c:6" data-st="OH" data-n="Ohio" aria-label="Ohio: file on hand" aria-pressed="false">OH</button>
+                <button type="button" class="hA-tile" style="--r:7;--c:7" data-st="PA" data-n="Pennsylvania" data-ex="1" aria-label="Pennsylvania: file on hand" aria-pressed="false">PA</button>
+                <button type="button" class="hA-tile" style="--r:7;--c:8" data-st="NJ" data-n="New Jersey" aria-label="New Jersey: file on hand" aria-pressed="false">NJ</button>
+                <button type="button" class="hA-tile" style="--r:7;--c:9" data-st="CT" data-n="Connecticut" aria-label="Connecticut: file on hand" aria-pressed="false">CT</button>
+                <button type="button" class="hA-tile" style="--r:8;--c:0" data-st="CA" data-n="California" aria-label="California: file on hand" aria-pressed="false">CA</button>
+                <button type="button" class="hA-tile" style="--r:8;--c:1" data-st="UT" data-n="Utah" aria-label="Utah: file on hand" aria-pressed="false">UT</button>
+                <button type="button" class="hA-tile" style="--r:8;--c:2" data-st="CO" data-n="Colorado" aria-label="Colorado: file on hand" aria-pressed="false">CO</button>
+                <button type="button" class="hA-tile" style="--r:8;--c:3" data-st="NE" data-n="Nebraska" aria-label="Nebraska: file on hand" aria-pressed="false">NE</button>
+                <button type="button" class="hA-tile" style="--r:8;--c:4" data-st="MO" data-n="Missouri" aria-label="Missouri: file on hand" aria-pressed="false">MO</button>
+                <button type="button" class="hA-tile" style="--r:8;--c:5" data-st="KY" data-n="Kentucky" aria-label="Kentucky: file on hand" aria-pressed="false">KY</button>
+                <button type="button" class="hA-tile" style="--r:8;--c:6" data-st="WV" data-n="West Virginia" aria-label="West Virginia: file on hand" aria-pressed="false">WV</button>
+                <button type="button" class="hA-tile" style="--r:8;--c:7" data-st="VA" data-n="Virginia" aria-label="Virginia: file on hand" aria-pressed="false">VA</button>
+                <button type="button" class="hA-tile" style="--r:8;--c:8" data-st="MD" data-n="Maryland" aria-label="Maryland: file on hand" aria-pressed="false">MD</button>
+                <button type="button" class="hA-tile" style="--r:8;--c:9" data-st="DE" data-n="Delaware" aria-label="Delaware: file on hand" aria-pressed="false">DE</button>
+                <button type="button" class="hA-tile" style="--r:9;--c:1" data-st="AZ" data-n="Arizona" aria-label="Arizona: file on hand" aria-pressed="false">AZ</button>
+                <button type="button" class="hA-tile" style="--r:9;--c:2" data-st="NM" data-n="New Mexico" aria-label="New Mexico: file on hand" aria-pressed="false">NM</button>
+                <button type="button" class="hA-tile" style="--r:9;--c:3" data-st="KS" data-n="Kansas" aria-label="Kansas: file on hand" aria-pressed="false">KS</button>
+                <button type="button" class="hA-tile" style="--r:9;--c:4" data-st="AR" data-n="Arkansas" aria-label="Arkansas: file on hand" aria-pressed="false">AR</button>
+                <button type="button" class="hA-tile" style="--r:9;--c:5" data-st="TN" data-n="Tennessee" aria-label="Tennessee: file on hand" aria-pressed="false">TN</button>
+                <button type="button" class="hA-tile" style="--r:9;--c:6" data-st="NC" data-n="North Carolina" aria-label="North Carolina: file on hand" aria-pressed="false">NC</button>
+                <button type="button" class="hA-tile" style="--r:9;--c:7" data-st="SC" data-n="South Carolina" aria-label="South Carolina: file on hand" aria-pressed="false">SC</button>
+                <button type="button" class="hA-tile" style="--r:10;--c:3" data-st="OK" data-n="Oklahoma" aria-label="Oklahoma: file on hand" aria-pressed="false">OK</button>
+                <button type="button" class="hA-tile" style="--r:10;--c:4" data-st="LA" data-n="Louisiana" aria-label="Louisiana: file on hand" aria-pressed="false">LA</button>
+                <button type="button" class="hA-tile" style="--r:10;--c:5" data-st="MS" data-n="Mississippi" aria-label="Mississippi: file on hand" aria-pressed="false">MS</button>
+                <button type="button" class="hA-tile" style="--r:10;--c:6" data-st="AL" data-n="Alabama" aria-label="Alabama: file on hand" aria-pressed="false">AL</button>
+                <button type="button" class="hA-tile" style="--r:10;--c:7" data-st="GA" data-n="Georgia" aria-label="Georgia: file on hand" aria-pressed="false">GA</button>
+                <button type="button" class="hA-tile" style="--r:11;--c:0" data-st="HI" data-n="Hawaii" aria-label="Hawaii: file on hand" aria-pressed="false">HI</button>
+                <button type="button" class="hA-tile" style="--r:11;--c:3" data-st="TX" data-n="Texas" data-ex="1" aria-label="Texas: file on hand" aria-pressed="false">TX</button>
+                <button type="button" class="hA-tile" style="--r:11;--c:8" data-st="FL" data-n="Florida" aria-label="Florida: file on hand" aria-pressed="false">FL</button>
+              </div>
+              <p class="hA-map-key"><i></i> File on hand <i class="ex"></i> Worked example</p>
+            </div>
+            <div class="hA-map-read" aria-live="polite">
+              <p class="v3-label" data-mr-k>Selected · PA · worked example</p>
+              <h3 class="v3-h3" data-mr-n>Pennsylvania</h3>
+              <p class="v3-p" data-mr-t>Every site needs an individual DEP plan approval for 24/7 prime-power engines: about 6-8 months from a complete application at 7 MW. State law gives a building owner supplying its occupants a clear behind-the-meter path.</p>
+              <p class="hA-chips"><span class="v3-label">Worked examples</span><button type="button" class="v3-chip" data-ex-go="PA">PA</button><button type="button" class="v3-chip" data-ex-go="AB">AB</button><button type="button" class="v3-chip" data-ex-go="TX">TX</button></p>
+              <div class="hA-airm"><span class="v3-num m">58</span><span class="hA-k">Files: 50 states + 8 provinces. Typically a few months to an air permit in most states; each ranked on speed and ease for a behind-the-meter hall of 1 to 50 MW.</span></div>
+              <p class="v3-label">Each file covers</p>
+              <ul class="hA-cover"><li>Air permits for gas engines</li><li>Landfill-gas rules</li><li>Data center laws, 2025-2026</li><li>Utility rules on self-generation</li><li>Local zoning patterns</li><li>Noise</li><li>Water and fire</li><li>Incentives</li><li>Sources, with gaps marked</li></ul>
+            </div>
+          </div>
+          <p class="v3-fine hA-after">The library is research, not legal advice; some entries are marked unverified. Rent is set as kW-month capacity rent, not a per-kWh power sale, in every jurisdiction.</p></div>
+      </section>
+      <section role="tabpanel" id="permits-list" aria-labelledby="t-permits-list" class="hD-pane" hidden>
+        <header class="hD-pane-head"><h3 class="hD-pane-h">The permit list for one site</h3><p class="hD-pane-sub">8 permits, most in parallel</p></header>
+        <div class="hD-pane-in">
+          <p class="v3-fine">Typical durations from an example state, as estimates; most run in parallel from the day the energy agreement and ground lease are signed. Bars show months, 0 to 9.</p>
+          <div class="hA-scroll">
+            <table class="hA-ptab">
+              <thead><tr><th scope="col">Permit</th><th scope="col">Agency type</th><th scope="col">Typical duration</th><th scope="col">In parallel?</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Air construction and operating permit<small>for the engines; federal NSPS JJJJ and NESHAP ZZZZ for spark-ignition engines</small></th><td>State air agency (for example TCEQ, PA DEP; in Alberta the AUC plus AEPA)</td><td><span class="hA-dur" style="--a:1;--b:2;--c:4;--d:8"><i></i><b></b></span><small>Transfer of an existing permit 4-8 weeks; new 4-8 months</small></td><td>Yes, from week 0</td></tr>
+                <tr><th scope="row">Landfill's own Title V<small>and its NSPS / NESHAP AAAA duties</small></th><td>Stays with the landfill</td><td><span class="hA-dur none"></span><small>No change: it stays the landfill's</small></td><td class="dim">Not ours</td></tr>
+                <tr><th scope="row">Solid waste permit review<small>for structures on or beside a landfill</small></th><td>State solid waste program</td><td><span class="hA-dur none"></span><small>Set site by site</small></td><td>Yes</td></tr>
+                <tr><th scope="row">Local land use<small>conditional or special use, site plan; sometimes state environmental review</small></th><td>County or township planning and zoning</td><td><span class="hA-dur" style="--a:0;--b:0;--c:4;--d:6"><i></i><b></b></span><small>About 4-6 months, with hearings</small></td><td>Yes</td></tr>
+                <tr><th scope="row">Sediment and stormwater plan<small>construction NPDES</small></th><td>Conservation district or state</td><td><span class="hA-dur" style="--a:0;--b:0;--c:1.4;--d:2.3"><i></i><b></b></span><small>About 6-10 weeks</small></td><td>Yes</td></tr>
+                <tr><th scope="row">Battery fire code<small>NFPA 855, UL 9540 / 9540A</small></th><td>Fire marshal</td><td><span class="hA-dur" style="--a:0;--b:0;--c:0.9;--d:1.8"><i></i><b></b></span><small>About 4-8 weeks of plan review</small></td><td>Yes</td></tr>
+                <tr><th scope="row">Electrical inspection</th><td>Electrical inspector</td><td><span class="hA-dur none"></span><small>During the build</small></td><td>At build</td></tr>
+                <tr><th scope="row">Interconnection<small>only with a grid tie</small></th><td>The utility</td><td><span class="hA-dur none"></span><small>Utility study; can bring a queue</small></td><td class="dim">Only with a tie</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="v3-fine hA-after">Noise is designed to about 50-55 dBA at the nearest home at night in states such as Texas and Pennsylvania, and about 40 dBA Leq in Alberta under AUC Rule 012. Batteries are designed to NFPA 855 and UL 9540A everywhere.</p></div>
+      </section>
+    </div>
+  </div>
+</dialog>
