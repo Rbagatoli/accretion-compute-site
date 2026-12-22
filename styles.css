@@ -810,8 +810,9 @@ html:not(.js) .fit-q { opacity: 1; visibility: visible; transform: none; grid-ar
 .seo-guide .toc a { color: var(--fg-dim); text-decoration: none; }
 .seo-guide .toc a:hover { color: var(--fg-strong); }
 .seo-guide .callout { border-left: 1px solid var(--fg-strong); padding: 4px 0 4px 24px; margin: 32px 0; }
-.seo-guide .steps { counter-reset: st; list-style: none; padding: 0; }
-.seo-guide .steps li { counter-increment: st; position: relative; padding-left: 48px; margin-bottom: 18px; }
+.seo-guide .steps { display: block; counter-reset: st; list-style: none; padding: 0; }
+.seo-guide .steps li { counter-increment: st; position: relative; padding: 0 0 0 48px; border-top: 0; margin-bottom: 18px; }
+.seo-guide .steps li::after { content: none; }
 .seo-guide .steps li::before { content: counter(st, decimal-leading-zero); position: absolute; left: 0; top: 4px; font: 400 12px/1 var(--head); letter-spacing: 0.14em; color: var(--fg-dim); }
 .seo-guide .table-wrap { overflow-x: auto; margin: 32px 0; border: 1px solid var(--line); -webkit-overflow-scrolling: touch; }
 .seo-guide table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 15px; line-height: 1.5; }
