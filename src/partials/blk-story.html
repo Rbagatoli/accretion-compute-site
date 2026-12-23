@@ -1,0 +1,71 @@
+<!-- The scroll story, ending in "What we deliver". Steps 01 and 02, then one layer lands per piece of scroll (hall, racks, GPU servers, black hole), the stack
+     settles once, and step 05 slides the split line in and asks one question. Script: assets/blocks/story.js (site.js leaves a section with data-own alone).
+     Styles: styles.css (.ps-alt) + assets/blocks/story.css. The drawer holds every level: blk-deliver-more. -->
+<section class="dark ps-alt st" data-seam data-own aria-labelledby="flow-h">
+  <div class="mz-track">
+    <i class="st-hold" aria-hidden="true"></i>
+    <div class="mz-stage"><canvas class="cb-dust" aria-hidden="true"></canvas>
+      <div class="mz-text">
+        <div class="mz-slide mz-intro on">
+          <p class="eyebrow">From energy to compute</p>
+          <h2 id="flow-h" class="mz-title">We gather energy and concentrate <span style="white-space:nowrap">it into</span> compute</h2>
+          <p class="mz-body">Every Accretion site follows the same chain. Scroll to follow it.</p>
+        </div>
+        <div class="mz-slide">
+          <p class="mz-num">01 · Energy source</p>
+          <h3 class="mz-title">Energy that is already&nbsp;there</h3>
+          <p class="mz-body">Gas, hydro, nuclear, geothermal and more, often producing more than anyone uses.</p>
+        </div>
+        <div class="mz-slide">
+          <p class="mz-num">02 · Firm power</p>
+          <h3 class="mz-title">Power at the&nbsp;source</h3>
+          <p class="mz-body">Made on site, or bought from the plant next door or a utility with power to spare.</p>
+        </div>
+        <div class="mz-slide st-side">
+          <p class="mz-num">03 · AI compute halls</p>
+          <h3 class="mz-title">Delivered into halls built for&nbsp;AI</h3>
+          <p class="mz-body">Power, cooling, space and fiber, built around the energy.</p>
+        </div>
+        <div class="mz-slide st-side">
+          <p class="mz-num">04 · Your workloads</p>
+          <h3 class="mz-title">Concentrated into&nbsp;compute</h3>
+          <p class="mz-body">Tenants bring their hardware. The energy ends up as training and inference.</p>
+        </div>
+        <div class="mz-slide st-side st-last">
+          <span id="deliver" class="st-anchor"></span>
+          <p class="mz-num">05 · What we deliver</p>
+          <h2 class="mz-title st-title" id="deliver-h"><span>Bring what you have.</span> <span>We deliver the&nbsp;rest.</span></h2>
+          <fieldset class="st-pick">
+            <legend>What do you have?</legend>
+            <div class="st-opts">
+            <label><input type="radio" name="st-have" id="st-1" data-cut="1" data-we="everything built on your land"><span><b aria-hidden="true">01</b>Land</span></label>
+            <label><input type="radio" name="st-have" id="st-2" data-cut="2" data-we="everything past your meter" checked><span><b aria-hidden="true">02</b>Land + energy</span></label>
+            <label><input type="radio" name="st-have" id="st-3" data-cut="4" data-we="a powered, cooled hall"><span><b aria-hidden="true">03</b>Racks + GPU servers</span></label>
+            <label><input type="radio" name="st-have" id="st-4" data-cut="5" data-we="racks, power and cooling"><span><b aria-hidden="true">04</b>GPU servers</span></label>
+            </div>
+          </fieldset>
+          <p class="st-line" role="status">We deliver <span data-st-we>everything past your meter</span>.</p>
+        </div>
+        <ol class="mz-rail" aria-hidden="true"><li>01</li><li>02</li><li>03</li><li>04</li><li>05</li></ol>
+      </div>
+      <div class="mz-art"><canvas class="cb-scene" aria-hidden="true"></canvas><canvas class="cb-fx" aria-hidden="true"></canvas>
+        <ol class="st-names" aria-label="The layers of a site, from the top down">
+          <li data-k="5"><span>GPU servers</span><small> the AI tenant’s</small><em></em></li>
+          <li data-k="4"><span><i>Racks +</i> cooling</span><em></em></li>
+          <li data-k="3"><span><i>AI hall</i></span><em></em></li>
+          <li data-k="2"><span><i>On-site</i> power</span><em></em></li>
+          <li data-k="1"><span>Energy</span><em></em></li>
+          <li data-k="0"><span class="la">Land</span><span class="le"><i>Land +</i> energy</span><em></em></li>
+        </ol>
+        <p class="st-hint" id="st-hint"><span class="t">Tap a layer</span><span class="c">Click a layer</span></p>
+        <div class="st-split" aria-hidden="true">
+          <p class="we"><svg viewBox="0 0 12 14"><path d="M6 13V2M1.5 6.5 6 2l4.5 4.5"/></svg>We deliver</p>
+          <p class="yo"><svg viewBox="0 0 12 14"><path d="M6 13V2M1.5 6.5 6 2l4.5 4.5"/></svg>You bring</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap st-more">
+    <!--include:blk-deliver-more-->
+  </div>
+</section>

@@ -611,7 +611,7 @@ var acSymbol = (function () {
 (function () {
   "use strict";
   var sec = document.querySelector(".ps-alt");
-  if (!sec) return;
+  if (!sec || sec.hasAttribute("data-own")) return; // the merged story runs from assets/blocks/story.js
   var track = sec.querySelector(".mz-track"), art = sec.querySelector(".mz-art");
   var canvas = art && art.querySelector(".cb-scene");
   if (!track || !canvas || !canvas.getContext) return;
@@ -1878,8 +1878,10 @@ var acSymbol = (function () {
     if (A.src === "flare") no.push("Flare and stranded gas tend to fall off over time, and AI tenants need power for the full length of a lease. Sites like this are often a better match for Bitcoin mining, which our partner <a href=\"https://protonminingco.com/\">Proton Mining</a> runs.");
     else if (A.src === "none") ask.push("There is no energy on the site yet. Land alone can still work if firm energy of any kind is close by, and that is something we would look into together.");
     else if (A.src === "renewable") ask.push("Wind and solar need storage or a backup supply to run around the clock. We would look at how to firm it.");
-    else good.push({ hydro: "Hydro runs around the clock and can supply a site for decades.", nuclear: "Nuclear plants run around the clock, which is what AI needs.", geothermal: "Geothermal runs around the clock with little variation.", pipe: "Pipeline gas is the kind of firm supply we build on.", gather: "Gathering-system gas can work well, especially with a backup supply path.", landfill: "Landfill gas is steady methane that can be turned into power on site.", industrial: "Existing industrial sites often already have power, permits and infrastructure." }[A.src]);
-    if (A.steady === "varies") no.push("A supply that varies or declines is hard to plan a multi-year AI lease around.");
+    else good.push({ hydro: "Hydro runs around the clock and can supply a site for decades.", nuclear: "Nuclear plants run around the clock, which is what AI needs.", geothermal: "Geothermal runs around the clock with little variation.", pipe: "Pipeline gas is the kind of firm supply we build on.", gather: "Gathering-system gas can work well, especially with a backup supply path.", landfill: "Landfill gas is steady methane that can be turned into power on site.", grid: "A substation or utility with firm power to spare can supply the whole site.", industrial: "Industrial sites and powered buildings often already have power, permits and infrastructure." }[A.src]);
+    if (A.steady === "varies" && A.src === "grid") ask.push("Grid power that can be interrupted needs backup on site. We would look at what that takes.");
+    else if (A.steady === "unsure" && A.src === "grid") ask.push("We would check with the utility how much power is firm, and from when.");
+    else if (A.steady === "varies") no.push("A supply that varies or declines is hard to plan a multi-year AI lease around.");
     else if (A.steady === "unsure") ask.push("We would need to confirm how steady the supply is, usually from production or delivery records.");
     else if (A.steady === "steady") good.push("The supply is steady. A long-term agreement would be the next thing to put in place.");
     else if (A.steady === "firm") good.push("A steady supply that can be contracted for years is the most important thing we look for.");
@@ -1887,7 +1889,7 @@ var acSymbol = (function () {
     else ask.push(A.fiber === "far" ? "Fiber further away can sometimes be reached. We would map the routes and what it takes to connect." : "We can map the nearest fiber routes for you.");
     if (A.land === "none") ask.push("The land would need an owner willing to lease or sell. We can help find out who that is.");
     else if (A.land === "tight") ask.push("A tight site can limit how far it grows. We would check whether there is room for a first phase.");
-    else good.push(A.land === "room" ? "Room to grow means a second phase would not need a second site." : "Leased land works, as long as the term matches the length of a tenant's lease.");
+    else good.push(A.land === "room" ? "Room to grow means a second phase would not need a second site." : "Leased land works, as long as the lease can run at least as long as a tenant's.");
     if (A.access === "season") ask.push("Seasonal roads make building and running a site harder. We would look at what it would take to reach it all year.");
     else if (A.access === "unsure") ask.push("We would check road access for construction, deliveries and staff.");
     else good.push("Year-round access keeps construction and operations on schedule.");
@@ -1952,7 +1954,7 @@ var acSymbol = (function () {
         g.appendChild(h); g.appendChild(d); g.style.opacity = 0; svg.appendChild(g); dots.push(g);
       });
     }
-    var TB = 7, lastB = -1, hitB = false;
+    var TB = 7, lastB = -1, hitB = false, seenB = false, runB = 0;
     function tickB(now) {
       var s = now / 1000, cyc = Math.floor(s / TB), t = s - cyc * TB, wide = innerWidth >= 1000;
       if (cyc !== lastB) { lastB = cyc; hitB = false; cards.forEach(function (c) { c.classList.remove('lit', 'kept'); }); paths.forEach(function (p) { p.classList.remove('on'); }); }
@@ -1967,14 +1969,14 @@ var acSymbol = (function () {
         }
       });
       if (!hitB && t > 3 * 0.9 + 1.2) { hitB = true; hit(hwB); }
-      requestAnimationFrame(tickB);
+      runB = seenB ? requestAnimationFrame(tickB) : 0;
     }
     layout(); addEventListener('resize', layout); addEventListener('load', layout); setTimeout(layout, 600);
     cards.concat(hwB).forEach(function (el) {
       el.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') speed(el, 3); });
       el.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch') speed(el, 1); });
     });
-    if (!still) requestAnimationFrame(tickB);
+    if (!still) { if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { seenB = e[e.length - 1].isIntersecting; if (seenB && !runB) runB = requestAnimationFrame(tickB); }, { rootMargin: '200px 0px' }).observe(circ); else { seenB = true; tickB(performance.now()); } }
   }
 
 })();
@@ -2020,8 +2022,18 @@ function acSendForm(form, name, fields, mail, visit) {
 (function () {
   var form = document.querySelector('[data-site-form]');
   if (!form) return;
-  var LABEL = { pipeline: 'Pipeline gas', gathering: 'Gathering-system gas', landfill: 'Landfill gas', flare: 'Flare or stranded gas', hydro: 'Hydro', nuclear: 'Nuclear', geothermal: 'Geothermal', renewable: 'Wind or solar', plant: 'Another power plant', industrial: 'An industrial site', other: 'Something else' };
+  var LABEL = { pipeline: 'Pipeline gas', gathering: 'Gathering-system gas', landfill: 'Landfill gas', flare: 'Flare or stranded gas', hydro: 'Hydro', nuclear: 'Nuclear', geothermal: 'Geothermal', renewable: 'Wind or solar', plant: 'Another power plant', grid: 'Substation or firm grid power', building: 'A building with power', industrial: 'An industrial site', other: 'Something else' };
   var CONTRACT = { none: 'not sold today', short: 'sold, ending within 3 years', long: 'sold, for longer than 3 years', unsure: 'not sure' };
+  // Another country: the state box asks for the region and the country instead (sent in the same field)
+  var st = form.querySelector('[name=state]'), stLabel = form.querySelector('label[for=' + st.id + ']');
+  function abroad() {
+    var on = form.querySelector('[name=country]:checked').value === 'XX';
+    stLabel.textContent = on ? 'Region and country' : 'State or province';
+    st.placeholder = on ? 'e.g. Tuscany, Italy' : 'e.g. TX';
+  }
+  form.addEventListener('change', abroad);
+  form.addEventListener('reset', function () { setTimeout(abroad, 0); });
+  abroad();
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (!form.reportValidity()) return;
@@ -2813,3 +2825,5 @@ function acSendForm(form, name, fields, mail, visit) {
     });
   });
 })();
+
+(function () { if (!('IntersectionObserver' in window)) return; var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('off-screen', !e.isIntersecting); }); }, { rootMargin: '300px 0px' }); document.querySelectorAll('main > *, footer').forEach(function (s) { io.observe(s); }); })();

@@ -1,24 +1,24 @@
 # Accretion Compute
 
-> Accretion Compute builds AI data centers next to firm energy of any kind: natural gas, hydro, nuclear, geothermal, or wind and solar with storage. We build and run the site and lease the capacity to AI companies on multi-year terms. Tenants bring and own their hardware.
+> Accretion Compute builds AI data centers next to firm energy of any kind: natural gas, hydro, nuclear, geothermal, wind and solar with storage, or firm grid power. We build and run the site and lease the capacity to AI companies on multi-year terms. Tenants bring and own their hardware.
 
-Accretion Compute is a capacity provider, not a cloud: it does not rent out GPUs or sell GPU-hours. It is evaluating sites in Canada and the United States. Its energy partner, Proton Mining, runs Bitcoin mining on flare and interruptible gas. Contact is by email or the forms on the site.
+Accretion Compute is a capacity provider, not a cloud: it does not rent out GPUs or sell GPU-hours. It considers sites in Canada, the United States and selected places overseas. Its energy partner, Proton Mining, runs Bitcoin mining on flare and interruptible gas. Contact is by email or the forms on the site.
 
 ## Company
 
 - [Capacity](https://accretioncompute.com/capacity): Dedicated, power-dense AI capacity on multi-year terms. You bring the hardware; Accretion Compute provides energy, power, cooling, space and connectivity.
-- [Energy](https://accretioncompute.com/energy): AI capacity built where firm energy is produced: natural gas, landfill gas, hydro, nuclear, geothermal and firmed wind and solar. No grid queue.
-- [Partners](https://accretioncompute.com/partners): Energy producers, landfill operators, landowners and industrial site owners: turn firm energy and land into a long-term AI tenant, with no capital from you.
+- [Energy](https://accretioncompute.com/energy): AI capacity built on firm energy of any kind: natural gas, landfill gas, hydro, nuclear, geothermal, firmed wind and solar, and firm grid power.
+- [Partners](https://accretioncompute.com/partners): Energy producers, utilities, landfills and owners of land or powered buildings: turn firm energy and space into a long-term AI tenant, with no capital from you.
 - [Site selection](https://accretioncompute.com/sites): How Accretion Compute chooses sites for AI capacity: firm energy, fiber, distance to population centers, room to expand, a clear regulatory path and access.
 - [About](https://accretioncompute.com/about): Accretion Compute builds AI data center capacity next to firm energy of any kind and leases it to AI companies on multi-year terms. Partner: Proton Mining.
 - [Contact](https://accretioncompute.com/contact): Talk to Accretion Compute about AI capacity, energy and land partnerships, or investment. Email us or use the form; site owners get a free sizing by email.
 
 ## Tools
 
-- [Site model](https://accretioncompute.com/site-model): Pick your energy source and flow, and a live 3D model sizes the power plant and AI compute modules that could fit on your site, with planning estimates.
+- [Site model](https://accretioncompute.com/site-model): Pick your energy source and flow, and a live 3D model sizes the power plant and AI compute modules that could fit on a gas site, with planning estimates.
 - [Site check](https://accretioncompute.com/site-check): Five quick questions about your energy, fiber and land, and a straight answer on whether your site could suit Accretion Compute.
-- [Will it fit?](https://accretioncompute.com/fit): Enter your servers and see the power, racks, cooling and compute modules they would need at an Accretion Compute site. Estimates only; nothing is sent anywhere.
-- [Submit a site](https://accretioncompute.com/submit-a-site): Have gas, power or land that could host AI capacity? Send us the basics and get a free site sizing by email: power, land and yearly income, with the math shown.
+- [Will it fit?](https://accretioncompute.com/fit): Enter your servers and see the power, racks, cooling and compute halls they would need at an Accretion Compute site. Estimates only; nothing is sent anywhere.
+- [Submit a site](https://accretioncompute.com/submit-a-site): Have energy, land or a powered building that could host AI capacity? Send us the basics and get a free site sizing by email, with the math shown.
 
 ## Guides: Power
 

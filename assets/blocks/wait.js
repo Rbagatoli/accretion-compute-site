@@ -1,6 +1,6 @@
 /* Home block 03 "The grid wait vs power on site" (section id "wait"), round 3.
    Both options run one shared month clock m (0 to 72) so the grid and on-site visuals grow at the same speed:
-   the on-site side finishes at month 16 and shows "ready for service" while the grid side keeps going to 60
+   the on-site side finishes at month 29 and shows "ready for service" while the grid side keeps going to 60
    (median over 5 years), then fades on into the half that takes longer.
    A (.wt): bar widths follow the CSS variable --m. B (.wq): one square per month lights as m passes it.
    ?still and prefers-reduced-motion show the end state. ?wm=N freezes the clock at month N (for checks). */
@@ -9,7 +9,7 @@
   if (window.__secWait) return; window.__secWait = true;
   var d = document, Q = new URLSearchParams(location.search), STILL = Q.has("still");
   var RM = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
-  var MAX = 72, SITE_END = 16, GRID_END = 60, MS_PER_MONTH = 72; // about 5 s for the full 6 years
+  var MAX = 72, SITE_FROM = 20, SITE_END = 29, GRID_END = 60, MS_PER_MONTH = 72; // about 5 s for the full 6 years
   var FREEZE = Q.has("wm") ? Math.max(0, Math.min(MAX, +Q.get("wm") || 0)) : null;
 
   function onReveal(node, fn) {
@@ -54,8 +54,8 @@
       for (var k = 1; k <= MAX; k++) {
         var i = d.createElement("i"), cls, f = 0;
         if (grid) { if (k <= GRID_END) cls = "g"; else { cls = "gt"; f = k - GRID_END; } }
-        else if (k <= 12) cls = "s";
-        else if (k <= SITE_END) { cls = "r"; f = k - 12; }
+        else if (k <= SITE_FROM) cls = "s";
+        else if (k <= SITE_END) { cls = "r"; f = k - SITE_FROM; }
         else cls = "e";
         i.className = cls; if (f) i.style.setProperty("--f", f);
         frag.appendChild(i);

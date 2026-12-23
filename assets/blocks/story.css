@@ -1,0 +1,177 @@
+/* The scroll story merged with "What we deliver" (job 203, option D). Adds to .ps-alt in styles.css; everything here is scoped to .ps-alt.st.
+   Today's story runs over --run (200vh, the same scroll as before the merge); --more is the scroll of the added layers, and over --hold the finished
+   last step holds still (story.js reads .st-hold, which is both). */
+.ps-alt.st { --v3-hair: rgba(var(--aura), .3); --v3-hair-2: rgba(var(--aura), .3); --v3-glow: rgba(var(--aura), .55); }
+.st p { max-width: none; }
+.ps-alt.st :is(.mz-num, .eyebrow) { font-size: 15px; letter-spacing: .2em; }
+.st-hold { position: absolute; bottom: 0; left: 0; width: 0; height: calc(var(--more, 0px) + var(--hold, 0px)); visibility: hidden; }
+
+/* the question, and the answers as the numbered hairline tabs of the old block (.xa-levels in deliver.css) */
+.st-title span { display: block; }
+.st .st-pick { border: 0; margin: 0; padding: 0; min-width: 0; }
+.st-pick legend { display: block; padding: 0 0 14px; margin: 0; font: 400 15px/1.2 var(--body); letter-spacing: .2em; text-transform: uppercase; color: var(--fg-strong); }
+.st-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 14px; }
+.st-pick label { position: relative; display: block; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.st-pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.st-pick label > span { position: relative; display: grid; gap: 5px; align-content: start; min-height: 44px; padding: 11px 0 8px; border-top: 1px solid var(--v3-hair-2);
+  font: 300 17px/1.25 var(--body); letter-spacing: .01em; color: var(--fg-dim); white-space: nowrap; transition: color .35s; }
+.st-pick label b { font: 200 15px/1 var(--display); font-stretch: 125%; letter-spacing: .04em; }
+.st-pick label > span::before { content: ""; position: absolute; left: 0; top: -1px; height: 2px; width: 0; background: var(--fg-strong);
+  box-shadow: 0 0 10px 1px var(--v3-glow); opacity: 0; transition: width .6s cubic-bezier(.22, .8, .2, 1), opacity 0s .6s; } /* gone once it has drawn back: a bar without width still glows a little */
+[data-theme="light"] .st-pick label > span::before { box-shadow: none; }
+.st-pick label:hover > span, .st-pick input:checked + span { color: var(--fg-strong); }
+.st-pick input:checked + span::before { width: 100%; opacity: 1; transition-delay: 0s; }
+.st-pick input:focus-visible + span { outline: 1px solid var(--fg-strong); outline-offset: 3px; }
+.st .st-line { margin: 10px 0 0; font: 300 clamp(16px, 4.9vw, 19px)/1.3 var(--body); color: var(--fg-strong); background: none; -webkit-text-fill-color: currentColor; }
+/* without the script: the title, the six names as a plain list, and the drawer */
+html:not(.js) :is(.st-pick, .st .st-line, .st .mz-art canvas) { display: none; }
+html:not(.js) .ps-alt.st .mz-art { position: static; height: auto; }
+html:not(.js) .st-names li { padding: 6px 0; }
+
+/* the names beside the floors (story.js puts each one level with its floor) */
+.st-names { list-style: none; margin: 0; padding: 0; }
+.st-names li { background: none; -webkit-text-fill-color: currentColor; margin: 0; font: 400 16px/1.1 var(--body); letter-spacing: .01em; color: var(--fg-strong); }
+.st-names small { font: 300 15px/1.1 var(--body); }
+.st-names li, .st-names i { font-style: normal; }
+html:not(.js) .st-names .le { display: none; }
+.st-names em { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.st-split { display: none; }
+.mz-live.st .st-names { position: absolute; left: 0; top: 0; margin: 0; pointer-events: none; }
+.mz-live.st .st-names li { position: absolute; left: 0; top: 0; width: max-content; white-space: nowrap; opacity: 0; will-change: transform, opacity; }
+.mz-live.st .st-names button > * { display: block; }
+/* each name opens its layer (story.js makes them buttons); 44 px to touch, whatever the name's own height */
+.st-names button { position: relative; display: block; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; font: inherit; letter-spacing: inherit; color: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.st-names button::after { content: ""; position: absolute; left: -12px; right: -10px; top: calc(50% - var(--zt, 22px)); height: calc(var(--zt, 22px) + var(--zb, 22px)); } /* where names stand closer than that they share the room between them (story.js) */
+.st-names.tap button { pointer-events: auto; }
+.st-names button:focus-visible { outline: 1px solid var(--fg-strong); outline-offset: 4px; }
+.js .st .mz-text { pointer-events: none; } .js .st .mz-text .st-last.on { pointer-events: auto; }
+.st-hint { display: none; }
+.mz-live.st .st-hint { display: block; position: absolute; left: 0; top: 0; margin: 0; width: max-content; opacity: 0; pointer-events: none; font: 300 15px/1.2 var(--body); letter-spacing: .01em; color: var(--fg-dim); background: none; -webkit-text-fill-color: currentColor; }
+.st-names.used ~ .st-hint { visibility: hidden; }
+.st-hint .c { display: none; } @media (hover: hover) and (pointer: fine) { .st-hint .c { display: inline; } .st-hint .t { display: none; } }
+/* the ground is one floor, "Land + energy", until the energy has its own (--e, story.js) */
+.mz-live.st .st-names .le { opacity: calc(1 - 2 * var(--e, 0)); }
+.mz-live.st .st-names .la { position: absolute; left: 0; top: 50%; transform: translateY(-50%); opacity: calc(2 * var(--e, 0) - 1); }
+.st-names:not(.own) small { display: none !important; }
+.mz-live.st .st-split { display: block; position: absolute; left: 0; top: 0; height: 0; opacity: 0; pointer-events: none; }
+.st .st-split p { position: absolute; right: 0; top: 0; width: max-content; margin: 0; display: flex; align-items: center; gap: 8px; height: 18px; white-space: nowrap;
+  font: 400 15px/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--fg-strong); background: none; -webkit-text-fill-color: currentColor; }
+.st-split svg { flex: none; width: 11px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.st .st-split .yo { color: var(--fg-dim); } .st-split.one .yo { visibility: hidden; }
+.st .st-split p { top: var(--tb, 5px); } .st .st-split p.up { top: auto; bottom: var(--ta, 5px); } /* how far from the line: story.js */
+.st-split p:not(.up) svg { transform: rotate(180deg); }
+
+/* the drawer, closed, right under the story */
+.st-more { position: relative; z-index: 1; padding-bottom: 48px; }
+/* in the page's own light weights (deliver-more.css sets the layout) */
+.st-more .dm.v3-drawer > summary { font: 400 15px/1.3 var(--body); letter-spacing: .2em; text-transform: uppercase; }
+.st-more .dm.v3-drawer > summary small { font: 300 16px/1.3 var(--body); color: var(--fg-dim); }
+.st-more .dm h4 { font: 400 15px/1.4 var(--body); letter-spacing: .16em; text-transform: uppercase; } .st-more .dm h4 b { font: 200 16px/1 var(--display); font-stretch: 125%; margin-right: 10px; }
+.st-more .dm :is(p, li, dd, dt, a, .dm-n) { font-weight: 300; } .st-more .dm dt { color: var(--fg-dim); }
+.st-more .dm dd a { position: relative; } .st-more .dm dd a::after { content: ""; position: absolute; left: -10px; right: -10px; top: 50%; height: 44px; transform: translateY(-50%); } /* 44 px to touch */
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .ps-alt.st { --run: 200vh; --more: 126.9vh; --hold: max(30vh, 240px); }
+  .js .ps-alt.st .mz-track { height: calc(var(--run) + var(--more) + var(--hold) + 100vh); }
+  .js .st .st-anchor.on { position: absolute; left: 0; width: 1px; height: 1px; top: calc(var(--run) + var(--more) + var(--hold) * .3 + var(--bar-h) + 16px); }
+  /* the texts fade with the scroll, not on a timer (--in, story.js): one is gone before the next one starts */
+  .js .ps-alt.st .mz-slide { transition: none; opacity: var(--in, 0); transform: translateY(calc((1 - var(--in, 0)) * 12px)); }
+  .js .ps-alt.st .mz-intro { --in: 1; }
+  /* the last step stays reachable with the keyboard while it is not shown (story.js then scrolls to it) */
+  .js .ps-alt.st .st-last { visibility: visible; pointer-events: none; }
+  .js .ps-alt.st .st-last.on { pointer-events: auto; }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 899.98px) {
+  /* The picture box reaches up to the bar, so the opened stack has the whole height. scroll-margin-top = the strip that was added on top:
+     story.js draws the map and the plan below it, exactly where they always were, and fades the picture's edges itself. */
+  .js .ps-alt.st .mz-art { top: calc(var(--bar-h) - 14px); scroll-margin-top: calc(34px + 36vh); scroll-margin-top: calc(34px + 36svh); -webkit-mask-image: none; mask-image: none; }
+  .js .ps-alt.st .st-last { top: -10px; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 599.98px) {
+  .js .ps-alt.st .mz-art { scroll-margin-top: calc(34px + 27vh); scroll-margin-top: calc(34px + 27svh); }
+  .js .ps-alt.st .st-last { top: -16px; }
+}
+@media (max-width: 899.98px) {
+  .st-last .mz-num { margin-bottom: 10px; }
+  .ps-alt .st-last .st-title { font-size: min(29px, 7.4vw); line-height: 1.12; margin-bottom: 16px; }
+}
+@media (max-width: 379.98px) {
+  .ps-alt.st :is(.mz-num, .eyebrow), .st-pick legend { letter-spacing: .12em; }
+}
+@media (max-width: 599.98px) {
+  /* number and label on one line, so the stack keeps its height */
+  .st .st-last .mz-num { margin-bottom: 7px; } .ps-alt .st-last .st-title { margin-bottom: 11px; }
+  .st-pick legend { padding-bottom: 8px; } .st-opts { grid-template-columns: minmax(0, 1.24fr) minmax(0, 1fr); gap: 0 12px; }
+  .st-pick label > span { grid-template-columns: auto 1fr; gap: 8px; align-items: baseline; padding: 11px 0 6px; font-size: 16px; letter-spacing: 0; }
+  .st .st-line { margin-top: 2px; font-size: clamp(16px, 4.5vw, 18px); }
+  /* names on two lines, in a narrow column, so the stack gets the width */
+  .mz-live.st .st-names li:not([data-k="5"]) { width: min-content; white-space: normal; } .st-names i { white-space: nowrap; }
+}
+@media (max-width: 599.98px) and (max-height: 760px) { /* short phones */
+  .ps-alt .st-last .st-title { font-size: min(27px, 7vw); margin-bottom: 8px; } .st-pick legend { padding-bottom: 6px; }
+  .js .ps-alt.st .st-last { top: -19px; }
+}
+@media (max-width: 374.98px) { .st-pick label > span { font-size: 15px; gap: 7px; } }
+@media (max-width: 349.98px) { .st-pick label > span { gap: 5px; } .st-opts { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); column-gap: 10px; } .st-names li { font-size: 15px; letter-spacing: 0; } }
+@media (min-width: 600px) and (max-width: 899.98px) {
+  .ps-alt .st-last .st-title { font-size: 44px; } .st-opts { grid-template-columns: .8fr 1.1fr 1.5fr 1fr; max-width: 700px; }
+}
+@media (min-width: 900px) {
+  .ps-alt.st :is(.mz-num, .eyebrow) { letter-spacing: .26em; }
+  .st-names li { font-size: 17px; }
+  .st .st-split p { letter-spacing: .24em; height: 22px; gap: 10px; }
+  .st-more { padding-bottom: 72px; }
+  .st-pick legend { letter-spacing: .26em; padding-bottom: 24px; } .st-opts { gap: 12px 18px; }
+  .st-pick label > span { gap: 10px; padding: 18px 0 8px; } .st-pick label b { font-size: 17px; }
+  .st .st-line { margin-top: 26px; font-size: clamp(20px, 1.6vw, 24px); }
+  .ps-alt .st-last .st-title { font-size: clamp(32px, 3.2vw, 46px); line-height: 1.1; margin-bottom: 40px; }
+}
+@media (prefers-reduced-motion: no-preference) and (min-width: 1360px) { .st-opts { grid-template-columns: .78fr 1.15fr 1.6fr 1fr; } }
+@media (prefers-reduced-motion: no-preference) and (min-width: 900px) {
+  .js .ps-alt.st .mz-art {
+    top: calc(var(--bar-h) - 12px); scroll-margin-top: calc(12px + 1vh); /* story.js keeps the strip above bar + 14vh clear while the story runs */
+    -webkit-mask-image: linear-gradient(to bottom, #000 98.4%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 98.4%, transparent 100%);
+  }
+  /* from step 03 on the text stands beside the stack, which then has the whole height */
+  .js .ps-alt.st .st-side { text-align: left; right: auto; width: min(44%, 540px); top: calc((100svh - var(--bar-h) - 2vh) / 2); transform: translateY(calc(-50% - 24px + (1 - var(--in, 0)) * 12px)); }
+  .js .ps-alt.st .st-side .mz-body { margin-left: 0; max-width: 34ch; }
+  .js .ps-alt.st .st-side .mz-title { font-size: clamp(32px, 3.2vw, 46px); line-height: 1.1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .st *, .st *::after, .st *::before { transition: none !important; }
+  .ps-alt.st .mz-stage { padding-bottom: 32px; }
+  .ps-alt .st-last { margin-bottom: 0; }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 599.98px) {
+  .ps-alt.st .mz-stage { gap: 12px; } .ps-alt.st .mz-art { height: 440px; } /* question and stack on one screen here too */
+}
+@media (prefers-reduced-motion: reduce) and (min-width: 900px) {
+  .ps-alt .st-last .st-title { font-size: clamp(28px, 2.7vw, 38px); } .ps-alt.st .mz-art, .ps-alt .st-last { height: min(76vh, 680px); } /* the same height, so the stack stays beside the question */
+}
+
+/* .st-flat: the plain layout, nothing pinned, all texts in a row and the finished stack. story.js sets it in windows too low for the stack (a phone on its side);
+   index.html sets it when story.js does not load. It takes back what the scroll-driven rules above and in styles.css set. */
+.js .ps-alt.st-flat .mz-track { height: auto; }
+.js .ps-alt.st-flat .st-hold { display: none; }
+.js .ps-alt.st-flat .mz-stage { position: relative; height: auto; overflow: visible; max-width: var(--max); margin: 0 auto; padding: clamp(80px, 11vw, 140px) var(--gutter) 32px; display: grid; gap: 28px; }
+.js .ps-alt.st-flat[data-seam].seam-on .mz-stage::before { display: none; }
+.js .ps-alt.st-flat[data-seam].seam-on { padding-top: calc(var(--sa-down) * .45); }
+.js .ps-alt.st-flat .mz-text { position: relative; top: auto; left: auto; right: auto; width: auto; height: auto; transform: none; text-align: left; }
+.js .ps-alt.st-flat .mz-slide.mz-slide { position: relative; top: auto; right: auto; width: auto; max-width: 34rem; margin: 0 0 48px; opacity: 1; visibility: visible !important; transform: none; transition: none; }
+.js .ps-alt.st-flat .mz-slide.st-last { max-width: none; height: auto; margin-bottom: 0; pointer-events: auto; }
+.js .ps-alt.st-flat .mz-slide .eyebrow { justify-content: flex-start; margin-left: 0; margin-right: 0; }
+.js .ps-alt.st-flat .mz-slide .mz-body { margin-left: 0; margin-right: 0; max-width: 34ch; }
+.js .ps-alt.st-flat .mz-art { position: relative; top: auto; bottom: auto; height: 440px; scroll-margin-top: 0; -webkit-mask-image: none; mask-image: none; }
+@media (min-width: 700px) { /* side by side; the stack stands still beside the texts */
+  .js .ps-alt.st-flat .mz-stage { --flat-h: max(290px, min(100vh - var(--bar-h) - 24px, 560px)); grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: start; }
+  .js .ps-alt.st-flat .mz-art { position: sticky; top: calc(var(--bar-h) + 10px); height: var(--flat-h); }
+  .js .ps-alt.st-flat .mz-slide.st-last { min-height: var(--flat-h); } /* as high as the stack, or the end of the section pushes the stack up under the header */
+  .js .ps-alt.st-flat .st-title { font-size: clamp(26px, 3.2vw, 38px); }
+  .js .ps-alt.st-flat .st-opts { grid-template-columns: repeat(2, minmax(max-content, 1fr)); max-width: none; }
+}
+/* the script did not load: nothing to choose or to draw, the names as a plain list */
+.st-flat:not(.mz-live) :is(.st-pick, .st-line, .mz-art canvas, .st-names .le) { display: none; }
+.js .ps-alt.st-flat:not(.mz-live) .mz-art { position: relative; top: auto; height: auto; align-self: end; }
+.js .ps-alt.st-flat:not(.mz-live) .mz-slide.st-last { min-height: 0; }
+.st-flat:not(.mz-live) .st-names li { padding: 6px 0; }

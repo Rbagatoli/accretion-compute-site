@@ -1044,6 +1044,11 @@ html:not(.js) .tour-panel + .tour-panel { margin-top: 48px; }
 .tabs-nav button::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--fg-strong); transform: scaleX(0); transform-origin: left; transition: transform .5s var(--ease); }
 .tabs-nav button:hover, .tabs-nav button[aria-selected="true"] { color: var(--fg-strong); }
 .tabs-nav button[aria-selected="true"]::after { transform: scaleX(1); }
+/* Partners: six tabs in even pairs on phones */
+@media (max-width: 480px) {
+  .tabs-nav.six { display: grid; grid-template-columns: auto auto; justify-content: space-between; justify-items: start; }
+  .tabs-nav.six button { margin-right: 0; letter-spacing: .14em; }
+}
 html:not(.js) .tabs-nav { display: none; }
 .tab-panel { display: grid; gap: 32px clamp(40px, 6vw, 88px); align-items: center; }
 @media (min-width: 900px) { .tab-panel { grid-template-columns: 6fr 5fr; } }
@@ -1221,3 +1226,5 @@ h1, h2, h3, .mz-title, .statement, .fit-h, .fit-verdict { padding-right: .08em; 
 
 /* Big titles: thinner strokes at large sizes so they stay fine and sharp (Saira 150 on wide screens, where titles are 52px and up) */
 @media (min-width: 900px) { h1 { font-weight: 150; } }
+/* sections out of sight stop their animations (class set by site.js) */
+.off-screen, .off-screen *, .off-screen *::before, .off-screen *::after { animation-play-state: paused !important; }

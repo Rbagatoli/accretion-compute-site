@@ -34,4 +34,5 @@
    graph-paper blocks move out of it, just past the content. */
 .sx-low > .v3-horizon { display: none; }
 .v2-marks.sx-top.sx-on::after { bottom: calc(var(--sb-up) + 28px); }
+@media (max-width: 899.98px) { .v2-marks.sx-top.sx-on::after { bottom: calc(var(--sb-up) + 10px); } }
 .v2-marks.sx-low.sx-on::after { top: max(28px, calc(var(--sa-down) * .45 - 40px)); }

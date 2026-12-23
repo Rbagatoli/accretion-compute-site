@@ -136,7 +136,7 @@ if (!about) throw new Error('about.html: no In short block for llms.txt');
 const summary = plain(about[1]).split('. ').slice(0, 2).join('. ') + '.';
 const line = (id, label) => { const p = llmsPages.get(id); if (!p) throw new Error(`llms.txt: no page ${id}`); return `- [${label || p.title}](${p.url}): ${p.description}`; };
 let llms = `# Accretion Compute\n\n> ${summary} Tenants bring and own their hardware.\n\n` +
-  'Accretion Compute is a capacity provider, not a cloud: it does not rent out GPUs or sell GPU-hours. It is evaluating sites in Canada and the United States. ' +
+  'Accretion Compute is a capacity provider, not a cloud: it does not rent out GPUs or sell GPU-hours. It considers sites in Canada, the United States and selected places overseas. ' +
   'Its energy partner, Proton Mining, runs Bitcoin mining on flare and interruptible gas. Contact is by email or the forms on the site.\n\n' +
   '## Company\n\n' + [['capacity', 'Capacity'], ['energy', 'Energy'], ['partners', 'Partners'], ['sites', 'Site selection'], ['about', 'About'], ['contact', 'Contact']].map(([id, l]) => line(id, l)).join('\n') +
   '\n\n## Tools\n\n' + [['site-model', 'Site model'], ['site-check', 'Site check'], ['fit', 'Will it fit?'], ['submit-a-site', 'Submit a site']].map(([id, l]) => line(id, l)).join('\n') + '\n';

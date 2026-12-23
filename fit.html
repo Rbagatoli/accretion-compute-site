@@ -5,14 +5,14 @@
   <script>/* the old github.io copy forwards to the same page on the real domain */(function(){var l=location;if(/\.github\.io$/.test(l.hostname)){var p=l.pathname.replace(/^\/accretion-compute-site\/?/,"").replace(/\.html$/,"").replace(/^index$/,"");l.replace("https://accretioncompute.com/"+p+l.search+l.hash)}})()</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Will Your Servers Fit? Rack and Power Sizing | Accretion</title>
-  <meta name="description" content="Enter your servers and see the power, racks, cooling and compute modules they would need at an Accretion Compute site. Estimates only; nothing is sent anywhere.">
+  <meta name="description" content="Enter your servers and see the power, racks, cooling and compute halls they would need at an Accretion Compute site. Estimates only; nothing is sent anywhere.">
   <link rel="canonical" href="https://accretioncompute.com/fit">
   <meta name="theme-color" content="#050506">
   
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Accretion Compute">
   <meta property="og:title" content="Will Your Servers Fit? Rack and Power Sizing | Accretion">
-  <meta property="og:description" content="Enter your servers and see the power, racks, cooling and compute modules they would need at an Accretion Compute site. Estimates only; nothing is sent anywhere.">
+  <meta property="og:description" content="Enter your servers and see the power, racks, cooling and compute halls they would need at an Accretion Compute site. Estimates only; nothing is sent anywhere.">
   <meta property="og:url" content="https://accretioncompute.com/fit">
   <meta property="og:image" content="https://accretioncompute.com/assets/og-image.png?v=b09c8ab1">
   <meta property="og:image:width" content="1200">
@@ -30,8 +30,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Michroma&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@125,100..300&display=block">
   <script>(function(){var t;try{t=localStorage.getItem("ac-theme")}catch(e){}t=t==="light"?"light":"dark";var d=document.documentElement;d.setAttribute("data-theme",t);d.classList.add("js");var m=document.querySelector("meta[name=theme-color]");if(m)m.content=t==="dark"?"#050506":"#ffffff"})()</script>
-  <link rel="stylesheet" href="styles.css?v=e51b978d">
-  <script src="site.js?v=e51b978d" defer></script>
+  <link rel="stylesheet" href="styles.css?v=fbdcd7bd">
+  <script src="site.js?v=fbdcd7bd" defer></script>
 </head>
 <body class="page-fit">
   <a class="skip" href="#main">Skip to content</a>
@@ -109,7 +109,7 @@
     <p class="crumbs"><a href="./">Home</a> / <a href="capacity">Capacity</a> / Will it fit?</p>
     <p class="eyebrow">For tenants</p>
     <h1>Will your servers fit?</h1>
-    <p class="lede">Tell us what you run and how many. You get the power, racks, cooling and compute modules it would take, and the choices we would build to. Nothing is sent anywhere.</p>
+    <p class="lede">Tell us what you run and how many. You get the power, racks, cooling and compute halls it would take, and the choices we would build to. Nothing is sent anywhere.</p>
   </div>
 </section>
 
@@ -164,9 +164,9 @@
       <p class="tf-verdict" id="tf-verdict"></p>
       <ul class="specs tf-specs">
         <li><small>Your IT load</small><span id="o-it"></span></li>
-        <li><small>Site power, with cooling</small><span id="o-site"></span></li>
+        <li><small>Site power, with cooling and margin</small><span id="o-site"></span></li>
         <li><small>Racks</small><span id="o-racks"></span></li>
-        <li><small>Compute modules</small><span id="o-mods"></span></li>
+        <li><small>Built as</small><span id="o-mods"></span></li>
       </ul>
       <ul class="ticks tf-why" id="tf-why"></ul>
 
@@ -185,7 +185,7 @@
         <a class="btn" href="contact">Send us your numbers <span class="arrow"></span></a>
         <a class="btn ghost" href="capacity">How capacity works</a>
       </div>
-      <p class="form-note">Estimates only, not an offer. Power per server depends on the configuration, so we size every site from your real figures. Site power assumes 20% on top of your IT load for cooling and losses, and compute modules of about 1 MW each.</p>
+      <p class="form-note">Estimates only, not an offer. We size every site from your real figures. Site power adds 20% to your IT load for cooling and losses, and keeps 15% as margin. Modules are about 1 MW each, halls about 10 to 25 MW.</p>
     </div>
   </div>
 </section>
@@ -210,7 +210,7 @@
   var f = document.querySelector('.tf-form');
   var $ = function (id) { return document.getElementById(id); };
   var val = function (name) { var c = f.querySelector('input[name=' + name + ']:checked'); return c ? c.value : null; };
-  var fmt = function (kw) { return kw >= 1000 ? (kw / 1000).toFixed(kw >= 10000 ? 0 : 1) + ' MW' : Math.round(kw) + ' kW'; };
+  var fmt = function (kw) { return kw >= 1000 ? (kw / 1000).toFixed(kw >= 100000 ? 0 : 1) + ' MW' : Math.round(kw) + ' kW'; };
   var plural = function (n, one, many) { return n + ' ' + (n === 1 ? one : many); };
 
   function run() {
@@ -226,7 +226,7 @@
     if (!rack && per > dens) dens = per;            // one server never splits across racks
     var it = n * per;                                // kW for this deployment
     var plan = it * grow;                            // kW to plan the site around
-    var site = plan * 1.2;
+    var site = plan * 1.2 / 0.85;                    // computers = site power x 0.85 / 1.2, as on the sizing pages
     var perRack = rack ? 1 : Math.max(1, Math.floor(dens / per));
     var racks = rack ? n : Math.ceil(n / perRack);
     var mods = Math.max(1, Math.ceil(plan / 1000));
@@ -234,11 +234,12 @@
     $('o-it').textContent = fmt(it) + (grow > 1 ? ', ' + fmt(plan) + ' with growth' : '');
     $('o-site').textContent = fmt(site);
     $('o-racks').textContent = racks + (rack ? '' : ' at about ' + Math.round(Math.min(dens, perRack * per)) + ' kW');
-    $('o-mods').textContent = it ? plural(mods, 'module', 'modules') : '0';
+    // under 20 MW of IT modules, 20 to 50 modules or a building, 50 and up halls of about 10 to 25 MW
+    $('o-mods').textContent = !it ? '0' : plan >= 50000 ? 'Halls of about 10 to 25 MW' : plural(mods, 'module', 'modules') + (plan >= 20000 ? ', or a building' : '');
 
     var v, why = [];
     if (!it) v = 'Enter your servers to see the fit.';
-    else if (plan < 300) v = 'Smaller than one module, but tell us anyway.';
+    else if (plan < 300) v = 'Less than one module, but tell us anyway.';
     else v = 'We size the site to fit this.';
 
     var cool = dens >= 80 ? 'direct-to-chip liquid cooling' : dens > 40 ? 'rear-door heat exchangers or liquid cooling' : 'air cooling';
@@ -246,7 +247,7 @@
       why.push('At this density, the racks call for ' + cool + '.');
       if (!rack) why.push('About ' + plural(perRack, 'server', 'servers') + ' a rack, from ' + per + ' kW each.');
       if (plan >= 300) why.push('There is no set limit on site size. Each site is sized to its energy and to your deployment' + (grow > 1 ? ', with room for the growth' : '') + ': one site, a first phase now and more later, or several sites run as one cluster.');
-      if (plan < 300) why.push('A dedicated module is about 1 MW. Smaller deployments are still worth a conversation.');
+      if (plan < 300) why.push('A dedicated module is about 1 MW. Less than that is still worth a conversation.');
     }
     $('tf-verdict').textContent = v;
     $('tf-why').innerHTML = why.map(function (t) { return '<li>' + t + '</li>'; }).join('');

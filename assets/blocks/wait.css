@@ -1,7 +1,7 @@
 /* Home block 03 "The grid wait vs power on site" (#wait), round 3 ("understood at a glance").
    Option A (.wt): two bars on one 0-6 year axis. Option B (.wq): months as squares, one row = one year.
    Black and white only: every tone comes from --fg / --fg-strong / --fg-dim / --line / --aura / --metal.
-   Grid ("them") = dim + hatched; on site ("us") = bright platinum; the 12-16 range = soft dashed end.
+   Grid ("them") = dim + hatched; on site ("us") = bright platinum; the 20-29 range = soft dashed end.
    The detailed month-by-month version lives in sec-hiw-wait.css (.hw, How it works #h-wait). */
 
 /* the band paints its own background so it flips with the theme at once (the page behind it fades over .3 s) */
@@ -43,13 +43,13 @@
 /* bars: width follows the shared month --m, so both grow at the same speed */
 .wt-bar { position: absolute; top: 0; bottom: 0; left: 0; }
 .wt-bar.g { width: calc(min(var(--m), 60) / 72 * 100%); border: 1px solid rgba(var(--aura), .4); background: repeating-linear-gradient(135deg, rgba(var(--aura), .3) 0 1px, transparent 1px 7px); }
-.wt-bar.s { width: calc(min(var(--m), 12) / 72 * 100%); background: linear-gradient(180deg, var(--fg-strong), rgba(var(--aura), .78) 60%, var(--fg-strong)); box-shadow: 0 0 22px rgba(var(--aura), .22); }
-.wt-bar.r { left: calc(12 / 72 * 100%); width: calc(clamp(0, var(--m) - 12, 4) / 72 * 100%); border: 1px dashed rgba(var(--aura), .55); border-left: 0; background: linear-gradient(90deg, rgba(var(--aura), .55), rgba(var(--aura), .06)); }
+.wt-bar.s { width: calc(min(var(--m), 20) / 72 * 100%); background: linear-gradient(180deg, var(--fg-strong), rgba(var(--aura), .78) 60%, var(--fg-strong)); box-shadow: 0 0 22px rgba(var(--aura), .22); }
+.wt-bar.r { left: calc(20 / 72 * 100%); width: calc(clamp(0, var(--m) - 20, 9) / 72 * 100%); border: 1px dashed rgba(var(--aura), .55); border-left: 0; background: linear-gradient(90deg, rgba(var(--aura), .55), rgba(var(--aura), .06)); }
 .wt-bar i { display: none; }
 .wt-tail { position: absolute; top: 0; bottom: 0; left: calc(60 / 72 * 100%); width: calc(clamp(0, var(--m) - 60, 12) / 72 * 100%); border-top: 1px dashed rgba(var(--aura), .35); border-bottom: 1px dashed rgba(var(--aura), .35); background: repeating-linear-gradient(135deg, rgba(var(--aura), .3) 0 1px, transparent 1px 7px); -webkit-mask-image: linear-gradient(90deg, #000, transparent 92%); mask-image: linear-gradient(90deg, #000, transparent 92%); }
 .wt-tick { position: absolute; left: calc(60 / 72 * 100%); top: -12px; bottom: -8px; border-left: 1px solid rgba(var(--aura), .7); }
 .wt-still { position: absolute; top: calc(100% + 10px); left: calc(60 / 72 * 100% + 8px); font: 400 11px/1.2 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--fg-dim); white-space: nowrap; }
-.wt-num.s { position: absolute; left: calc(16 / 72 * 100% + 22px); top: 50%; transform: translateY(-50%); display: flex; align-items: center; gap: 22px; }
+.wt-num.s { position: absolute; left: calc(29 / 72 * 100% + 22px); top: 50%; transform: translateY(-50%); display: flex; align-items: center; gap: 22px; }
 .wt-rfs { position: relative; padding-left: 20px; font: 500 11px/1.2 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--fg-strong); }
 .wt-rfs::before { content: ""; position: absolute; left: 0; top: 50%; width: 8px; height: 8px; margin-top: -5px; transform: rotate(45deg); border: 1px solid var(--fg-strong); background: var(--fg-strong); }
 
@@ -136,7 +136,7 @@
   .wt-num.g { width: 100%; text-align: left; padding-left: 12px; }
   .wt-tick { display: none; }
   .wt-still { left: auto; right: 0; font-size: 12px; letter-spacing: .08em; }
-  .wt-num.s { left: calc(16 / 72 * 100% + 14px); flex-direction: column; align-items: flex-start; gap: 6px; }
+  .wt-num.s { left: calc(29 / 72 * 100% + 14px); flex-direction: column; align-items: flex-start; gap: 6px; }
   .wt-rfs { font-size: 12px; letter-spacing: .08em; padding-left: 16px; }
   .wt-axis span { font-size: 12px; letter-spacing: 0; }
   .wt-axis span:nth-child(even) { display: none; }

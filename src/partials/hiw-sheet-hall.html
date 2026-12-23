@@ -25,10 +25,10 @@
             <input class="hA-range" id="hA-size-r" type="range" min="0" max="1000" step="1" value="392" aria-describedby="hA-size-read">
             <div class="hA-lanes" aria-hidden="true">
               <div class="hA-axis"><span style="left:0%">1</span><span style="left:13.08%">2</span><span style="left:30.38%">5</span><span style="left:43.46%">10</span><span style="left:56.54%">20</span><span style="left:73.84%">50</span><span style="left:86.92%">100</span><span style="left:100%">200</span></div>
-              <div class="hA-lane" data-z="cluster"><i style="left:0%;width:26.9%"></i><b>Regional cluster <small>sites of about 1-5 MW</small></b></div>
+              <div class="hA-lane" data-z="cluster"><i style="left:0%;width:36.94%"></i><b>Regional cluster <small>sites of about 1 to 10 MW, and larger can join</small></b></div>
               <div class="hA-lane" data-z="modules"><i style="left:0%;width:56.54%"></i><i class="cmp" style="left:56.54%;width:17.3%"></i><b>Factory-built modules <small>about 1 MW of IT each, to about 20 MW IT</small></b></div>
-              <div class="hA-lane" data-z="building"><i class="cmp" style="left:56.54%;width:17.3%"></i><i style="left:73.84%;width:26.16%"></i><b style="left:57%">Prefab modular building <small>25 MW halls from 50 MW IT</small></b></div>
-              <div class="hA-lane" data-z="convert"><i class="dash" style="left:43.46%;width:56.54%"></i><b style="left:43.9%">Energized building conversion <small>from about 10 MW IT, where one fits</small></b></div>
+              <div class="hA-lane" data-z="building"><i class="cmp" style="left:56.54%;width:17.3%"></i><i style="left:73.84%;width:26.16%"></i><b style="left:57%">Prefab modular building <small>large halls from 50 MW IT</small></b></div>
+              <div class="hA-lane" data-z="convert"><i class="dash" style="left:43.46%;width:56.54%"></i><b style="left:43.9%">Powered building conversion <small>from about 10 MW IT, where one fits</small></b></div>
               <div class="hA-either" style="left:56.54%;width:17.3%"><span>20-50 MW IT · compare both</span></div>
               <i class="hA-cursor" data-sz-cursor style="left:39.2%"></i>
             </div>
@@ -36,11 +36,11 @@
               <p class="hA-read-route" data-sz="route">Stands alone on modules</p>
               <dl class="hA-read-dl">
                 <div><dt>IT load</dt><dd data-sz="it">8 MW</dd></div>
-                <div><dt>Build</dt><dd data-sz="build">9 modules</dd></div>
-                <div><dt>Racks</dt><dd data-sz="racks">66</dd></div>
-                <div><dt>Land</dt><dd data-sz="land">about 17 acres</dd></div>
+                <div><dt>Build</dt><dd data-sz="build">8 modules</dd></div>
+                <div><dt>Racks</dt><dd data-sz="racks">61</dd></div>
+                <div><dt>Land</dt><dd data-sz="land">about 19 acres</dd></div>
               </dl>
-              <p class="v3-fine">Planning illustration only: site power = IT × 1.2; racks about 120 kW; modules about 1 MW of IT; land 5 acres + 1.2 acres per MW. Stick-built is never the default.</p>
+              <p class="v3-fine">Planning illustration only: IT = site power × 0.85 / 1.2; racks about 130 kW; modules about 1 MW of IT; land 5 acres + 1.2 acres per MW. Stick-built is never the default.</p>
             </div>
           </div></div>
       </section>
@@ -48,12 +48,12 @@
         <header class="hD-pane-head"><h3 class="hD-pane-h">Why a building once a site passes 50 MW of IT</h3><p class="hD-pane-sub">4 reasons</p></header>
         <div class="hD-pane-in">
           <ol class="hA-why">
-            <li><b>01</b><strong>Large tenants sign buildings.</strong> A 25 MW hall matches the block a large tenant takes at once.</li>
+            <li><b>01</b><strong>Large tenants sign buildings.</strong> A large hall matches the block a large tenant takes at once.</li>
             <li><b>02</b><strong>Lenders treat buildings as collateral.</strong> One roof, one cooling plant and one fire system per hall.</li>
             <li><b>03</b><strong>Rack power keeps rising.</strong> Over 130 kW a rack today, over 220 kW next; a hall can be laid out again.</li>
             <li><b>04</b><strong>Dozens of boxes are hard to run.</strong> At scale, one building is simpler to operate than many modules.</li>
           </ol>
-          <p class="v3-fine">A building is built once as a shell for the full size, then fitted out one 25 MW hall at a time, with power rooms and cooling plant delivered as factory-tested skids (Vertiv OneCore class). Build cost alone is within about ±8% across 25-200 MW, so the choice turns on these four. Design PUE is about 1.2 for modules and halls alike. Modules keep one edge: they can move to another powered site if a source runs out.</p></div>
+          <p class="v3-fine">A building is built once as a shell for the full size, then fitted out hall by hall, with power rooms and cooling plant delivered as factory-tested skids (Vertiv OneCore class). Build cost alone is within about ±8% across 25-200 MW, so the choice turns on these four. Design PUE is about 1.2 for modules and halls alike. Modules keep one edge: they can move to another powered site if a source runs out.</p></div>
       </section>
       <section role="tabpanel" id="hall-parts" aria-labelledby="t-hall-parts" class="hD-pane" hidden>
         <header class="hD-pane-head"><h3 class="hD-pane-h">The module, the liquid loop and the dry coolers</h3><p class="hD-pane-sub">steps 06, 07 and 09 of 10</p></header>

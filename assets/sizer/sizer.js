@@ -23,9 +23,17 @@
   // ?rules=2 (Nov 17, 2026): landfill gas at 9,700 Btu per kWh, computers = site x 0.85 / 1.2, compute modules of
   // 1,000 kW, engine classes in kW. A sizing page can pin the site power (kw=1000) and its engines (eng=4x800);
   // the pin holds until the visitor moves a slider. Links without rules=2 keep the old math.
+  // Dec 22, 2026: the page opened on its own (no src, flow, eng or kw in the link) uses the rules=2 math too, so
+  // Site model, Will it fit and the sizing sheets agree. A link that carries a site but no rules=2 is an older
+  // sizing page: it keeps its old math and its old printed assumptions (data-old in site-model.html).
   // An older sizing page (no rules=2) can pin its engines too (eng=5x250): its sheet chooses them the way the
   // sizing generator does, which the old ladder below cannot always draw (2026-11-19).
-  const Q0 = new URLSearchParams(location.search), RULES2 = Q0.get("rules") === "2";
+  const Q0 = new URLSearchParams(location.search),
+    OWN = !["src", "flow", "eng", "kw", "rules"].some(k => Q0.has(k)), // opened on its own: 130 kW racks, and large sites also show building halls
+    RACK_KW = OWN ? 130 : 120, // links from sizing pages keep the 120 kW they were sized with
+    RULES2 = Q0.get("rules") === "2" || !["src", "flow", "eng", "kw"].some(k => Q0.has(k));
+  if (!OWN) document.querySelectorAll("[data-link]").forEach(el => { el.innerHTML = el.dataset.link; });
+  if (!RULES2) document.querySelectorAll("[data-old]").forEach(el => { el.innerHTML = el.dataset.old; });
   const PIN = { kw: RULES2 && +Q0.get("kw") > 0 ? +Q0.get("kw") : null, eng: null };
   { const e = /^(\d+)x(\d+)$/.exec(Q0.get("eng") || ""); if (e) PIN.eng = { run: +e[1], unitKW: +e[2] }; }
   let pinOn = RULES2 || !!PIN.eng;
@@ -61,13 +69,13 @@
     const gens = run + 1;
     const xfmr = gens * genMW * 1000 > NO_XFMR_KWE + 1e-6;
     const it = RULES2 ? mw * 0.85 / 1.2 : mw / 1.2;
-    const racks = Math.floor(it * 1000 / 120);
+    const racks = Math.floor(it * 1000 / RACK_KW);
     const halls = Math.max(1, RULES2 ? Math.ceil(it - 1e-9) : Math.ceil(it / 0.96));
     const acres = 5 + 1.2 * mw;
     const mmbtu = btuh * 8760 * 0.95 / 1e6;
     const b = BANDS[mode];
     const payLo = mmbtu * b[0] + acres * LEASE[0], payHi = mmbtu * b[1] + acres * LEASE[1];
-    return {mw, gens, run, genMW, xfmr, it, racks, gpus:racks*72, halls, acres, mmbtu, payLo, payHi, pay:(payLo+payHi)/2};
+    return {mw, gens, run, genMW, xfmr, it, racks, gpus:racks*72, halls, acres, mmbtu, payLo, payHi, pay:(payLo+payHi)/2, own: OWN};
   }
 
   // Smoothly animated numbers
@@ -139,7 +147,7 @@
 
   /* ---------- Isometric site model ---------- */
   const cv = $("iso"), ctx = cv.getContext("2d");
-  const scene = {src:"flare", target:null, shown:{gens:0, halls:0, fence:0}, t:0};
+  const scene = {src:"flare", rackKW:RACK_KW, target:null, shown:{gens:0, halls:0, fence:0}, t:0};
   window.__accScene = scene;
   let W=0, H=0, DPR=1;
   function resize(){
@@ -269,7 +277,7 @@
   }
 
   /* ---------- Tenant mode: "I have servers" ----------
-     Same math as /fit: IT load = servers x kW each, plus growth; site power = plan x 1.2;
+     Same math as /fit: IT load = servers x kW each, plus growth; site power = plan x 1.2 / 0.85;
      compute modules of about 1 MW. The gas flow the engines would need is then sized from site power. */
   const KW = {"8a":10.2, "8b":14.3, rack:130, inf:3.5};
   const T = {type:"8a", n:64, kw:10, dens:40, grow:1};
@@ -282,7 +290,7 @@
   function tenantPlan(){
     const rack = T.type === "rack", per = T.type === "own" ? T.kw : KW[T.type];
     let dens = rack ? 130 : T.dens; if (!rack && per > dens) dens = per;
-    const it = T.n * per, plan = it * T.grow, site = plan * 1.2;
+    const it = T.n * per, plan = it * T.grow, site = plan * 1.2 / (RULES2 ? 0.85 : 1);
     const perRack = rack ? 1 : Math.max(1, Math.floor(dens / per));
     return {rack, per, dens, it, plan, site, perRack, racks: rack ? T.n : Math.ceil(T.n / perRack), mods: Math.max(1, Math.ceil(plan / 1000))};
   }
@@ -1387,7 +1395,7 @@ const labelsEl = document.getElementById("labels"), openBtn = document.getElemen
 const LEGEND = [
   ["power", "Switchboard and busway", "Power from the gas engines, run overhead to every rack",
     "Power from the gas engines enters a switchboard in the electrical room at one end. A busway runs above the racks, and a tap-off box drops a feed into each rack, so a rack can be added or swapped without new wiring."],
-  ["racks", "8 AI racks", "Liquid-cooled, about 120 kW and 72 GPUs each",
+  ["racks", "8 AI racks", "Liquid-cooled, about " + SC.rackKW + " kW and 72 GPUs each",
     "Each rack holds compute trays, each with four GPUs and two CPUs under cold plates, plus switch trays in the middle that link all 72 GPUs as one system. Power shelves sit at the top and bottom. Hover a rack to open it, or click one to look inside."],
   ["manifolds", "Cold plates and manifolds", "Coolant flows to a plate on every chip and back",
     "Coolant runs from the distribution unit through headers behind the racks, up a manifold in each rack, and into a metal cold plate on every GPU and CPU. It picks up heat at the chip and returns warm, so the room needs little air cooling."],
@@ -1467,7 +1475,7 @@ function frameInner() {
     if (modsG.userData.hall !== hall) { if (modOpen) closeModule(true); while (modsG.children.length) modsG.remove(modsG.children[0]); modsG.userData.hall = hall; }
     isHall = hall; if (openBtn && !modOpen) openBtn.textContent = hall ? "Look inside a hall" : "Look inside a module";
     { const h = document.getElementById("hint"); if (h) { h.dataset.base = h.dataset.base || h.textContent;
-        h.textContent = hall ? h.dataset.base.replace(/(Click|Tap) a module to open it/, "$1 a hall to look inside") + " · Each hall holds up to 12 modules" : h.dataset.base; } }
+        h.textContent = hall ? h.dataset.base.replace(/(Click|Tap) a module to open it/, "$1 a hall to look inside") + (R.own ? "" : " · Each hall holds up to 12 modules") : h.dataset.base; } }
     { const d = document.querySelector("#r-halls + .d"); if (d) { d.dataset.base = d.dataset.base || d.textContent; d.textContent = hall ? "about 1 MW each, in " + nHall + " halls" : d.dataset.base; } }
     if (gensG.userData.small !== GL.small) { while (gensG.children.length) gensG.remove(gensG.children[0]); gensG.userData.small = GL.small; }
     sync(gensG, nG, () => (GL.small ? protoGen20 : protoGen).clone());
@@ -1487,10 +1495,13 @@ function frameInner() {
     if (!modOpen) userCam = false;
     if (!camInit) { camInit = true; controls.target.copy(center); camera.position.copy(center).add(new THREE.Vector3(-.55, .28, .67).normalize().multiplyScalar(fitR)); }
     scene.fog.near = fitR * 1.2; scene.fog.far = fitR * 4;
-    const cap = (R.gens > MAX_G || (!hall && R.halls > MAX_M)) ? " · model shows the first phase" : "", inH = hall ? " in " + nHall + " halls" : "";
+    const cap = (R.gens > MAX_G || (!hall && R.halls > MAX_M)) ? " · model shows the first phase" : "", inH = hall && !R.own ? " in " + nHall + " halls" : "";
     eCounts = R.gens + " gensets · " + nB + (nB === 1 ? " battery unit · " : " battery units · ") + R.halls + (R.halls === 1 ? " compute module" : " compute modules") + inH + cap;
     eMini = "Live model · " + R.gens + " gensets · " + R.halls + (R.halls === 1 ? " module" : " modules") + inH;
   }
+  if (R.own) { const d = document.querySelector("#r-halls + .d");
+    if (d) { d.dataset.own = d.dataset.own || d.dataset.base || d.textContent;
+      const w = R.it >= 50 ? "about 1 MW each, or halls of about 10 to 25 MW" : R.it >= 20 ? "about 1 MW each, or a building" : (SC.tenant ? d.dataset.t : d.dataset.e) || d.dataset.own; if (d.textContent !== w) d.textContent = w; } }
   if (counts) { const tt = SC.tenant ? SC.tenant.racks + (SC.tenant.racks === 1 ? " rack · " : " racks · ") + R.halls + (R.halls === 1 ? " compute module" : " compute modules") + " · powered by " + R.gens + " gensets" : eCounts;
     if (counts.textContent !== tt) counts.textContent = tt; }
   { const mc = document.getElementById("mini-cap"), mt = SC.tenant ? "Live model · " + SC.tenant.racks + (SC.tenant.racks === 1 ? " rack · " : " racks · ") + R.halls + (R.halls === 1 ? " module" : " modules") : eMini;
@@ -1615,11 +1626,11 @@ function closeModule(instant) {
 const RACK_INFO = [
   ["compute", "18 compute trays", "Each holds four GPUs and two CPUs with high-bandwidth memory. Two trays are pulled out here so you can see the boards."],
   ["switch", "9 switch trays", "Link all 72 GPUs into one system, so a large model can run across the whole rack as if it were one very large GPU."],
-  ["power", "Power shelves", "Take power from the busway overhead, about 120 kW for the rack, and feed every tray. On-site engines supply it, with a battery to absorb fast swings in load."],
+  ["power", "Power shelves", "Take power from the busway overhead, about " + SC.rackKW + " kW for the rack, and feed every tray. On-site engines supply it, with a battery to absorb fast swings in load."],
   ["cooling", "Direct-to-chip cooling", "Coolant runs to a cold plate on every GPU and CPU and back, through quick disconnects, so a tray can be pulled for service without draining the rack."],
 ];
 const rackPanel = document.createElement("div"); rackPanel.className = "legend rackp"; rackPanel.setAttribute("aria-live", "polite");
-rackPanel.innerHTML = '<div class="eyebrow">Inside a rack</div><h3>One liquid-cooled AI rack: 72 GPUs, about 120 kW</h3><ol></ol><div class="focus"><strong></strong><p></p></div>' +
+rackPanel.innerHTML = '<div class="eyebrow">Inside a rack</div><h3>One liquid-cooled AI rack: 72 GPUs, about ' + SC.rackKW + ' kW</h3><ol></ol><div class="focus"><strong></strong><p></p></div>' +
   '<div class="tenant"><div class="eyebrow">For AI tenants</div><ul>' +
   '<li>Hardware sourced to your platform: the GPU generation, memory and network you choose</li>' +
   '<li>Power made on site and sized to the racks, with no wait for a grid connection</li>' +

@@ -332,22 +332,22 @@
     function f(sel, v) { var e = $('[data-sz="' + sel + '"]', box); if (e) e.textContent = v; }
     function fmt(x) { return x < 10 ? (Math.round(x * 10) / 10).toString() : Math.round(x).toString(); }
     function upd() {
-      var v = +r.value, it = Math.pow(200, v / 1000), site = it * 1.2;
+      var v = +r.value, it = +fmt(Math.pow(200, v / 1000)), site = it * 1.2 / 0.85, mods = Math.ceil(it);
       cur.style.left = (v / 10).toFixed(2) + "%"; out.textContent = fmt(it) + " MW IT";
       r.setAttribute("aria-valuetext", fmt(it) + " MW of IT");
       var route, build;
-      if (it <= 5) route = "Stands alone on modules, or joins a regional cluster";
-      else if (it < 20) route = "Stands alone on modules";
+      if (site <= 10) route = "Stands alone on modules, or joins a regional cluster";
+      else if (it < 20) route = "Stands alone on modules, or can join a cluster";
       else if (it < 50) route = "20-50 MW IT: compare modules and a prefab building";
-      else route = "A prefab modular building, 25 MW halls";
-      if (it >= 10) route += "; or convert an energized building, where one fits";
-      if (it >= 50) build = Math.ceil(it / 25) + " halls of 25 MW";
-      else if (it >= 20) build = Math.ceil(it / 0.96) + " modules, or " + Math.ceil(it / 25) + " hall" + (Math.ceil(it / 25) > 1 ? "s" : "");
-      else build = Math.ceil(it / 0.96) + (Math.ceil(it / 0.96) > 1 ? " modules" : " module");
+      else route = "A prefab modular building with large halls";
+      if (it >= 10) route += "; or convert a powered building, where one fits";
+      if (it >= 50) build = "halls of about 10 to 25 MW";
+      else if (it >= 20) build = mods + " modules, or a building";
+      else build = mods + (mods > 1 ? " modules" : " module");
       f("route", route); f("it", fmt(it) + " MW"); f("build", build);
-      f("racks", Math.max(1, Math.floor(it * 1000 / 120)).toLocaleString("en-US"));
+      f("racks", Math.max(1, Math.floor(it * 1000 / 130)).toLocaleString("en-US"));
       f("land", "about " + Math.round(5 + 1.2 * site) + " acres");
-      lanes.cluster.classList.toggle("on", it <= 5); lanes.modules.classList.toggle("on", it < 50);
+      lanes.cluster.classList.toggle("on", site <= 10); lanes.modules.classList.toggle("on", it < 50);
       lanes.building.classList.toggle("on", it >= 20); lanes.convert.classList.toggle("on", it >= 10);
     }
     r.addEventListener("input", upd); upd();
@@ -363,7 +363,7 @@
     { g: "ap", t: "Battery fire-code review", d: "4-8 wks, NFPA 855", s: 0, a: 0.9, b: 1.8 },
     { g: "ap", t: "Gas lab work", d: "6-10 wks, 3 sample sets", s: 0, a: 1.4, b: 2.3 },
     { g: "ap", t: "Tenant letter of intent", d: "about 2-4 mo, in parallel", s: 0, a: 2, b: 4 },
-    { g: "eq", t: "Factory-built modules", d: "7-14 mo; this sets the date", s: 4, a: 11, b: 18, key: true },
+    { g: "eq", t: "Factory-built modules", d: "7-14 mo; sets the date when switchgear is reused", s: 4, a: 11, b: 18, key: true },
     { g: "eq", t: "Engines, used and inspected", d: "used: weeks; new: 39-44 wks", s: 4, a: 4.5, b: 5.2, ghost: [13, 14.1] },
     { g: "eq", t: "Switchgear, reused + retrofit", d: "8-12 wks; new gear 52-84+ wks", s: 4, a: 5.8, b: 6.8 },
     { g: "eq", t: "Transformer, where needed", d: "12-30 wks", s: 4, a: 6.8, b: 10.9 },
@@ -383,8 +383,8 @@
     if (m < ORDER) return "Approvals run in parallel from week 0 while the tenant letter of intent is agreed. <b>No equipment is ordered before the tenant lease is signed.</b> Approvals typically done: " + apDone(m) + " of 6.";
     if (m < LAND) return "Lease signed and equipment ordered at month 4 on this sample. <b>Modules in the factory: month " + (m - ORDER) + "</b> of a typical 7-14. Approvals typically done: " + apDone(m) + " of 6.";
     if (m < RFS[0]) return "Modules on site (month 14 on this sample). <b>Setting and commissioning: 8-12 weeks.</b> No interconnection queue to wait in.";
-    if (m <= RFS[1]) return "<b>Inside the ready-for-service window:</b> typically 12-16 months after the equipment order, months 16-20 on this sample.";
-    return "<b>Ready for service</b> on this sample schedule since months 16-20. Power made on the site never entered an interconnection queue.";
+    if (m <= RFS[1]) return "<b>Inside the ready-for-service window</b> for a one-module site: about 16-20 months after the site and its energy are signed. Most sites take about 20-29.";
+    return "<b>Ready for service</b> since months 16-20 on this one-module sample; most sites take about 20-29. Power made on the site never entered an interconnection queue.";
   }
   function initWait() {
     var box = $("[data-hA-wait]"); if (!box) return;
@@ -404,7 +404,7 @@
       inner += '<em style="left:' + pc(Math.max(it.b, it.a, it.ghost ? it.ghost[1] : 0)) + '">' + it.d + "</em>";
       h.push('<div class="hA-wr" data-i="' + i + '"><span>' + it.t + '</span><div class="hA-wt">' + inner + "</div></div>");
     });
-    row("Ready for service", "typical, sample schedule", '<i class="key" style="left:' + pc(RFS[0]) + ";width:" + pc(RFS[1] - RFS[0]) + '"></i><em style="left:' + pc(RFS[1]) + '">12-16 mo after the order</em>');
+    row("Ready for service", "typical, one-module site", '<i class="key" style="left:' + pc(RFS[0]) + ";width:" + pc(RFS[1] - RFS[0]) + '"></i><em style="left:' + pc(RFS[1]) + '">months 16-20; most sites 20-29</em>');
     var ticks = ""; for (var m = 0; m <= MAX; m += 12) ticks += '<span style="left:' + pc(m) + '">' + (m ? (m / 12) + (m === 12 ? " yr" : " yrs") : "Month 0") + "</span>";
     h.push('<div class="hA-wticks">' + ticks + "</div>");
     chart.innerHTML = h.join("") + '<i class="hA-whead" data-w-head></i>';

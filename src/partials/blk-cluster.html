@@ -1,67 +1,71 @@
-<!-- Home block 02, Standalone or cluster (B1 "Comet"), full-bleed. Our film's contour map, rebuilt as a live 3D scene (assets/blocks/cluster.js,
-     WebGL, from the film's own terrain): drag to rotate, scroll or pinch to zoom, hover or tap a site, a route, the crew base or the lease ring
-     for its card. The switch, the panel and the drawers float over the map as glass widgets. Without WebGL (or on a slow phone) the same map
-     shows as the Blender still with the same hotspots; without JavaScript, the still with its labels. -->
-<section class="v3 dark cx" id="cluster" aria-labelledby="cx-h" data-cx>
+<!-- Home block 01, Standalone or cluster (job 202). The contour map with six separate sample sites as points of light, linked to each other in a web
+     and all used by one AI tenant. Standalone flies down to the hydro site in the middle, where the real site (full AI hall) appears, then steps
+     through the six site types. Scene code: assets/blocks/cluster.js and assets/blocks/cluster/. Without WebGL2, with Save-Data or without
+     JavaScript, stills of the same scenes show instead. -->
+<section class="v3 dark cx" id="cluster" aria-labelledby="cx-h" data-cx data-view="cluster"
+  data-cx-files='{"engine":"assets/blocks/cluster/engine.js?v={{hash:assets/blocks/cluster/engine.js}}","parts":"assets/blocks/cluster/parts.js?v={{hash:assets/blocks/cluster/parts.js}}","region":"assets/blocks/cluster/region.js?v={{hash:assets/blocks/cluster/region.js}}","map":"assets/blocks/cluster/map.js?v={{hash:assets/blocks/cluster/map.js}}","stills":"assets/blocks/cluster/st-","pins":"assets/blocks/cluster/stills.json?v={{hash:assets/blocks/cluster/stills.json}}","terrain":"assets/blocks/cluster/terrain.webp?v={{hash:assets/blocks/cluster/terrain.webp}}","terrain2":"assets/blocks/cluster/terrain.png?v={{hash:assets/blocks/cluster/terrain.png}}","hydro":"assets/blocks/cluster/s-hydro.js?v={{hash:assets/blocks/cluster/s-hydro.js}}","field":"assets/blocks/cluster/s-field.js?v={{hash:assets/blocks/cluster/s-field.js}}","industrial":"assets/blocks/cluster/s-industrial.js?v={{hash:assets/blocks/cluster/s-industrial.js}}","landfill":"assets/blocks/cluster/s-landfill.js?v={{hash:assets/blocks/cluster/s-landfill.js}}","plant":"assets/blocks/cluster/s-plant.js?v={{hash:assets/blocks/cluster/s-plant.js}}","biogas":"assets/blocks/cluster/s-biogas.js?v={{hash:assets/blocks/cluster/s-biogas.js}}"}'>
   <div class="cx-stage" data-cx-stage>
-    <canvas class="cx-gl" aria-hidden="true"></canvas>
-    <div class="cx-still" aria-hidden="true">
-      <noscript>
-        <picture>
-          <source media="(max-width: 899.98px)" type="image/webp" srcset="assets/blocks/cluster/cluster-b1-phone-s.webp 800w, assets/blocks/cluster/cluster-b1-phone.webp 1200w" sizes="100vw">
-          <source media="(max-width: 899.98px)" srcset="assets/blocks/cluster/cluster-b1-phone-s.jpg">
-          <source type="image/webp" srcset="assets/blocks/cluster/cluster-b1-desktop-s.webp 1600w, assets/blocks/cluster/cluster-b1-desktop.webp 2880w" sizes="100vw">
-          <img src="assets/blocks/cluster/cluster-b1-desktop-s.jpg" alt="" width="1600" height="800" loading="lazy" decoding="async">
-        </picture>
-        <span class="cx-pin" style="--x:64.5%;--y:24.8%;--px:39%;--py:30.4%">Landfill gas <b>2&nbsp;MW</b></span>
-        <span class="cx-pin" style="--x:33.8%;--y:47.8%;--px:17.6%;--py:65.5%">Field gas <b>3&nbsp;MW</b></span>
-        <span class="cx-pin" style="--x:81.8%;--y:42.5%;--px:81.3%;--py:36.9%">Hydro <b>4&nbsp;MW</b></span>
-        <span class="cx-pin" style="--x:58.4%;--y:73.1%;--px:79.5%;--py:68.4%">Biogas <b>1.5&nbsp;MW</b></span>
-        <span class="cx-pin" style="--x:46.3%;--y:80.2%;--px:71.5%;--py:78.8%">Pipeline gas <b>5&nbsp;MW</b></span>
-        <span class="cx-pin hub" style="--x:59%;--y:45.9%;--px:53.5%;--py:50%">Crew base · shared spares</span>
-      </noscript>
-    </div>
-    <div class="cx-labels" data-cx-labels></div>
+    <canvas class="cx-gl" tabindex="-1" aria-hidden="true"></canvas>
+    <div class="cx-still" aria-hidden="true"><noscript><picture><source media="(max-width: 899.98px)" srcset="assets/blocks/cluster/st-names-p-k.webp?v={{hash:assets/blocks/cluster/st-names-p-k.webp}}"><img src="assets/blocks/cluster/st-names-d-k.webp?v={{hash:assets/blocks/cluster/st-names-d-k.webp}}" alt=""></picture></noscript></div>
     <div class="cx-veil" aria-hidden="true"></div>
-    <div class="cx-tools" data-cx-tools hidden>
-      <p class="cx-hint" data-cx-hint aria-live="polite"></p>
-      <button class="cx-reset" type="button" data-cx-reset>Reset view</button>
-    </div>
+    <svg class="cx-leads" data-cx-leads aria-hidden="true"></svg>
+    <div class="cx-labels" data-cx-labels></div>
+    <div class="cx-tools" data-cx-tools><button class="cx-reset" type="button" data-cx-reset>Reset view</button></div>
+    <p class="cx-mark" data-cx-mark>
+      <span>Example region <i>·</i> same AI tenant<b> at every site</b> <i>·</i> one <b>master&nbsp;</b>lease</span>
+    </p>
   </div>
 
-  <div class="cx-pop" data-cx-pop role="tooltip" id="cx-pop" hidden></div>
+  <div class="cx-pop" data-cx-pop role="dialog" aria-label="Details" id="cx-pop" hidden></div>
 
   <div class="wrap cx-ui" data-v3-tabs>
-    <header class="v3-head cx-head">
-      <p class="v3-eyebrow v3-rise"><b>02</b> Standalone or cluster</p>
-      <h2 class="v3-title v3-rise" id="cx-h">One fence, or one region under one&nbsp;lease.</h2>
-      <p class="v3-lede v3-rise">A source big enough to fill a hall stands alone. Sites of about 1 to 5&nbsp;MW join a regional&nbsp;cluster.</p>
-    </header>
+    <div class="cx-over">
+      <header class="v3-head cx-head">
+        <p class="v3-eyebrow v3-rise"><b>01</b> Standalone or cluster</p>
+        <h2 class="v3-title v3-rise" id="cx-h">One large site, or several nearby under one&nbsp;lease.</h2>
+        <p class="v3-lede v3-rise">Every site makes AI compute from its own energy, right where that energy&nbsp;is.</p>
+      </header>
 
-    <div class="cx-bar v3-rise">
-      <div class="v3-seg cx-seg" role="tablist" aria-label="Show a standalone site or a regional cluster">
-        <button type="button" role="tab" id="cx-t-solo" aria-controls="cx-p-solo" aria-selected="false">Standalone</button>
-        <button type="button" role="tab" id="cx-t-cluster" aria-controls="cx-p-cluster" aria-selected="true">Regional cluster</button>
-      </div>
-    </div>
-
-    <p class="sr" id="cx-desc">A sample region on a 3D contour map: contour lines on the land, sites as lit clusters and our fenced campus. Regional cluster: five sample sites of 1.5 to 5 MW (landfill gas, field gas, hydro, biogas and pipeline gas), each linked to one crew base with shared spares by a route that follows the valleys, all within about a two-hour drive and inside one ring that stands for one master lease and one tenant. Standalone: one site inside one fence, with its energy source, 4 + 1 engines and AI modules, and its own fiber leaving along the land. Each site below has its details.</p>
-
-    <div class="cx-panel v3-rise">
-      <div class="cx-pan" role="tabpanel" id="cx-p-solo" aria-labelledby="cx-t-solo" hidden>
-        <h3 class="v3-h3">One source fills a hall, inside one&nbsp;fence.</h3>
-        <div class="v3-stats cx-stats" style="--n:3">
-          <div><span class="v3-num m">4&thinsp;+&thinsp;1</span><span class="cx-k">engines share the load</span></div>
-          <div><span class="v3-num m">~1<small>MW</small></span><span class="cx-k">of IT per module, added as the site grows</span></div>
-          <div><span class="v3-num m">1<small>fence</small></span><span class="cx-k">energy, power, modules and fiber</span></div>
+      <div class="cx-bar v3-rise">
+        <div class="v3-seg cx-seg" role="tablist" aria-label="Show a standalone site or a regional cluster">
+          <button type="button" role="tab" id="cx-t-solo" aria-controls="cx-p-solo" aria-selected="false">Standalone</button>
+          <button type="button" role="tab" id="cx-t-cluster" aria-controls="cx-p-cluster" aria-selected="true">Regional cluster</button>
         </div>
       </div>
-      <div class="cx-pan" role="tabpanel" id="cx-p-cluster" aria-labelledby="cx-t-cluster">
-        <h3 class="v3-h3">Sites of 1 to 5&nbsp;MW share one crew and one&nbsp;lease.</h3>
-        <div class="v3-stats cx-stats" style="--n:3">
-          <div><span class="v3-num m">1–5<small>MW</small></span><span class="cx-k">per site, each sized on its own</span></div>
-          <div><span class="v3-num m">~2<small>h</small></span><span class="cx-k">drive, one crew</span></div>
-          <div><span class="v3-num m">1<small>lease</small></span><span class="cx-k">master lease, one tenant</span></div>
+
+      <p class="sr" id="cx-desc">An example region on a 3D contour map with six separate sample sites, by site power: hydro 50 MW, oil and gas field 6 MW, industrial site on pipeline gas 8 MW, landfill 3 MW, power plant 10 MW and wastewater biogas 1.5 MW. Each site has its own AI modules, or an AI hall at the hydro site, running on its own energy right there. Lines of light link the sites to each other, not to a centre: they stand for one AI tenant's network, one master lease and one crew. Standalone shows each type of site close up.</p>
+
+      <div class="cx-types" role="group" aria-label="Type of site" data-cx-types hidden></div>
+
+      <div class="cx-panel v3-rise">
+        <div class="cx-pan" role="tabpanel" id="cx-p-cluster" aria-labelledby="cx-t-cluster">
+          <h3 class="v3-h3">Six separate sites. One AI tenant uses them&nbsp;all.</h3>
+          <p class="cx-own">Each site uses its own power. The lines stand for one lease, not power&nbsp;lines.</p>
+          <div class="v3-stats cx-stats" style="--n:3">
+            <div><span class="v3-num m">1–10<small>MW</small></span><span class="cx-k">site power at most sites</span></div>
+            <div><span class="v3-num m">~2<small>h</small></span><span class="cx-k">drive, one crew</span></div>
+            <div><span class="v3-num m">1<small>lease</small></span><span class="cx-k">master lease, one tenant</span></div>
+          </div>
+          <button class="cx-more" type="button" data-cx-card="web">What the links are</button>
+          <noscript><p class="cx-nojs">The six sample sites, by site power: hydro 50&nbsp;MW, oil and gas field 6&nbsp;MW, industrial site 8&nbsp;MW, landfill 3&nbsp;MW, power plant 10&nbsp;MW, wastewater biogas 1.5&nbsp;MW. The lines also stand for the tenant's network and one crew.</p></noscript>
+        </div>
+        <div class="cx-pan" role="tabpanel" id="cx-p-solo" aria-labelledby="cx-t-solo" hidden>
+          <div class="cx-type">
+            <button type="button" class="cx-arrow" data-cx-step="-1" aria-label="Previous type of site"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.5 5 8l5.5 5.5"/></svg></button>
+            <div class="cx-type-n" aria-live="polite"><h3 data-cx-name>Hydro</h3><span data-cx-count></span></div>
+            <button type="button" class="cx-arrow" data-cx-step="1" aria-label="Next type of site"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 2.5 11 8l-5.5 5.5"/></svg></button>
+          </div>
+          <p class="cx-say" data-cx-say></p>
+          <div class="cx-build">
+            <div class="v3-seg cx-seg2" role="group" aria-label="Show the site with modules or with a hall">
+              <button type="button" data-cx-build="mod" aria-pressed="false">Modules</button>
+              <button type="button" data-cx-build="hall" aria-pressed="true">Hall</button>
+            </div>
+            <button class="cx-more" type="button" data-cx-roof>Open roof</button>
+            <button class="cx-more cx-facts-b" type="button" data-cx-card="facts">Facts</button>
+          </div>
+          <p class="cx-bsay" data-cx-bsay></p>
+          <div class="v3-stats cx-stats" style="--n:3" data-cx-facts></div>
         </div>
       </div>
     </div>
@@ -71,13 +75,13 @@
         <summary>Why clusters <small>7 reasons</small></summary>
         <div class="v3-drawer-in">
           <ul class="cx-why">
-            <li><b>Built for inference</b><span>Distributed inference runs well across spread-out sites. Training does not, so it stays on one site.</span></li>
+            <li><b>Built for inference</b><span>Inference spreads well across several sites. One big training job is hard to split, so we keep it on one site.</span></li>
             <li><b>One crew, shared spares</b><span>Sites sit within about a 2-hour drive, so one crew covers the region, with shared spares and insurance.</span></li>
-            <li><b>Mixed firm energy</b><span>A cluster can mix landfill gas, field gas, hydro, biogas and more, so it does not hang on one source.</span></li>
-            <li><b>One spare, two sites</b><span>One spare engine can be shared between nearby sites, rather than one per site.</span></li>
+            <li><b>Mixed firm energy</b><span>A cluster can mix landfill gas, field gas, hydro, biogas, firm grid power and more, so it does not hang on one source.</span></li>
+            <li><b>One more spare, shared</b><span>Nearby sites can share one more spare engine, on top of the spare at each site.</span></li>
             <li><b>One master lease</b><span>Each site joins as a schedule under the master lease when it is ready. Rent starts at its handover.</span></li>
-            <li><b>Big sources stand alone</b><span>Where one source fills a hall, it stands alone inside one fence, with room to grow.</span></li>
-            <li><b>Build type by size</b><span>Under 20&nbsp;MW of IT: factory modules of about 1&nbsp;MW of IT each. 50&nbsp;MW of IT and up: a modular building with 25&nbsp;MW halls. In between, we compare both.</span></li>
+            <li><b>Big sources stand alone</b><span>Where one source fills a hall, it can stand alone inside one fence, with room to grow, or anchor the smaller sites around it.</span></li>
+            <li><b>Build type by size</b><span>Under 20&nbsp;MW of IT: factory modules of about 1&nbsp;MW of IT each. 50&nbsp;MW of IT and up: a modular building with halls of about 10 to 25&nbsp;MW. In between, we compare both.</span></li>
           </ul>
         </div>
       </details>
@@ -86,22 +90,22 @@
         <div class="v3-drawer-in">
           <div class="cx-cmp" role="table" aria-label="Standalone and regional cluster compared">
             <div class="cx-row cx-row-h" role="row"><span role="columnheader"></span><span role="columnheader">Standalone</span><span role="columnheader">Regional cluster</span></div>
-            <div class="cx-row" role="row"><b role="rowheader">Size</b><span role="cell">One source big enough to fill a hall, over about 5&nbsp;MW, up to campus scale</span><span role="cell">Sites of about 1–5&nbsp;MW each, within about a 2-hour drive</span></div>
+            <div class="cx-row" role="row"><b role="rowheader">Size</b><span role="cell">One large site, inside one fence, up to campus scale</span><span role="cell">Several sites, most of 1 to 10&nbsp;MW, within about a 2-hour drive. A larger site can be one of them.</span></div>
             <div class="cx-row" role="row"><b role="rowheader">Lease</b><span role="cell">One lease for the site, multi-year, priced per kW of IT</span><span role="cell">One master lease; each site joins as a schedule, rent from its handover</span></div>
             <div class="cx-row" role="row"><b role="rowheader">Crew</b><span role="cell">Our crew on site</span><span role="cell">One crew for the region</span></div>
-            <div class="cx-row" role="row"><b role="rowheader">Spares</b><span role="cell">A spare engine in every block of engines</span><span role="cell">Shared spares and insurance; one spare engine can serve nearby sites</span></div>
-            <div class="cx-row" role="row"><b role="rowheader">Energy</b><span role="cell">One source big enough to fill a hall</span><span role="cell">Mixed firm sources: landfill gas, field gas, hydro, biogas and more</span></div>
+            <div class="cx-row" role="row"><b role="rowheader">Spares</b><span role="cell">Where we run engines, a spare in every block of engines</span><span role="cell">Shared spares and insurance; one more spare engine can serve nearby sites</span></div>
+            <div class="cx-row" role="row"><b role="rowheader">Energy</b><span role="cell">One source big enough for the site</span><span role="cell">Mixed firm sources, each used at its own site: gas, hydro, biogas, firm grid power and more</span></div>
             <div class="cx-row" role="row"><b role="rowheader">Workloads</b><span role="cell">Training or inference</span><span role="cell">Distributed inference</span></div>
-            <div class="cx-row" role="row"><b role="rowheader">Grows by</b><span role="cell">Modules about 1&nbsp;MW of IT at a time, or 25&nbsp;MW halls</span><span role="cell">Adding sites under the master lease</span></div>
-            <div class="cx-row" role="row"><b role="rowheader">Build type</b><span role="cell">Modules under 20&nbsp;MW of IT; a modular building from 50&nbsp;MW of IT; we compare both in between</span><span role="cell">Factory-built modules, about 1&nbsp;MW of IT each</span></div>
-            <div class="cx-row" role="row"><b role="rowheader">Power path</b><span role="cell">Engines N+1, 15&nbsp;kV switchgear, step-down at the hall</span><span role="cell">On most sites up to about 3&nbsp;MW: 480&nbsp;V from the engines straight to the hall, no transformer</span></div>
+            <div class="cx-row" role="row"><b role="rowheader">Grows by</b><span role="cell">Modules about 1&nbsp;MW of IT at a time, or large halls</span><span role="cell">Adding sites under the master lease</span></div>
+            <div class="cx-row" role="row"><b role="rowheader">Build type</b><span role="cell">Modules under 20&nbsp;MW of IT; a modular building from 50&nbsp;MW of IT; we compare both in between</span><span role="cell">Factory-built modules, about 1&nbsp;MW of IT each; a hall where a site is large enough</span></div>
+            <div class="cx-row" role="row"><b role="rowheader">Power path</b><span role="cell">On gas above about 3&nbsp;MW: engines N+1, 15&nbsp;kV switchgear, step-down at the hall. At a power plant or dam: straight from the plant.</span><span role="cell">On most gas sites up to about 3&nbsp;MW: 480&nbsp;V from the engines straight to the hall, no transformer</span></div>
           </div>
         </div>
       </details>
     </div>
 
     <div class="cx-foot v3-rise">
-      <p class="v3-fine">Sample sites and drive times, for illustration. Every site is sized on its own and has its own fiber.</p>
+      <p class="v3-fine">Sample sites, sizes and drive times, for illustration. Every site is sized on its own and has its own fiber.</p>
       <a class="v3-link" href="how-it-works.html#cluster">How a cluster works</a>
     </div>
   </div>
