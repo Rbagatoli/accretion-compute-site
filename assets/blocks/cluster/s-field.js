@@ -122,8 +122,8 @@
   const along = (s) => { s = Math.max(0, Math.min(track.L, s)); let i = 1; while (i < track.d.length - 1 && track.d[i] < s) i++; const a = track.p[i - 1], b = track.p[i], t = (s - track.d[i - 1]) / (track.d[i] - track.d[i - 1] || 1); return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; };
 
   (CXE.scenes = CXE.scenes || {}).field = {
-    view: { d: { t: [52, 10, 16], yaw: .30, pitch: .34, hw: 92, hh: 60, fov: 36 }, p: { t: [50, 6, 22], yaw: .30, pitch: .44, hw: 84, hh: 78, fov: 34 } },
-    view_mod: { d: { t: [7, 14, 7], yaw: .50, pitch: .28, hw: 53, hh: 42, fov: 36 }, p: { t: [4, 15.5, 8], yaw: .50, pitch: .34, hw: 49, hh: 49, fov: 34 } },
+    view: { d: { t: [66, 8, 64], yaw: 0.38, pitch: 0.34, hw: 78, hh: 53, fov: 36 }, p: { t: [66, 8, 64], yaw: 0.36, pitch: 0.42, hw: 70, hh: 76, fov: 34 } },
+    view_mod: { d: { t: [37, 4, 49], yaw: 0.6, pitch: 0.3, hw: 41, hh: 31, fov: 36 }, p: { t: [37, 4, 49], yaw: 0.58, pitch: 0.36, hw: 34, hh: 40, fov: 34 } },
     fog: [260, 460], glow: [-60, 60, -300, .30, .22],
     *build(B) {   // hands over in small pieces, so the picture on screen never waits for it
       const G = R.ground("field"), gv = (x0, x1, z0, z1) => B.box((x0 + x1) / 2, 0, (z0 + z1) / 2, x1 - x0, .1, z1 - z0, E(Y.gravel, { s: .1 }));

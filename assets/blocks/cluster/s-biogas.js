@@ -80,7 +80,7 @@
   const bush = (B, r) => B.lathe(0, 0, 0, [[r * .8, 0], [r, r * .5], [r * .7, r * 1.05], [.02, r * 1.35]], { m: A.ROUND, s: .15, e: .2, seg: 7, ao: .4 });
 
   (CXE.scenes = CXE.scenes || {}).biogas = {
-    view: { d: { t: [19.5, 8, 1], yaw: .36, pitch: .345, hw: 52, hh: 44, fov: 48 }, p: { t: [22.6, 5, 0], yaw: .48, pitch: .40, hw: 49, hh: 48, fov: 46 } },
+    view: { d: { t: [46, 3.5, 33], yaw: 0.42, pitch: 0.32, hw: 32, hh: 26, fov: 48 }, p: { t: [46, 3.5, 33], yaw: 0.46, pitch: 0.38, hw: 27, hh: 33, fov: 46 } },
     fog: [240, 430], glow: [-120, 60, -300, .30, .24],
     *build(B) {   // hands over in small pieces, so the picture on screen never waits for it
       const G = R.ground("biogas");

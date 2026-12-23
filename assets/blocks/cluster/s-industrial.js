@@ -12,8 +12,8 @@
   const along = (d, off) => { d = ((d % LT) + LT) % LT; let i = 1; while (LL[i] < d) i++; const a = LOOP[i - 1], b = LOOP[i], l = LL[i] - LL[i - 1] || 1, t = (d - LL[i - 1]) / l, dx = (b[0] - a[0]) / l, dz = (b[1] - a[1]) / l; return [a[0] + dx * t * l - dz * off, a[1] + dz * t * l + dx * off, Math.atan2(-dz, dx)]; };
 
   (CXE.scenes = CXE.scenes || {}).industrial = {
-    view: { d: { t: [34, 17, 14], yaw: .46, pitch: .38, hw: 104, hh: 72, fov: 34 }, p: { t: [34, 14, 20], yaw: .42, pitch: .48, hw: 92, hh: 92, fov: 34 } },
-    view_mod: { d: { t: [15, 21, -16], yaw: .46, pitch: .27, hw: 88, hh: 58, fov: 34 }, p: { t: [9, 17, -10], yaw: .42, pitch: .42, hw: 83, hh: 83, fov: 34 } },
+    view: { d: { t: [55, 8, 76], yaw: 0.5, pitch: 0.36, hw: 86, hh: 60, fov: 34 }, p: { t: [55, 8, 76], yaw: 0.46, pitch: 0.46, hw: 72, hh: 84, fov: 34 } },
+    view_mod: { d: { t: [35.5, 4, 22], yaw: 0.52, pitch: 0.27, hw: 62, hh: 43, fov: 34 }, p: { t: [35.5, 4, 22], yaw: 0.48, pitch: 0.36, hw: 44, hh: 52, fov: 34 } },
     fog: [180, 330], glow: [-60, 60, -300, .30, .22],
     *build(B) {   // hands over in small pieces, so the picture on screen never waits for it
       const G = R.ground("industrial"), q = B.q;

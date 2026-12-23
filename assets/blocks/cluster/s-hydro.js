@@ -6,8 +6,8 @@
   const HX = 186, HZ = 234, G = 10;   // hall centre, bench level
   (CXE.scenes = CXE.scenes || {}).hydro = {
     /* how the camera sees it: desktop and phone. yaw 0 = looking north from the south; yaw + = from the east side */
-    view: { d: { t: [92, 26, 132], yaw: .60, pitch: .40, hw: 150, hh: 100, fov: 36 }, p: { t: [116, 16, 156], yaw: .40, pitch: .52, hw: 124, hh: 130, fov: 34 } },
-    view_mod: { d: { t: [104, 22, 146], yaw: .60, pitch: .42, hw: 146, hh: 98, fov: 36 }, p: { t: [116, 16, 156], yaw: .40, pitch: .54, hw: 122, hh: 130, fov: 34 } },
+    view: { d: { t: [186, 13, 232], yaw: 0.64, pitch: 0.47, hw: 110, hh: 80, fov: 36 }, p: { t: [186, 13, 232], yaw: 0.6, pitch: 0.48, hw: 78, hh: 98, fov: 34 } },
+    view_mod: { d: { t: [186, 12, 232], yaw: 0.64, pitch: 0.47, hw: 110, hh: 80, fov: 36 }, p: { t: [186, 12, 232], yaw: 0.6, pitch: 0.48, hw: 78, hh: 98, fov: 34 } },
     fog: [470, 760], glow: [-60, 110, -520, .30, .22],
     *build(B) {   // hands over in small pieces, so the picture on screen never waits for it
       const Hc = 75, slope = .78, yb = 66; const face = (x0, x1, s) => { B.quad([x0, -8, 4 + (yb + 8) * slope], [x1, -8, 4 + (yb + 8) * slope], [x1, yb, 4], [x0, yb, 4], { m: A.DAM, s, e: .75, p: 3, ao: [.75, .75, 1, 1] }); B.quad([x0, yb, 4], [x1, yb, 4], [x1, Hc, 4], [x0, Hc, 4], { m: A.DAM, s: s * 1.05, e: .75, p: 3 }); B.quad([x1, -8, -4], [x0, -8, -4], [x0, Hc, -4], [x1, Hc, -4], { m: A.DAM, s, e: .5, p: 3 }); };
@@ -76,7 +76,7 @@
       yield; B.box(52, G, 212, 66, .15, 34, E(Y.road, { s: .085, e: .6 })); for (let i = 0; i <= 20; i++) [[198, 204], [220, 226]].forEach((r2) => B.line([22 + i * 3, G + .2, r2[0]], [22 + i * 3, G + .2, r2[1]], { w: .12, b: .4 })); const pk = CXE.rnd(41); for (let i = 0; i < 20; i++) [201, 223].forEach((z) => { if (pk() < .62) B.at(23.5 + i * 3, G + .15, z, PI / 2 * (pk() < .5 ? 1 : -1), () => K.pickup(B)); }); K.road(B, [[85, G + .12, 212], [109, G + .12, 212]], 7, { dash: 0 }); [[20, 212], [52, 212], [84, 199]].forEach((p) => B.at(p[0], G, p[1], .3, () => K.pole(B, 9)));
       const bank = CXE.rnd(77); for (let z = 142; z < 420; z += 7) { const x = R.river(z) + 51; B.at(x + bank() * 5, R.H(x, z) - .4, z, 0, () => K.tree(B, 8 + bank() * 6)); if (z % 28 < 7) { const X = x + 11; B.at(X, R.H(X, z), z, PI / 2, () => K.pole(B, 6, { one: 1 })); } } for (let i = 0; i < 26; i++) { const x = -2 + bank() * 96, z = 244 + bank() * 130; B.at(x, R.H(x, z) - .4, z, 0, () => K.tree(B, 7 + bank() * 8)); }
       // trees on both banks, never on the pads
-      yield; const t = CXE.rnd(23), n = B.q ? 300 : 120; let made = 0; for (let i = 0; i < n * 9 && made < n; i++) { const x = -420 + t() * 860, z = -150 + t() * 640, h = R.H(x, z); if (h < 17 || h < 69 && z < 4 || Math.abs(z) < 16 && h < 80) continue; if (x > 100 && x < 300 && z > 60 && z < 345 && h < 22) continue; made++; B.at(x, h - .6, z, 0, () => K.tree(B, 9 + t() * 9)); }
+      yield; const t = CXE.rnd(23), n = B.q ? 300 : 120; let made = 0; for (let i = 0; i < n * 9 && made < n; i++) { const x = -420 + t() * 860, z = -150 + t() * 640, h = R.H(x, z); if (h < 17 || h < 69 && z < 4 || Math.abs(z) < 16 && h < 80) continue; if (x > 100 && x < 300 && z > 60 && z < 345 && h < 22) continue; made++; const th = 9 + t() * 9; if (x > 40 && z > 270) continue; B.at(x, h - .6, z, 0, () => K.tree(B, th)); }   // none between the camera and the hall
       B.part("car", () => K.pickup(B)); B.part("lorry", () => K.truck(B, { box: 1 }));
 
       // ---------------------------------------------------------------- the two builds on the same pad

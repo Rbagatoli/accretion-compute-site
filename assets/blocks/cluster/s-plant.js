@@ -76,7 +76,7 @@
   }
 
   (CXE.scenes = CXE.scenes || {}).plant = {
-    view: { d: { t: [10, 45, 14], yaw: .33, pitch: .25, hw: 124, hh: 98, fov: 48 }, p: { t: [4, 38, 10], yaw: .34, pitch: .32, hw: 122, hh: 118, fov: 44 } },
+    view: { d: { t: [-8, 8, 96], yaw: 0.33, pitch: 0.23, hw: 100, hh: 75, fov: 48 }, p: { t: [-8, 8, 96], yaw: 0.33, pitch: 0.29, hw: 80, hh: 94, fov: 44 } },
     fog: [330, 600], glow: [-60, 90, -400, .34, .24],
     *build(B) {   // hands over in small pieces, so the picture on screen never waits for it
       const q = B.q, G = R.ground("plant"), lamp = (x, z, h, a) => B.at(x, 0, z, a || 0, () => K.pole(B, h || 10)), rnd = CXE.rnd(31);

@@ -168,7 +168,7 @@
   }
 
   (CXE.scenes = CXE.scenes || {}).landfill = {
-    view: { d: { t: [22, 15, 7], yaw: .42, pitch: .29, hw: 77, hh: 48, fov: 38 }, p: { t: [14.5, 13, 12], yaw: .19, pitch: .35, hw: 62, hh: 54, fov: 38 } },
+    view: { d: { t: [58.5, 3, 37.5], yaw: 0.5, pitch: 0.28, hw: 47, hh: 33, fov: 38 }, p: { t: [58.5, 3, 37.5], yaw: 0.42, pitch: 0.34, hw: 38, hh: 44, fov: 38 } },
     fog: [250, 420], glow: [-10, 66, -310, .32, .26],
     *build(B) {   // hands over in small pieces, so the picture on screen never waits for it
       mound(B); yield; cell(B); yield; wells(B); yield; yard(B); yield; campus(B); yield; grounds(B);
