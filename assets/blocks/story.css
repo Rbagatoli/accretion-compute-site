@@ -61,14 +61,13 @@ html:not(.js) .st-names .le { display: none; }
 .st .st-split p { top: var(--tb, 5px); } .st .st-split p.up { top: auto; bottom: var(--ta, 5px); } /* how far from the line: story.js */
 .st-split p:not(.up) svg { transform: rotate(180deg); }
 
-/* the drawer, closed, right under the story */
+/* one link right under the story */
 .st-more { position: relative; z-index: 1; padding-bottom: 48px; }
-/* in the page's own light weights (deliver-more.css sets the layout) */
-.st-more .dm.v3-drawer > summary { font: 400 15px/1.3 var(--body); letter-spacing: .2em; text-transform: uppercase; }
-.st-more .dm.v3-drawer > summary small { font: 300 16px/1.3 var(--body); color: var(--fg-dim); }
-.st-more .dm h4 { font: 400 15px/1.4 var(--body); letter-spacing: .16em; text-transform: uppercase; } .st-more .dm h4 b { font: 200 16px/1 var(--display); font-stretch: 125%; margin-right: 10px; }
-.st-more .dm :is(p, li, dd, dt, a, .dm-n) { font-weight: 300; } .st-more .dm dt { color: var(--fg-dim); }
-.st-more .dm dd a { position: relative; } .st-more .dm dd a::after { content: ""; position: absolute; left: -10px; right: -10px; top: 50%; height: 44px; transform: translateY(-50%); } /* 44 px to touch */
+.wrap.st-more { max-width: 1408px; } /* lines up with the story above */
+.st-foot { margin: 0; max-width: none; border-top: 1px solid var(--v3-hair-2); background: none; -webkit-text-fill-color: currentColor; }
+.st-foot a { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; font: 400 16px/1.3 var(--body); letter-spacing: .02em; color: var(--fg-strong); text-decoration: none; }
+.st-foot a:focus-visible { outline: 2px solid var(--fg-strong); outline-offset: 2px; }
+.st-foot svg { flex: none; width: 26px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
 
 @media (prefers-reduced-motion: no-preference) {
   .js .ps-alt.st { --run: 200vh; --more: 126.9vh; --hold: max(30vh, 240px); }
@@ -103,7 +102,7 @@ html:not(.js) .st-names .le { display: none; }
   .st .st-last .mz-num { margin-bottom: 7px; } .ps-alt .st-last .st-title { margin-bottom: 11px; }
   .st-pick legend { padding-bottom: 8px; } .st-opts { grid-template-columns: minmax(0, 1.24fr) minmax(0, 1fr); gap: 0 12px; }
   .st-pick label > span { grid-template-columns: auto 1fr; gap: 8px; align-items: baseline; padding: 11px 0 6px; font-size: 16px; letter-spacing: 0; }
-  .st .st-line { margin-top: 2px; font-size: clamp(16px, 4.5vw, 18px); }
+  .js .mz-live.st .st-line { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); } /* said by the line in the picture; still read aloud */
   /* names on two lines, in a narrow column, so the stack gets the width */
   .mz-live.st .st-names li:not([data-k="5"]) { width: min-content; white-space: normal; } .st-names i { white-space: nowrap; }
 }

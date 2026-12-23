@@ -1046,13 +1046,13 @@
     };
     // the scale: D3's width times .85 (phones) or .78 (wide), smaller only where the height asks for it
     var most = still ? Math.min((R.w - nw - least) / (2 * HW), wide ? 230 : phone ? 400 : 215) : phone ? Math.min(0.693 * W, R.w - nw - least) / (2 * HW) : Math.min((R.w - nw - least) / (2 * HW), wide ? Math.max(230, Ho * 0.27) : 215) * (wide ? 0.745 : 0.81);
-    var M0 = phone ? 0.85 : wide ? 0.77 : 0.72, plate30 = HD, scale = most, best = null;
+    var M0 = phone ? 0.38 : wide ? 0.36 : 0.36, plate30 = HD, scale = most, best = null;
     if (!still) { // every layer nearly fully open as it lands under its text (phones), and with the mark on top (all)
       var g30 = phone ? 0.68 : 0.56, all = function (g, m) { return plate30 + 0.026 + 4 * (g * plate30 + 0.026) + m; };
       scale = Math.min(most, (bot - topR) / all(g30, tall(M0)), wide ? 1e4 : (bot - clear.e4 - 4) / all(phone ? 0.66 : 0.5, 0.05)); scale = Math.max(scale, most * (wide ? 0.7 : 0.88));
     }
-    // the last step: as high a view as fits. First the wish (24 degrees or more on phones, 26 or more on wide screens, floors at least three quarters open), then what there is room for.
-    var lo = wide ? 26 : 24, hi = wide ? 30 : 28, small = M0 * 0.85;
+    // the last step: as high a view as fits. First the wish (17 to 20 degrees on phones, 22 to 26 on wide screens: a flatter view shows the floors further apart), then what there is room for.
+    var lo = wide ? 22 : phone ? 17 : 20, hi = wide ? 26 : phone ? 20 : 24, small = M0 * 0.85;
     [[0.52, lo, 0, M0], [0.45, lo, 0, M0], [0.4, lo - 4, 0, M0], [0.4, lo - 4, 0, small], [0.3, 16, 0, small], [0.3, 16, 1, small], [0, 10, 0, small], [0, 10, 1, small]].some(function (q) {
       return (still ? [1, 0.92, 0.85, 0.78, 0.7] : [1]).some(function (r) {
         for (var deg = hi; deg >= q[1]; deg--) { var P = fit(scale * r, deg, q[3], q[2]); if (P && P.share >= q[0]) { best = P; return true; } }
