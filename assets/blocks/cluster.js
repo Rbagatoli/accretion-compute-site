@@ -125,7 +125,7 @@
     function goal() {
       const ph = phone(); if (st.view === "cluster") return frameFor([0, R.MY, 0], 0, (ph ? 54 : 32) * DEG, ph ? 2350 : 2400, ph ? 2250 : 1500, (ph ? 36 : 22) * DEG);   // the live map's own camera, centred on hydro
       const S = scenes[st.type], D = S && S.D, s = site(st.type); if (!D) { const a = frameFor([s.x, s.y + 10, s.z], .6, .42, 130, 90, .62); a[9] = 260; a[10] = 420; return a; }
-      const v = (st.build === "mod" && D.view_mod || D.view)[ph ? "p" : "d"], a = frameFor([s.x + v.t[0], s.y + v.t[1], s.z + v.t[2]], v.yaw, v.pitch, v.hw, v.hh, v.fov * PI / 180); a[9] = D.fog[0]; a[10] = D.fog[1]; a[11] = 1; return a;
+      const v = (st.build === "mod" && D.view_mod || D.view)[ph ? "p" : "d"], a = frameFor([s.x + v.t[0], s.y + v.t[1], s.z + v.t[2]], v.yaw, v.pitch, v.hw, v.hh, v.fov * PI / 180); a[9] = D.fog[0]; a[10] = D.fog[1]; a[11] = 1; a[4] = over(st.type, a, a[3], a[4], Math.exp(a[5])); return a;
     }
     const near2 = (a, b) => a + Math.round((b - a) / (2 * PI)) * 2 * PI;   // the turn of a that lies closest to b
     const drift = () => st.view === "solo" && live && !fl ? Math.sin((time - driftT) * .23) * .022 * Math.min(1, (time - driftT) / 4) : 0, q5 = (x) => { x = clamp(x, 0, 1); return x * x * x * (10 - 15 * x + 6 * x * x); }, mix = (a, b, k) => a + (b - a) * k;
@@ -144,7 +144,7 @@
       const my = ++tok, ti = st.type, region = st.view === "cluster"; wait = 0;
       /* a site not here yet: fetch it and stand it up first, so nothing stutters on the way; after 0.9 s go anyway */
       if (!region && !scenes[ti]) { const run = (l) => { if (my === tok) fly(was, wasT, instant, l); }; if (!late) { wait = 1; ensure(ti).then(() => { lows(); run(0); }, () => run(1)); setTimeout(() => run(1), 900); wake(); return; } ensure(ti).then(() => { lows(); if (my !== tok) return; const T = goal(); lowFix(T); T[3] = near2(T[3], C[3]); if (live && fl && fl.g) { iw[ti] = 0; lateI = ti; fl = { a: C.slice(), v: V.slice(), b: T, t: 0, T: Math.max(2, fl.T - fl.t), g: glide(C, T), from: fl.from, L0: L, hop: false, up: 0, end: 0 }; } else if (live) fl = { a: C.slice(), v: V.slice(), b: T, t: 0, T: Math.max(1.6, fl ? fl.T - fl.t : 0), hop: true, up: 0, end: 0 }; else C.set(T); wake(); }).catch(() => {}); }
-      if (!live && !instant) ghost(); C[3] += off.yaw + drift(); C[4] += off.pitch; C[5] += off.zoom; F = free(); const T = goal(); lowFix(T);
+      if (!live && !instant) ghost(); C[3] += off.yaw + drift(); C[4] += off.pitch + lift; lift = 0; C[5] += off.zoom; F = free(); const T = goal(); lowFix(T);
       if (st.view === "solo" && scenes[st.type]) setBuild(scenes[st.type], st.build, was === "cluster" || wasT !== st.type ? 1 : 0);
       if (region) { T[3] = C[3] + OMEGA * (live ? 1.7 : 0); } else T[3] = near2(T[3], C[3]); off = { yaw: 0, pitch: 0, zoom: 0, vy: 0 }; resetB.classList.remove("on");
       if (instant || !live || cur < 0) { C.set(T); V.fill(0); fl = null; cur = 1; if (!region) act = st.type; settle(); wake(); return; }
@@ -219,9 +219,20 @@
       if (sd[k] & 1) E.shadow(k * 2, [S], [s.x, s.y + 40, s.z + 30], 900, S.land); if (sd[k] & 2) E.shadow(k * 2 + 1, [S], [s.x + c[0][0], s.y + c[0][1], s.z + c[0][2]], c[1], S.land); sd[k] = 0; return k;
     }
     // ---- one frame
+    /* no hill may stand between the camera and the data center: where the ground is in the way, the camera rides up over it */
+    let lift = 0; const SPOT = [[0, 0], [66, 84], [-66, 84], [66, -50], [-66, -50]];
+    function clear(yaw, p, d) {
+      lift = 0; if (st.view !== "solo" || act !== st.type || !scenes[act] || pr < .985 || fl && !fl.hop) return p;
+      const b = over(act, C, yaw, p, d); lift = b - p; return b;
+    }
+    function over(i, at, yaw, p, d) {   // the lowest camera from p up that sees all of the data center's ground
+      const s = site(i), G = R.ground(TYPES[i].id), x = at[0] - s.x, y = at[1] - s.y, z = at[2] - s.z, spots = SPOT.map((q) => [x + q[0], Math.max(0, G(x, z)) + 2, z + q[1]]);
+      const open = (p) => { const X = x + d * Math.sin(yaw) * Math.cos(p), Y = y + d * Math.sin(p), Z = z + d * Math.cos(yaw) * Math.cos(p); return spots.every((q) => { for (let k = 3; k <= 32; k++) { const u = k / 32, g = G(q[0] + (X - q[0]) * u, q[2] + (Z - q[2]) * u); if (g > q[1] + 3 && q[1] + (Y - q[1]) * u < g + 12 * Math.min(1, u * 3)) return false; } return true; }); };
+      if (open(p)) return p; let a = p, b = 1.25; for (let k = 0; k < 11; k++) { const m = (a + b) / 2; if (open(m)) b = m; else a = m; } return b;
+    }
     const calm = new Float32Array(24), sky = [.5, .5, 1, 0]; R.sites.forEach((s, i) => calm.set([s.x + (i ? 0 : 60), s.z + (i ? 0 : 120), i ? 185 : 330, .82], i * 4));
     function draw() {
-      const yaw = C[3] + off.yaw + (wait ? 0 : drift()), p = clamp(C[4] + off.pitch, .12, 1.25), d = Math.exp(C[5] + off.zoom), eye = [C[0] + d * Math.sin(yaw) * Math.cos(p), C[1] + d * Math.sin(p), C[2] + d * Math.cos(yaw) * Math.cos(p)], nearK = clamp((1700 - d) / 1000, 0, 1);
+      const yaw = C[3] + off.yaw + (wait ? 0 : drift()), d = Math.exp(C[5] + off.zoom), p = clear(yaw, clamp(C[4] + off.pitch, .12, 1.25), d), eye = [C[0] + d * Math.sin(yaw) * Math.cos(p), C[1] + d * Math.sin(p), C[2] + d * Math.cos(yaw) * Math.cos(p)], nearK = clamp((1700 - d) / 1000, 0, 1);
       const cam = { eye, at: [C[0], C[1], C[2]], fov: C[6], sx: C[7], sy: C[8], near: Math.max(2, d * .05), far: d * 3 + 6000 }, res = [W, H], focal = E.view(cam, res), open = [], vt = (i) => { const D = scenes[i].D; return (scenes[i].want === "mod" && D.view_mod || D.view)[phone() ? "p" : "d"].t; };
       /* how a site lies in the map: x, z of its light (fx, fz) and how far that reaches (f0, f1), the opening in the map (ox, oz, c0, c1), where its own land ends (m0, m1, rk), strength of the map over it (w) */
       const zoomLook = (i, p) => { const s = site(i), D = scenes[i].D, v = vt(i), k = sm(.42, 1, p), b = blend(p), x = s.x + v[0] * p, z = s.z + v[2] * p; return { p, fx: x, fz: z, ox: x, oz: z, f0: 1420 + (D.fog[0] - 1420) * k, f1: 1690 + (D.fog[1] - 1690) * k, c0: b.c0, c1: b.c1, m0: b.m0, m1: b.m1, rk: p >= .985 ? 0 : 1, w: 1 - sm(.58, .94, p) }; };
@@ -296,7 +307,7 @@
     root.classList.add("is-gl"); size(); C.set(goal()); C[3] = -62 * DEG; cur = 1; near = true; warm();
     const api = { fly, rebuild, wake, ensure, fit: () => { sizeOK = false; wake(); } };
     // for tests and stills only
-    window.__cx = { hold: (on) => { manual = on; if (!on) { t0 = 0; wake(); } }, advance: (dt) => { frame(dt); E.gl.finish(); }, E, st, TYPES, scenes, map, R, ensure, get pr() { return pr; }, get act() { return act; }, get fall() { return fall; }, get C() { return C; }, get fl() { return fl; }, get hw() { return hw; }, get L() { return L; }, eff, GL, RAD, half: () => half(C), get dpr() { return dpr; }, lab, labs, whyB, load, make, freeze: (deg) => { frozen = deg == null ? null : deg * PI / 180; wake(); }, at: (t) => { time = t; wake(); }, go, build, redraw: () => { shDirty = 3; wake(); }, cam: (o) => { const T = goal(); T[3] = near2(T[3], C[3]); if (o) { ["tx", "ty", "tz", "yaw", "pitch", "ld", "fov"].forEach((k, i) => { if (o[k] != null) T[i] = o[k]; }); } fl = null; C.set(T); wake(); }, info: () => ({ tris: scenes.filter(Boolean).map((s) => [s.i, Math.round(s.tris), s.nl]) }) };
+    window.__cx = { hold: (on) => { manual = on; if (!on) { t0 = 0; wake(); } }, advance: (dt) => { frame(dt); E.gl.finish(); }, E, st, TYPES, scenes, map, R, ensure, get pr() { return pr; }, get act() { return act; }, get fall() { return fall; }, get C() { return C; }, get lift() { return lift; }, clear, get fl() { return fl; }, get hw() { return hw; }, get L() { return L; }, eff, GL, RAD, half: () => half(C), get dpr() { return dpr; }, lab, labs, whyB, load, make, freeze: (deg) => { frozen = deg == null ? null : deg * PI / 180; wake(); }, at: (t) => { time = t; wake(); }, go, build, redraw: () => { shDirty = 3; wake(); }, cam: (o) => { const T = goal(); T[3] = near2(T[3], C[3]); if (o) { ["tx", "ty", "tz", "yaw", "pitch", "ld", "fov"].forEach((k, i) => { if (o[k] != null) T[i] = o[k]; }); } fl = null; C.set(T); wake(); }, info: () => ({ tris: scenes.filter(Boolean).map((s) => [s.i, Math.round(s.tris), s.nl]) }) };
     return api;
   }
 
