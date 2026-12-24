@@ -116,3 +116,12 @@ html:not(.js) .vh-pause { display: none; }
 [data-theme="light"] .vh .oc small { color: color-mix(in srgb, var(--fg-strong) 86%, transparent); }
 /* the headline breaks the same way in every browser: "the source of energy." stays on one line where it fits */
 @media (min-width: 760px), (max-height: 779.98px) { .vh h1 .glint { white-space: nowrap; } }
+
+/* Very wide screens (21:9, 32:9): the whole 16:9 film at the full height of the hero, faded into the page's black at both sides,
+   so it is neither blown up nor cut. Every other screen keeps the rules above. */
+@media (min-width: 2560px) and (min-aspect-ratio: 5/2) {
+  .vh-film { height: 100%; aspect-ratio: auto; }
+  .vh-film :is(img, video) { object-fit: contain; object-position: 50% 50%;
+    -webkit-mask-image: linear-gradient(90deg, transparent calc(50% - 88.5svh), #000 calc(50% - 66svh), #000 calc(50% + 66svh), transparent calc(50% + 88.5svh));
+    mask-image: linear-gradient(90deg, transparent calc(50% - 88.5svh), #000 calc(50% - 66svh), #000 calc(50% + 66svh), transparent calc(50% + 88.5svh)); }
+}
