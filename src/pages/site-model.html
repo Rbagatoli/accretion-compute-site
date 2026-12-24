@@ -1,82 +1,62 @@
-<!--{"title": "Site Model: What Your Energy Could Build | Accretion", "description": "Pick your energy source and flow, and a live 3D model sizes the power plant and AI compute modules that could fit on a gas site, with planning estimates.", "nav": "model"}-->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="assets/sizer/sizer.css?v={{version}}">
+<!--{"title": "Site Model: What Your Energy Could Build | Accretion", "description": "Pick your energy source and how much you have, and a live 3D model sizes the power, the AI compute modules and the land, with planning estimates.", "nav": "model"}-->
+<link rel="stylesheet" href="assets/sizer/site-model.css?v={{hash:assets/sizer/site-model.css}}">
 <script>/* ?embed=1 shows only the 3D model, for the per-site sizing pages */if(/[?&]embed=1(&|$)/.test(location.search))document.documentElement.classList.add("embed");if(/[?&]copy=1(&|$)/.test(location.search))document.documentElement.classList.add("withcopy")</script>
 
-<div class="sizer" id="sizer">
+<div class="sizer dark" id="sizer" data-files='{"engine": "assets/sizer/3d/engine.js?v={{hash:assets/sizer/3d/engine.js}}", "kit": "assets/sizer/3d/kit.js?v={{hash:assets/sizer/3d/kit.js}}", "yard": "assets/sizer/3d/yard.js?v={{hash:assets/sizer/3d/yard.js}}", "view": "assets/sizer/3d/view.js?v={{hash:assets/sizer/3d/view.js}}", "inside": "assets/sizer/3d/inside.js?v={{hash:assets/sizer/3d/inside.js}}", "inside2": "assets/sizer/3d/inside2.js?v={{hash:assets/sizer/3d/inside2.js}}", "s-hydro": "assets/sizer/3d/s-hydro.js?v={{hash:assets/sizer/3d/s-hydro.js}}", "s-field": "assets/sizer/3d/s-field.js?v={{hash:assets/sizer/3d/s-field.js}}", "s-industrial": "assets/sizer/3d/s-industrial.js?v={{hash:assets/sizer/3d/s-industrial.js}}", "s-landfill": "assets/sizer/3d/s-landfill.js?v={{hash:assets/sizer/3d/s-landfill.js}}", "s-power": "assets/sizer/3d/s-power.js?v={{hash:assets/sizer/3d/s-power.js}}", "s-biogas": "assets/sizer/3d/s-biogas.js?v={{hash:assets/sizer/3d/s-biogas.js}}"}'>
   <div class="sz-hero" id="hero">
-    <div class="stage" id="stage" role="img" aria-label="3D model of a site: gas supply, generator sets, battery and compute modules, sized to the gas flow chosen below. It shows a gas site.">
-      <canvas id="iso"></canvas>
-      <div class="labels" id="labels"></div>
-      <div class="legend" id="legend" aria-live="polite">
-        <div class="eyebrow">Inside a compute module</div>
-        <h3>About 1 MW of AI computing in a factory-built module</h3>
-        <div class="yb t-only" id="yb-mod"></div>
-        <ol id="legend-list"></ol>
-        <p class="note">Typical layout, for illustration. Hover a part to learn more; right-drag to look around.</p>
-      </div>
-      <div class="badge" id="badge">Live model</div>
-      <div class="hint" id="hint" hidden>Drag to move · Right-drag to turn · Ctrl + scroll to zoom · Click a module to open it</div>
-      <div class="toast" id="toast" hidden></div>
-      <div class="dock">
-        <div class="counts" id="counts"></div>
-        <div class="ctrls" id="ctrls" hidden>
-          <button type="button" class="open-btn" id="openmod">Look inside a module</button>
-          <div class="zoom"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">&minus;</button><button type="button" id="zreset" aria-label="Reset view">&#10227;</button></div>
+    <div class="sz-view">
+      <div class="stage" id="stage" role="group" aria-label="Live 3D model of a site: the energy source, the power yard, batteries and compute modules, sized to the amount chosen beside it.">
+        <canvas id="iso" hidden></canvas>
+        <canvas class="gl" id="gl" aria-hidden="true"></canvas>
+        <div class="labels" id="labels"></div>
+        <div class="badge stage-top"><p class="bt" id="badge">Live model</p><p class="counts" id="counts" aria-live="polite"></p></div>
+        <p class="hint" id="hint" hidden>Drag to turn, right-drag to move, Ctrl + scroll to zoom. Click a module to look inside.</p>
+        <div class="dock" id="ctrls" hidden>
+          <div class="rail" id="rail" role="group" aria-label="How close to look">
+            <button type="button" data-lv="0" aria-pressed="true">Site</button><button type="button" data-lv="1" aria-pressed="false" id="openmod">Module</button><button type="button" data-lv="2" aria-pressed="false" id="openrack">Rack</button><button type="button" data-lv="3" aria-pressed="false" id="opentray"><span class="lg">Server tray</span><span class="sm">Tray</span></button><button type="button" data-lv="4" aria-pressed="false" id="opengpu">GPU</button>
+          </div>
+          <div class="zoom"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">&minus;</button><button type="button" id="zreset" aria-label="Reset the view"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15.6 7.2A6.2 6.2 0 1 0 16.2 11M15.9 3.4v4h-4"/></svg></button></div>
         </div>
-      </div>
-      <div class="glnote" id="glnote" hidden></div>
-    </div>
-    <div class="scrim" aria-hidden="true"></div>
-    <div class="copy" id="herocopy">
-      <p class="crumbs" data-t='<a href="./">Home</a> / <a href="capacity.html">Capacity</a> / Site model'><a href="./">Home</a> / <a href="partners.html">Partners</a> / Site model</p>
-      <div class="seg aud" role="group" aria-label="Show the model for">
-        <button type="button" id="aud-e" aria-pressed="true">I have energy</button>
-        <button type="button" id="aud-t" aria-pressed="false">I have servers</button>
-      </div>
-      <div class="eyebrow" data-t="For AI tenants with their own hardware">For owners of gas, landfills and industrial land</div>
-      <h1 data-t="See where your servers could run">See what your energy could build</h1>
-      <p class="lede" data-t="Tell us what you run. The live model sizes the racks, compute modules and power your deployment would need. It shows a gas site; others take power from a plant next door or the grid.">Pick your energy source and gas flow. The live model sizes the power plant and compute modules for a gas site. Other sites take power from a plant next door or the grid.</p>
-      <div class="hero-stats" aria-live="polite">
-        <div class="e-only"><div class="num" id="hs-mw">0</div><div class="k">MW on site</div></div>
-        <div><div class="num" id="hs-racks">0</div><div class="k" data-t="Your racks">AI racks</div></div>
-        <div class="e-only"><div class="num" id="hs-pay">$0</div><div class="k">To you, per year</div></div>
-        <div class="t-only"><div class="num" id="hs-rkw">0</div><div class="k">kW a rack</div></div>
-        <div class="t-only"><div class="num" id="hs-mods">0</div><div class="k">Compute modules</div></div>
-      </div>
-      <div class="sz-field hero-gas e-only">
-        <label for="hflow"><span id="hflow-label">Gas available</span><output id="hflow-out" for="hflow">4 MMcf/d</output></label>
-        <input type="range" id="hflow" min="0" max="100" step="1" value="40">
-      </div>
-      <div class="sz-field hero-gas t-only">
-        <label for="hsrv"><span id="hsrv-label">Your servers</span><output id="hsrv-out" for="hsrv">64</output></label>
-        <input type="range" id="hsrv" min="0" max="100" step="1" value="50">
+        <div class="glnote" id="glnote" hidden></div>
       </div>
     </div>
-  </div>
+    <div class="sz-col">
+      <div class="sz-main" id="herocopy">
+        <p class="crumbs" data-t='<a href="./">Home</a> / <a href="capacity.html">Capacity</a> / Site model'><a href="./">Home</a> / <a href="partners.html">Partners</a> / Site model</p>
+        <div class="sz-seg aud" role="group" aria-label="Show the model for">
+          <button type="button" id="aud-e" aria-pressed="true">I have energy</button>
+          <button type="button" id="aud-t" aria-pressed="false">I have servers</button>
+        </div>
+        <h1 data-t="See where your servers could run">See what your energy could build</h1>
+        <p class="lede" data-t="For AI tenants with their own hardware. Tell us what you run; the live model sizes the racks, compute modules and power your deployment would need. It shows a gas site; others take power from a plant next door or the grid.">Pick your energy source and how much you have. The live model sizes the power, the compute modules and the land.</p>
 
-  <div class="mini" id="mini" aria-label="Live model, docked">
-    <div class="mini-cap" id="mini-cap">Live model</div>
-    <button type="button" class="mini-x" id="mini-x" aria-label="Hide the docked model">&times;</button>
-    <button type="button" class="mini-up" id="mini-up">Full view &uarr;</button>
-  </div>
-
-  <div class="wrap">
-    <section id="build" aria-labelledby="build-h">
-      <div class="sec-head">
-        <div class="eyebrow" data-t="Size it to your deployment">Size it to your site</div>
-        <h2 id="build-h" data-t="Set your servers, see the site they need">Set your gas, see what could be built</h2>
-        <p class="lede" data-t="Pick your hardware, how many, and the rack density you want. The model and the numbers update together. These are planning estimates; we size every site from your real figures.">Move the sliders; the model and the numbers update together. These are planning estimates from rules of thumb; real figures come from your gas data and site studies.</p>
-      </div>
-      <div class="builder">
+        <div class="controls e-only">
+          <div class="sz-src" id="src" role="group" aria-label="Energy source">
+            <button type="button" id="src-hydro" data-k="hydro" aria-pressed="false"><b>01</b><span>Hydro</span></button>
+            <button type="button" id="src-gas" data-k="gas" aria-pressed="true"><b>02</b><span>Oil and gas field</span></button>
+            <button type="button" id="src-plant" data-k="plant" aria-pressed="false"><b>03</b><span>Industrial site</span></button>
+            <button type="button" id="src-lfg" data-k="lfg" aria-pressed="false"><b>04</b><span>Landfill</span></button>
+            <button type="button" id="src-power" data-k="power" aria-pressed="false"><b>05</b><span>Power plant</span></button>
+            <button type="button" id="src-biogas" data-k="biogas" aria-pressed="false"><b>06</b><span>Wastewater biogas</span></button>
+          </div>
+          <p class="sz-say" id="src-say"></p>
+          <div class="sz-field" id="f-flow">
+            <label for="flow"><span id="flow-label">Gas available</span><output id="flow-out" for="flow">4 MMcf/d</output></label>
+            <input type="range" id="flow" min="0" max="100" step="1" value="40">
+          </div>
+          <div class="sz-field" id="f-ch4">
+            <label for="ch4"><span>Methane content</span><output id="ch4-out" for="ch4">50%</output></label>
+            <input type="range" id="ch4" min="25" max="60" step="1" value="50">
+          </div>
+        </div>
         <div class="controls t-only">
           <div class="sz-field">
-            <span class="eyebrow">Your servers</span>
+            <span class="sz-k">Your servers</span>
             <div class="sz-chips tchips" id="t-type">
-              <button type="button" class="chip" data-v="8a" aria-pressed="true">8-GPU, current generation · about 10 kW</button>
-              <button type="button" class="chip" data-v="8b" aria-pressed="false">8-GPU, newest generation · about 14 kW</button>
-              <button type="button" class="chip" data-v="rack" aria-pressed="false">72-GPU rack-scale system · about 130 kW a rack</button>
-              <button type="button" class="chip" data-v="inf" aria-pressed="false">4-GPU inference · about 3.5 kW</button>
+              <button type="button" class="chip" data-v="8a" aria-pressed="true">8-GPU, current generation &middot; about 10 kW</button>
+              <button type="button" class="chip" data-v="8b" aria-pressed="false">8-GPU, newest generation &middot; about 14 kW</button>
+              <button type="button" class="chip" data-v="rack" aria-pressed="false">72-GPU rack-scale system &middot; about 130 kW a rack</button>
+              <button type="button" class="chip" data-v="inf" aria-pressed="false">4-GPU inference &middot; about 3.5 kW</button>
               <button type="button" class="chip" data-v="own" aria-pressed="false">My own figure</button>
             </div>
           </div>
@@ -89,8 +69,8 @@
             <input type="range" id="kw" min="1" max="40" step="0.5" value="10">
           </div>
           <div class="sz-field" id="f-dens">
-            <span class="eyebrow">Rack density you want</span>
-            <div class="seg seg4" role="group" aria-label="Rack density" id="t-dens">
+            <span class="sz-k">Rack density you want</span>
+            <div class="sz-seg s4" role="group" aria-label="Rack density" id="t-dens">
               <button type="button" data-v="20" aria-pressed="false">20 kW</button>
               <button type="button" data-v="40" aria-pressed="true">40 kW</button>
               <button type="button" data-v="60" aria-pressed="false">60 kW</button>
@@ -98,64 +78,66 @@
             </div>
           </div>
           <div class="sz-field">
-            <span class="eyebrow">Room to grow</span>
-            <div class="seg" role="group" aria-label="Room to grow" id="t-grow">
+            <span class="sz-k">Room to grow</span>
+            <div class="sz-seg s3" role="group" aria-label="Room to grow" id="t-grow">
               <button type="button" data-v="1" aria-pressed="true">This deployment</button>
               <button type="button" data-v="1.5" aria-pressed="false">50% more</button>
               <button type="button" data-v="2" aria-pressed="false">Double</button>
             </div>
           </div>
         </div>
-        <div class="controls e-only">
-          <div class="sz-field">
-            <span class="eyebrow">Energy source</span>
-            <div class="seg" role="group" aria-label="Energy source">
-              <button type="button" id="src-lfg" aria-pressed="false">Landfill gas</button>
-              <button type="button" id="src-gas" aria-pressed="true">Field gas</button>
-              <button type="button" id="src-plant" aria-pressed="false">Plant site</button>
+
+        <section class="sz-numbers" id="build" aria-labelledby="build-h">
+          <h2 class="sr" id="build-h" data-t="Set your servers, see the site they need">Set your energy, see what could be built</h2>
+          <div class="readout" aria-live="polite">
+            <div class="cell wide t-only" style="--o:1">
+              <div><div class="k">Your IT load</div><div class="num" id="t-it">0</div><div class="d" id="t-it-d">the servers you bring</div></div>
+              <div class="side"><div class="k">Fit</div><div class="num sm" id="t-fit">One site</div></div>
             </div>
+            <div class="cell wide e-only g-only">
+              <div><div class="k">Paid to you each year</div><div class="num" id="r-pay">$0</div><div class="d">land lease plus gas at $2.00 to $3.00 per MMBtu</div></div>
+              <div class="side"><div class="k" data-link="Over a 10-year term">Over 10 years</div><div class="num sm" id="r-ten">$0</div></div>
+            </div>
+            <div class="cell wide e-only p-only">
+              <div><div class="k">Paid to you</div><div class="num sm">For your power and your land</div><div class="d">a price for your power agreed with you under a long-term agreement, plus a land lease of $1,000 to $2,000 an acre a year</div></div>
+            </div>
+            <div class="cell" style="--o:9"><div class="k">Power on site</div><div class="num" id="r-mw">0<small>MW</small></div><div class="d" id="r-mw-d" data-t="gas engines on site, cooling included">from your gas, firm</div></div>
+            <div class="cell" style="--o:10"><div class="k">Generator sets</div><div class="num" id="r-gens">0</div><div class="d" id="r-gens-d">running plus one spare</div></div>
+            <div class="cell e-only"><div class="k">Computing load</div><div class="num" id="r-it">0<small>MW</small></div><div class="d" data-old="after cooling and losses">after cooling, losses and margin</div></div>
+            <div class="cell" style="--o:2"><div class="k" data-t="Your racks">AI racks</div><div class="num" id="r-racks">0</div><div class="d" id="r-racks-d" data-link="liquid-cooled, about 120 kW each">liquid-cooled, about 130 kW each</div></div>
+            <div class="cell t-only" style="--o:3"><div class="k">Servers a rack</div><div class="num" id="t-spr">0</div><div class="d" id="t-spr-d">at the density you chose</div></div>
+            <div class="cell t-only" style="--o:4"><div class="k">Power a rack</div><div class="num" id="t-rkw">0<small>kW</small></div><div class="d">fed from an overhead busway</div></div>
+            <div class="cell e-only"><div class="k">GPUs</div><div class="num" id="r-gpus">0</div><div class="d">at 72 per rack</div></div>
+            <div class="cell t-only" style="--o:5"><div class="k">Cooling</div><div class="num sm" id="t-cool">Air</div><div class="d" id="t-cool-d">for this rack density</div></div>
+            <div class="cell" style="--o:6"><div class="k">Compute modules</div><div class="num" id="r-halls">0</div><div class="d" data-t="about 1 MW each, factory-built">about 1 MW each, 8 racks</div></div>
+            <div class="cell t-only" style="--o:7"><div class="k">Racks a module</div><div class="num" id="t-rpm">0</div><div class="d" id="t-rpm-d">laid out for your hardware</div></div>
+            <div class="cell wide t-only sub" style="--o:8"><div><div class="k">The power behind it</div><div class="d">Made on site by gas engines, so your racks never wait on a grid connection.</div></div></div>
+            <div class="cell e-only"><div class="k">Land used</div><div class="num" id="r-acres">0<small>acres</small></div><div class="d" id="r-acres-d">including gas yard and setbacks</div></div>
+            <div class="cell e-only"><div class="k" id="r-mmbtu-k">Gas used</div><div class="num" id="r-mmbtu">0<small>k MMBtu/yr</small></div><div class="d" id="r-mmbtu-d">at 95% running time</div></div>
+            <div class="cell" style="--o:11"><div class="k">Grid connection</div><div class="num" id="r-grid">None</div><div class="d" id="r-grid-d" data-link="no export, no new load on the grid" data-t="on a gas site: power made on site, with a battery">on a gas site; no new load on the grid</div></div>
           </div>
-          <div class="sz-field" id="f-flow">
-            <label for="flow"><span id="flow-label">Gas available</span><output id="flow-out" for="flow">4 MMcf/d</output></label>
-            <input type="range" id="flow" min="0" max="100" step="1" value="40">
-            <div class="hint" id="flow-hint">Standard cubic feet per minute, as reported to your regulator.</div>
-          </div>
-          <div class="sz-field" id="f-ch4">
-            <label for="ch4"><span>Methane content</span><output id="ch4-out" for="ch4">50%</output></label>
-            <input type="range" id="ch4" min="25" max="60" step="1" value="50">
-          </div>
-          <div class="sz-field">
-            <span class="eyebrow">Examples</span>
+          <p class="est" data-t="Planning estimates only, not an offer. Power per server depends on the configuration, so we size every site from your real figures. Rent and terms are set in a signed lease.">Planning estimates from rules of thumb, not an offer. Real figures come from your own data and site studies; prices and terms are set site by site in signed agreements. Some sites take firm power from the grid instead.</p>
+          <div class="sz-field e-only">
+            <span class="sz-k">Examples</span>
             <div class="sz-chips" id="chips"></div>
+            <p class="sz-hint" id="flow-hint">Standard cubic feet per minute, as reported to your regulator.</p>
           </div>
-        </div>
-        <div class="readout" aria-live="polite">
-          <div class="cell wide t-only" style="--o:1">
-            <div><div class="k">Your IT load</div><div class="num" id="t-it">0</div><div class="d" id="t-it-d">the servers you bring</div></div>
-            <div class="side"><div class="k">Fit</div><div class="num" id="t-fit" style="font-size:clamp(18px,2vw,24px)">One site</div></div>
-          </div>
-          <div class="cell wide e-only">
-            <div><div class="k">Paid to you each year</div><div class="num" id="r-pay">$0</div><div class="d">land lease plus gas at $2.00 to $3.00 per MMBtu</div></div>
-            <div class="side"><div class="k" data-link="Over a 10-year term">Over 10 years</div><div class="num" id="r-ten" style="font-size:clamp(22px,2.6vw,30px)">$0</div></div>
-          </div>
-          <div class="cell" style="--o:9"><div class="k">Power on site</div><div class="num" id="r-mw">0<small>MW</small></div><div class="d" data-t="gas engines on site, cooling included">from your gas, firm</div></div>
-          <div class="cell" style="--o:10"><div class="k">Generator sets</div><div class="num" id="r-gens">0</div><div class="d" id="r-gens-d">running plus one spare</div></div>
-          <div class="cell e-only"><div class="k">Computing load</div><div class="num" id="r-it">0<small>MW</small></div><div class="d" data-old="after cooling and losses">after cooling, losses and margin</div></div>
-          <div class="cell" style="--o:2"><div class="k" data-t="Your racks">AI racks</div><div class="num" id="r-racks">0</div><div class="d" id="r-racks-d" data-link="liquid-cooled, about 120 kW each">liquid-cooled, about 130 kW each</div></div>
-          <div class="cell t-only" style="--o:3"><div class="k">Servers a rack</div><div class="num" id="t-spr">0</div><div class="d" id="t-spr-d">at the density you chose</div></div>
-          <div class="cell t-only" style="--o:4"><div class="k">Power a rack</div><div class="num" id="t-rkw">0<small>kW</small></div><div class="d">fed from an overhead busway</div></div>
-          <div class="cell e-only"><div class="k">GPUs</div><div class="num" id="r-gpus">0</div><div class="d">at 72 per rack</div></div>
-          <div class="cell t-only" style="--o:5"><div class="k">Cooling</div><div class="num" id="t-cool" style="font-size:clamp(18px,2vw,24px)">Air</div><div class="d" id="t-cool-d">for this rack density</div></div>
-          <div class="cell" style="--o:6"><div class="k">Compute modules</div><div class="num" id="r-halls">0</div><div class="d" data-t="about 1 MW each, factory-built">about 1 MW each, 8 racks</div></div>
-          <div class="cell t-only" style="--o:7"><div class="k">Racks a module</div><div class="num" id="t-rpm">0</div><div class="d" id="t-rpm-d">laid out for your hardware</div></div>
-          <div class="cell wide t-only sub" style="--o:8"><div><div class="k">The power behind it</div><div class="d">Made on site by gas engines, so your racks never wait on a grid connection.</div></div></div>
-          <div class="cell e-only"><div class="k">Land used</div><div class="num" id="r-acres">0<small>acres</small></div><div class="d">including gas yard and setbacks</div></div>
-          <div class="cell e-only"><div class="k" data-t="Gas the site would use">Gas used</div><div class="num" id="r-mmbtu">0<small>k MMBtu/yr</small></div><div class="d" id="r-mmbtu-d">at 95% running time</div></div>
-          <div class="cell" style="--o:11"><div class="k">Grid connection</div><div class="num">None</div><div class="d" data-link="no export, no new load on the grid" data-t="on a gas site: power made on site, with a battery">on a gas site; no new load on the grid</div></div>
-        </div>
+        </section>
       </div>
-      <p class="est" data-t="Planning estimates only, not an offer. Power per server depends on the configuration, so we size every site from your real figures. Rent and terms are set in a signed lease.">Planning estimates only, not an offer. Prices and terms are set site by site in signed agreements.</p>
-    </section>
+      <aside class="sz-in" id="inpanel" aria-live="polite" hidden>
+        <button type="button" class="sz-back" id="in-back">Back to the numbers</button>
+        <div class="legend" id="legend">
+          <div class="sz-k" id="legend-k">Inside a compute module</div>
+          <h2 class="h">About 1 MW of AI computing in a factory-built module</h2>
+          <div class="yb t-only" id="yb-mod"></div>
+          <ol id="legend-list"></ol>
+          <p class="note">Typical layout, for illustration. Point at a part, or tap it, to learn more.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div class="wrap">
     <section class="t-only" aria-labelledby="spec-h">
       <div class="sec-head">
         <div class="eyebrow">Built to your spec</div>
@@ -180,14 +162,16 @@
     <section aria-labelledby="how-h">
       <div class="sec-head">
         <div class="eyebrow">How the site works</div>
-        <h2 id="how-h">From your gas to computing, all inside one fence</h2>
+        <h2 id="how-h" data-p="From your plant to computing, side by side">From your gas to computing, all on one site</h2>
       </div>
       <div class="chain">
-        <div class="sz-link"><div class="step">GAS</div><svg viewBox="0 0 44 44"><path d="M6 34h32M12 34V18h6v16M26 34V12h6v22M15 18v-6M29 12V6"/><circle cx="15" cy="9" r="2"/></svg><h3>Your supply</h3><p>A metered tap at your plant, gathering line or landfill header.</p></div>
-        <div class="sz-link"><div class="step">CONDITION</div><svg viewBox="0 0 44 44"><rect x="8" y="12" width="28" height="20"/><path d="M8 22h28M16 12v20M28 12v20"/></svg><h3>Gas treatment</h3><p>Moisture, siloxane and sulfur removed so the engines run clean.</p></div>
-        <div class="sz-link"><div class="step">GENERATE</div><svg viewBox="0 0 44 44"><rect x="6" y="14" width="32" height="16"/><path d="M12 14V9h8v5M28 22h6M10 22h12"/><circle cx="28" cy="22" r="3"/></svg><h3>Gas engines</h3><p>Modular generator sets with a spare unit, sized to your gas.</p></div>
-        <div class="sz-link"><div class="step">STEADY</div><svg viewBox="0 0 44 44"><rect x="10" y="10" width="24" height="26"/><path d="M18 6h8M17 20l5-6v8h5l-5 8v-6h-5"/></svg><h3>Battery</h3><p>Absorbs the fast swings in AI load so the engines see a steady demand.</p></div>
-        <div class="sz-link"><div class="step">COMPUTE</div><svg viewBox="0 0 44 44"><rect x="6" y="8" width="32" height="28"/><path d="M12 14h20M12 20h20M12 26h20M12 32h20"/></svg><h3>Compute modules</h3><p>Factory-built, liquid-cooled modules of about 1 MW. Large sites use halls of about 10 to 25 MW.</p></div>
+        <div class="sz-link p-only"><div class="step">POWER</div><svg viewBox="0 0 44 44"><path d="M8 36V16l8-6v26M16 36h22M22 36V22h12v14M24 14l5-6v5h5l-5 7v-6h-5"/></svg><h3>Your plant</h3><p>The dam or power plant already makes electricity, so there are no engines to build.</p></div>
+        <div class="sz-link p-only"><div class="step">CONNECT</div><svg viewBox="0 0 44 44"><path d="M10 36l5-26h0l5 26M11 28h8M13 18h6M26 36l5-26h0l5 26M27 28h8M15 12c5 5 11 5 16 0"/></svg><h3>A direct line</h3><p>Power runs straight from your switchyard to ours, through the plant’s own connection where possible.</p></div>
+        <div class="sz-link g-only"><div class="step">GAS</div><svg viewBox="0 0 44 44"><path d="M6 34h32M12 34V18h6v16M26 34V12h6v22M15 18v-6M29 12V6"/><circle cx="15" cy="9" r="2"/></svg><h3>Your supply</h3><p>A metered tap at your plant, gathering line or landfill header.</p></div>
+        <div class="sz-link g-only"><div class="step">CONDITION</div><svg viewBox="0 0 44 44"><path d="M9 34V15a5 5 0 0 1 10 0v19M25 34V15a5 5 0 0 1 10 0v19M6 34h32M19 28h6M9 20h10M25 20h10M14 10V6h16v4"/></svg><h3>Gas treatment</h3><p>Moisture, siloxane and sulfur removed so the engines run clean.</p></div>
+        <div class="sz-link g-only"><div class="step">GENERATE</div><svg viewBox="0 0 44 44"><path d="M5 34V20h34v14zM10 20V7h4v13M20 20v-5h16v5M24 15v-2M28 15v-2M32 15v-2M9 25h8M9 29h8M22 34V24h7v10M33 24v6"/></svg><h3>Gas engines</h3><p>Modular generator sets with a spare unit, sized to your gas.</p></div>
+        <div class="sz-link"><div class="step">STEADY</div><svg viewBox="0 0 44 44"><path d="M5 34V14h34v20zM14 14v20M22 14v20M30 14v20M8 10h4M17 10h4M25 10h4M33 10h4M8 28h3M17 28h3M25 28h3M33 28h3"/></svg><h3>Battery</h3><p data-p="Absorbs the fast swings in AI load so your plant sees a steady demand.">Absorbs the fast swings in AI load so the engines see a steady demand.</p></div>
+        <div class="sz-link"><div class="step">COMPUTE</div><svg viewBox="0 0 44 44"><path d="M4 35V19h36v16zM7 14h30v5H7zM12 14v-3M22 14v-3M32 14v-3M8 23h7v7H8zM18 23h8v12h-8zM22 23v12M29 23h7v7h-7z"/></svg><h3>Compute modules</h3><p>Factory-built, liquid-cooled modules of about 1 MW. Large sites use halls of about 10 to 25 MW.</p></div>
         <div class="sz-link"><div class="step">COOL</div><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="13"/><path d="M22 9v26M9 22h26M13 13l18 18M31 13 13 31"/></svg><h3>Closed-loop cooling</h3><p>Dry coolers in a sealed loop: no evaporative water use by design.</p></div>
       </div>
     </section>
@@ -195,17 +179,17 @@
       <div class="sec-head">
         <div class="eyebrow">What we ask, what you get</div>
         <h2 id="terms-h">Two simple agreements</h2>
-        <p class="lede">Everything is negotiated site by site. These are the starting terms we propose.</p>
+        <p class="lede">For owners of gas, dams, landfills, power plants and industrial land. Everything is negotiated site by site; these are the starting terms we propose.</p>
       </div>
       <div class="terms">
         <div class="term">
-          <h3>Gas purchase</h3>
+          <h3 data-p="Power purchase">Gas purchase</h3>
           <dl>
-            <dt>Volume</dt><dd>Sized to the gas you have today, with room to grow</dd>
-            <dt>Term</dt><dd>About 15 years, with options to extend</dd>
+            <dt>Volume</dt><dd data-p="Sized to the power you can spare, with room to grow">Sized to the gas you have today, with room to grow</dd>
+            <dt>Term</dt><dd data-p="Long-term, with options to extend">About 15 years, with options to extend</dd>
             <dt>Price</dt><dd>Agreed with you, site by site</dd>
             <dt>Commitments</dt><dd>Set out plainly in the agreement, so both sides know what is promised</dd>
-            <dt>Delivery</dt><dd>At a meter on your site; we build everything downstream</dd>
+            <dt>Delivery</dt><dd data-p="At your switchyard; we build everything after it">At a meter on your site; we build everything downstream</dd>
           </dl>
         </div>
         <div class="term">
@@ -214,16 +198,16 @@
             <dt>Start</dt><dd>An option while studies and permits are done</dd>
             <dt>Then</dt><dd>A long-term ground lease</dd>
             <dt>Area</dt><dd>Sized to the phase; the model above shows the estimate</dd>
-            <dt>Location</dt><dd>Outside active cells, wells and buffers you need</dd>
+            <dt>Location</dt><dd data-p="Next to your switchyard, outside the ground and buffers you need">Outside active cells, wells and buffers you need</dd>
             <dt>At the end</dt><dd>Equipment removed and land returned</dd>
           </dl>
         </div>
       </div>
       <div class="gets">
-        <div><h3>No capital from you</h3><p>We arrange the funding, build the power plant and compute modules, and run them.</p></div>
-        <div><h3>Steady income</h3><p>A long-term gas buyer and a land lease, paid monthly.</p></div>
-        <div><h3>Gas put to work</h3><p>Flared or curtailed gas becomes a product instead of a cost.</p></div>
-        <div><h3>No grid strain</h3><p>A gas site powers itself and exports nothing.</p></div>
+        <div><h3>No capital from you</h3><p data-p="We arrange the funding, build the power connection and compute modules, and run them.">We arrange the funding, build the power plant and compute modules, and run them.</p></div>
+        <div><h3>Steady income</h3><p data-p="A long-term buyer for your power and a land lease, paid monthly.">A long-term gas buyer and a land lease, paid monthly.</p></div>
+        <div><h3 data-p="Power put to work">Gas put to work</h3><p data-p="Power you cannot sell well today gets a steady buyer next door.">Flared or curtailed gas becomes a product instead of a cost.</p></div>
+        <div><h3 data-p="Next to the source">No grid strain</h3><p data-p="The modules stand beside your plant and take its power directly.">A gas site powers itself and exports nothing.</p></div>
       </div>
     </section>
 
@@ -240,11 +224,11 @@
         <li><span class="step">STEP 5</span><h3>Move in</h3><p>Modules built to your spec; you install your servers and we run the site.</p></li>
       </ol>
       <ol class="steps e-only">
-        <li><span class="step">STEP 1</span><h3>Data</h3><p>You share gas flow and quality, and a site plan. We confirm the size.</p></li>
-        <li><span class="step">STEP 2</span><h3>Letter of intent</h3><p>Non-binding terms for the gas and an option on the land.</p></li>
-        <li><span class="step">STEP 3</span><h3>Studies</h3><p>Gas analysis, geotechnical, air permit and local approvals, at our cost.</p></li>
-        <li><span class="step">STEP 4</span><h3>Agreements</h3><p>Gas purchase agreement and ground lease signed.</p></li>
-        <li><span class="step">STEP 5</span><h3>Build</h3><p>Power plant and compute modules installed; we operate the site.</p></li>
+        <li><span class="step">STEP 1</span><h3>Data</h3><p data-p="You share the power you can spare over a year, and a site plan. We confirm the size.">You share gas flow and quality, and a site plan. We confirm the size.</p></li>
+        <li><span class="step">STEP 2</span><h3>Letter of intent</h3><p data-p="Non-binding terms for the power and an option on the land.">Non-binding terms for the gas and an option on the land.</p></li>
+        <li><span class="step">STEP 3</span><h3>Studies</h3><p data-p="Electrical, geotechnical and local approvals, at our cost.">Gas analysis, geotechnical, air permit and local approvals, at our cost.</p></li>
+        <li><span class="step">STEP 4</span><h3>Agreements</h3><p data-p="Power purchase agreement and ground lease signed.">Gas purchase agreement and ground lease signed.</p></li>
+        <li><span class="step">STEP 5</span><h3>Build</h3><p data-p="Power connection and compute modules installed; we operate the site.">Power plant and compute modules installed; we operate the site.</p></li>
       </ol>
     </section>
   </div>
@@ -264,15 +248,17 @@
             <tbody>
               <tr><td>Methane energy content</td><td>1,012 Btu/scf</td><td>Higher heating value of methane</td></tr>
               <tr><td>Pipeline gas energy content</td><td>1,037 MMBtu/MMcf</td><td>Typical pipeline-quality gas</td></tr>
-              <tr><td>Engine heat rate, landfill gas</td><td data-old="11,000 Btu/kWh">9,700 Btu/kWh</td><td data-old="Within the 10,600-11,700 range used by the US EPA landfill methane program">Current engines rated for landfill gas</td></tr>
+              <tr><td>Engine heat rate, landfill gas and biogas</td><td data-old="11,000 Btu/kWh">9,700 Btu/kWh</td><td data-old="Within the 10,600-11,700 range used by the US EPA landfill methane program">Current engines rated for landfill gas</td></tr>
               <tr><td>Engine heat rate, field gas</td><td>9,000 Btu/kWh</td><td>Modern lean-burn gas engines</td></tr>
+              <tr><td>Hydro and power plants</td><td>Site power = the power you have to offer</td><td>The plant already makes electricity: no gas and no engines to size</td></tr>
+              <tr><td>Wastewater biogas</td><td>60% methane to start with</td><td>The US EPA describes digester gas as usually 60 to 70% methane</td></tr>
               <tr><td>Running time</td><td>95%</td><td>Planned and unplanned maintenance</td></tr>
-              <tr><td>Generator set size</td><td data-old="0.4&ndash;4.5 MW / 0.4&ndash;18 MW">0.25&ndash;4.5 MW / 0.25&ndash;18 MW</td><td>Landfill / field gas; several smaller engines share the load, usually four or five running, plus one spare</td></tr>
+              <tr><td>Generator set size</td><td data-old="0.4&ndash;4.5 MW / 0.4&ndash;18 MW">0.25&ndash;4.5 MW / 0.25&ndash;18 MW</td><td>Landfill gas and biogas / field and pipeline gas; several smaller engines share the load, usually four or five running, plus one spare</td></tr>
               <tr><td data-old="Cooling and losses (PUE)">Computing load</td><td data-old="1.20">Site power &times; 0.85 / 1.2</td><td data-old="Liquid cooling with dry coolers">20% for cooling and losses (PUE 1.20), 15% kept as margin</td></tr>
               <tr><td>AI rack power</td><td data-link="120 kW">130 kW</td><td>Current liquid-cooled 72-GPU racks</td></tr>
               <tr><td>Compute module</td><td>About 1 MW of computing (8 racks)</td><td>Factory-built, container-sized</td></tr>
-              <tr><td>Land</td><td>5 acres + 1.2 acres per MW</td><td>Gas yard, engines, modules, roads and setbacks; varies by site</td></tr>
-              <tr><td>Payment range</td><td>Gas used &times; $2.00 to $3.00 per MMBtu (about 2-3&cent; per kWh), plus acres &times; $1,000-2,000 a year</td><td>Your price is agreed in the gas agreement. Before any royalties or taxes you owe.</td></tr>
+              <tr><td>Land</td><td>5 acres + 1.2 acres per MW</td><td>Gas yard, engines, modules, roads and setbacks; varies by site. Less where there is no gas yard and no engines</td></tr>
+              <tr><td>Payment range, gas sites</td><td>Gas used &times; $2.00 to $3.00 per MMBtu (about 2-3&cent; per kWh), plus acres &times; $1,000-2,000 a year</td><td>Your price is agreed in the gas agreement. Before any royalties or taxes you owe.</td></tr>
             </tbody>
           </table>
         </div>
@@ -286,7 +272,7 @@
   <div class="wrap">
     <p class="eyebrow" style="justify-content:center">Start with your numbers</p>
     <h2 id="sm-cta-h" class="reveal" data-t="Get a site sizing for your deployment">Get a free sizing for your site</h2>
-    <p class="lede reveal d1" data-t="Send us your hardware, power and timeline. We reply by email with the site, modules and build we would propose. No cost and no obligation.">Send us your gas flow. We reply by email with the power, land and yearly income for your own numbers, with the math shown. No cost and no obligation.</p>
+    <p class="lede reveal d1" data-t="Send us your hardware, power and timeline. We reply by email with the site, modules and build we would propose. No cost and no obligation.">Send us your gas flow or the power you have. We reply by email with the power, land and yearly income for your own numbers, with the math shown. No cost and no obligation.</p>
     <div class="actions reveal d2">
       <a class="btn" href="submit-a-site.html" data-t-href="contact.html" data-t='Send us your numbers <span class="arrow"></span>'>Get a free sizing <span class="arrow"></span></a>
       <a class="btn ghost" href="site-check.html" data-t-href="capacity.html" data-t="How capacity works">Does your site fit?</a>
@@ -294,5 +280,4 @@
   </div>
 </section>
 
-<script defer src="assets/sizer/three.js?v={{version}}"></script>
-<script defer src="assets/sizer/sizer.js?v={{version}}"></script>
+<script defer src="assets/sizer/sizer.js?v={{hash:assets/sizer/sizer.js}}"></script>

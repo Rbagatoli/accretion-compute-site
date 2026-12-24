@@ -15,7 +15,7 @@ Accretion Compute is a capacity provider, not a cloud: it does not rent out GPUs
 
 ## Tools
 
-- [Site model](https://accretioncompute.com/site-model): Pick your energy source and flow, and a live 3D model sizes the power plant and AI compute modules that could fit on a gas site, with planning estimates.
+- [Site model](https://accretioncompute.com/site-model): Pick your energy source and how much you have, and a live 3D model sizes the power, the AI compute modules and the land, with planning estimates.
 - [Site check](https://accretioncompute.com/site-check): Five quick questions about your energy, fiber and land, and a straight answer on whether your site could suit Accretion Compute.
 - [Will it fit?](https://accretioncompute.com/fit): Enter your servers and see the power, racks, cooling and compute halls they would need at an Accretion Compute site. Estimates only; nothing is sent anywhere.
 - [Submit a site](https://accretioncompute.com/submit-a-site): Have energy, land or a powered building that could host AI capacity? Send us the basics and get a free site sizing by email, with the math shown.
