@@ -20,7 +20,7 @@ const FORMS = {
 const MAX_BODY = 20000;
 const MIN_FILL_MS = 2500;
 const PER_HOUR = 6;
-const ORIGINS = /^https:\/\/((www\.)?accretioncompute\.com|([a-z0-9-]+\.)?accretion-compute-site\.pages\.dev)$|^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
+const ORIGINS = /^https:\/\/((www\.)?accretioncompute\.com|(www\.)?accreoncompute\.com|([a-z0-9-]+\.)?accretion-compute-site\.pages\.dev)$|^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
 
 function reply(status, body) {
   return new Response(JSON.stringify(body), {
