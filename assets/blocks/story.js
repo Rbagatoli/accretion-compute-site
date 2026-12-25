@@ -42,6 +42,7 @@
     return c;
   }
   finer(ctx);
+  var ctx2 = ctx; // the canvas itself; on phones ctx is the pen (makePen)
   // A second canvas, made only once a layer is tapped: a layer above the tapped one is drawn on it, whole, and then laid over the picture nearly clear.
   var gctx = null;
   function clearSheet(y0, y1) {
@@ -138,14 +139,15 @@
   var A1 = P(560, 480), S1 = 10;
   var hills = [];
   for (var h0 = 0; h0 < 18; h0++) hills.push({ x: -600 + rnd() * 2200, y: -600 + rnd() * 2200, s: 70 + rnd() * 260, a: (rnd() < 0.35 ? -0.6 : 1) * (0.25 + rnd() * 0.7) });
-  function field(x, y) {
-    var v = 0.2 * Math.sin(x * 0.0042 + 1.3) * Math.cos(y * 0.0036 - 0.7) + 0.08 * Math.sin((x + y) * 0.0072) + 0.05 * Math.sin(x * 0.013 - y * 0.009);
-    for (var i = 0; i < hills.length; i++) { var g = hills[i], dx = x - g.x, dy = y - g.y; v += g.a * Math.exp(-(dx * dx + dy * dy) / (2 * g.s * g.s)); }
-    return v;
+  var spanOf = null, spanIs = null;
+  function spans(vals, n, m) { // the lowest and highest value in each row of cells
+    if (spanOf === vals) return spanIs; spanOf = vals; spanIs = new Float64Array(2 * m);
+    for (var j = 0; j < m; j++) { var lo = 1e9, hi = -1e9; for (var i = j * (n + 1); i < (j + 2) * (n + 1); i++) { if (vals[i] < lo) lo = vals[i]; if (vals[i] > hi) hi = vals[i]; } spanIs[2 * j] = lo; spanIs[2 * j + 1] = hi; }
+    return spanIs;
   }
   // Marching squares over a grid of field values; calls out(a, b, level) for every segment.
   function march(vals, n, m, X, Y, th, out) {
-    for (var cj = 0; cj < m; cj++) for (var ci = 0; ci < n; ci++) {
+    for (var cj = 0, rows = spans(vals, n, m); cj < m; cj++) if (rows[2 * cj] <= th && rows[2 * cj + 1] > th) for (var ci = 0; ci < n; ci++) { // (a row that lies wholly above or below has no line)
       var a = vals[cj * (n + 1) + ci], b = vals[cj * (n + 1) + ci + 1], c = vals[(cj + 1) * (n + 1) + ci + 1], d = vals[(cj + 1) * (n + 1) + ci];
       var code = (a > th ? 8 : 0) | (b > th ? 4 : 0) | (c > th ? 2 : 0) | (d > th ? 1 : 0);
       if (code === 0 || code === 15) continue;
@@ -166,25 +168,61 @@
       for (var s = 0; s < segs.length; s += 2) out(segs[s], segs[s + 1]);
     }
   }
-  var contours = [], fLo = 1e9, fHi = -1e9;
-  (function buildContours() {
-    var x0 = -900, y0 = -900, step = 14, n = 208, vals = new Float32Array((n + 1) * (n + 1));
-    for (var j = 0; j <= n; j++) for (var i = 0; i <= n; i++) {
-      var v = field(x0 + i * step, y0 + j * step); vals[j * (n + 1) + i] = v; if (v < fLo) fLo = v; if (v > fHi) fHi = v;
+  // the land's height at every crossing of a grid (what belongs to a column or a row is worked out once); also keeps the lowest and highest value
+  var lowest, highest;
+  function fieldGrid(x0, y0, step, n, m) {
+    var vals = new Float32Array((n + 1) * (m + 1)), ex = [], i, j, h, x, y; lowest = 1e9; highest = -1e9;
+    var each = function (n, o, f) { var a = new Float64Array(n + 1); for (var i = 0; i <= n; i++) a[i] = f(o + i * step); return a; };
+    hills.forEach(function (g) { ex.push(each(n, x0, function (x) { return Math.exp(-(x - g.x) * (x - g.x) / (2 * g.s * g.s)); })); });
+    var s1 = each(n, x0, function (x) { return 0.2 * Math.sin(x * 0.0042 + 1.3); });
+    for (j = 0; j <= m; j++) {
+      y = y0 + j * step; var c1 = Math.cos(y * 0.0036 - 0.7), ey = hills.map(function (g) { return g.a * Math.exp(-(y - g.y) * (y - g.y) / (2 * g.s * g.s)); });
+      for (i = 0; i <= n; i++) {
+        x = x0 + i * step; var v = s1[i] * c1 + 0.08 * Math.sin((x + y) * 0.0072) + 0.05 * Math.sin(x * 0.013 - y * 0.009);
+        for (h = 0; h < 18; h++) v += ex[h][i] * ey[h];
+        vals[j * (n + 1) + i] = v; if (v < lowest) lowest = v; if (v > highest) highest = v;
+      }
     }
-    for (var l = 1; l < 30; l++) {
-      var p = new Path2D();
-      march(vals, n, n, function (i) { return x0 + i * step; }, function (j) { return y0 + j * step; }, fLo + (fHi - fLo) * l / 30,
-        function (a, b) { p.moveTo(a.x, a.y); p.lineTo(b.x, b.y); });
-      contours.push({ path: p, major: l % 5 === 0 });
+    return vals;
+  }
+  var contours = [], fLo = 0, fHi = 0, cVals = null, CX = -900, CS = 14, CN = 208;
+  function buildField() { cVals = fieldGrid(CX, CX, CS, CN, CN); fLo = lowest; fHi = highest; for (var l = 1; l < 30; l++) contours.push({ major: l % 5 === 0, th: fLo + (fHi - fLo) * l / 30 }); }
+  function buildContours() {
+    contours.forEach(function (c) {
+      var p = c.path = new Path2D(), at = function (i) { return CX + i * CS; };
+      march(cVals, CN, CN, at, at, c.th, function (a, b) { p.moveTo(a.x, a.y); p.lineTo(b.x, b.y); });
+    });
+  }
+  // the same lines for the pen, each traced from end to end (every line crosses the grid's edges one after the other)
+  function traceContours(from, to) {
+    var n = CN, N = n + 1, Q = N * N, link = new Int32Array(4 * Q).fill(-1), V = cVals, l, i, j, k, e;
+    var rows = spans(V, n, n), cell = function (v, up) { return Math.max(0, Math.min(n, Math.floor((v - CX) / CS) + up)); }, i0 = cell(mapPart[0], 0), i1 = cell(mapPart[2], 1), j0 = cell(mapPart[1], 0), j1 = cell(mapPart[3], 1);
+    for (l = from; l < to; l++) {
+      var th = contours[l].th, met = [], lines = contours[l].pen = new PenPath(), tie = function (a, b) { link[2 * a] < 0 ? (link[2 * a] = b, met.push(a)) : link[2 * a + 1] = b; link[2 * b] < 0 ? (link[2 * b] = a, met.push(b)) : link[2 * b + 1] = a; };
+      for (j = j0; j < j1; j++) if (rows[2 * j] <= th && rows[2 * j + 1] > th) for (i = i0; i < i1; i++) {
+        k = j * N + i; var code = (V[k] > th ? 8 : 0) | (V[k + 1] > th ? 4 : 0) | (V[k + N + 1] > th ? 2 : 0) | (V[k + N] > th ? 1 : 0); if (code === 0 || code === 15) continue;
+        var top = k, bottom = k + N, left = Q + k, right = Q + k + 1; // an edge of the grid: along a row, or (from Q on) down a column
+        if (code > 7) code = 15 - code; // the mirrored cases; the two crossed ones (5, 10) are told apart below
+        if (code === 1) tie(left, bottom); else if (code === 2) tie(bottom, right); else if (code === 3) tie(left, right); else if (code === 4) tie(top, right); else if (code === 6) tie(top, bottom); else if (code === 7) tie(left, top);
+        else if (V[k] > th) { tie(left, bottom); tie(top, right); } else { tie(left, top); tie(bottom, right); }
+      }
+      var spot = function (e, out) { var a = e % Q, i = a % N, j = (a - i) / N, x = CX + i * CS, y = CX + j * CS, b = a + (e < Q ? 1 : N), u = (th - V[a]) / (V[b] - V[a]); if (e < Q) out.push(lerp(x, x + CS, u), y); else out.push(x, lerp(y, y + CS, u)); };
+      var walk = function (e0) {
+        var out = [], e = e0, was = -1, next; for (;;) { spot(e, out); next = link[2 * e] === was ? link[2 * e + 1] : link[2 * e]; was = e; link[2 * e] = -2; if (next < 0) return lines.run(out); if (next === e0) return lines.run(out, true); e = next; }
+      };
+      [1, 0].forEach(function (ends) { for (k = 0; k < met.length; k++) { e = met[k]; if (link[2 * e] >= 0 && (!ends || link[2 * e + 1] < 0)) walk(e); } });
+      for (k = 0; k < met.length; k++) link[2 * met[k]] = link[2 * met[k] + 1] = -1;
+      lines.packed();
     }
-  })();
-  var grid = new Path2D(), gridTicks = new Path2D();
-  for (var g0 = -1000; g0 <= 2000; g0 += 125) {
-    grid.moveTo(g0, -1000); grid.lineTo(g0, 2000); grid.moveTo(-1000, g0); grid.lineTo(2000, g0);
-    for (var tk = -1000; tk <= 2000; tk += 25) {
-      var big = tk % 125 === 0 ? 7 : 3;
-      gridTicks.moveTo(g0 - big, tk); gridTicks.lineTo(g0 + big, tk); gridTicks.moveTo(tk, g0 - big); gridTicks.lineTo(tk, g0 + big);
+  }
+  var grid = {}, gridTicks = {};
+  function drawGrid(grid, gridTicks) {
+    for (var g0 = -1000; g0 <= 2000; g0 += 125) {
+      grid.moveTo(g0, -1000); grid.lineTo(g0, 2000); grid.moveTo(-1000, g0); grid.lineTo(2000, g0);
+      for (var tk = -1000; tk <= 2000; tk += 25) {
+        var big = tk % 125 === 0 ? 7 : 3;
+        gridTicks.moveTo(g0 - big, tk); gridTicks.lineTo(g0 + big, tk); gridTicks.moveTo(tk, g0 - big); gridTicks.lineTo(tk, g0 + big);
+      }
     }
   }
   var pipeMain = feature(spline([-800, 700, -300, 615, 140, 560, 360, 500, 560, 452, 790, 425, 1020, 330, 1320, 300, 1900, 170], 60));
@@ -203,10 +241,12 @@
   ];
   var track0 = feature(spline([880, -600, 870, 100, 980, 320, 1010, 520, 1100, 720], 20));
   var rail = feature(spline([-800, -40, -100, 40, 500, 110, 1000, 190, 1900, 260], 40));
-  var railTies = new Path2D();
-  for (var rt = 0; rt <= 1; rt += 7 / rail.L[rail.L.length - 1]) {
-    var rp = pointAt(rail.p, rail.L, rt), rd = dirAt(rail.p, rail.L, rt);
-    railTies.moveTo(rp.x - rd.y * 4, rp.y + rd.x * 4); railTies.lineTo(rp.x + rd.y * 4, rp.y - rd.x * 4);
+  var railTies = {};
+  function drawTies(railTies) {
+    for (var rt = 0; rt <= 1; rt += 7 / rail.L[rail.L.length - 1]) {
+      var rp = pointAt(rail.p, rail.L, rt), rd = dirAt(rail.p, rail.L, rt);
+      railTies.moveTo(rp.x - rd.y * 4, rp.y + rd.x * 4); railTies.lineTo(rp.x + rd.y * 4, rp.y - rd.x * 4);
+    }
   }
   var valves0 = [];
   pipes.forEach(function (f, fi) {
@@ -231,7 +271,7 @@
   })();
 
   /* ---------- map drawing (level units, line widths in screen px) ---------- */
-  var K = 1, W = 0, H = 0, dpr = 1, phone = false, U = 1;
+  var K = 1, W = 0, H = 0, CW = 1, CH = 1, dpr = 1, phone = false, U = 1, awake = !("IntersectionObserver" in window); // CW, CH: the picture in the screen's own points; awake: the section has come near (phones)
   function setT(t) { K = t.k; ctx.setTransform(t.k * dpr, 0, 0, t.k * dpr, t.ox * dpr, t.oy * dpr); }
   function lw(px) { ctx.lineWidth = px / K; }
   // Alphas are rounded to 3 places: a tiny value prints as "2e-7", which Safari rejects as a colour and then keeps
@@ -244,6 +284,7 @@
   function dot(x, y, px) { circle(x, y, px / K, true); }
   function line(pts) { ctx.beginPath(); ctx.moveTo(pts[0], pts[1]); for (var i = 2; i < pts.length; i += 2) ctx.lineTo(pts[i], pts[i + 1]); ctx.stroke(); }
   function poly2(p, upto) {
+    if (pen) { ctx.stroke(p.pen, upto == null ? 0 : Math.max(2, Math.floor(upto))); return; } // (the first point is there twice: as many pieces as points)
     var n = upto == null ? p.length : Math.max(2, Math.floor(upto));
     ctx.beginPath(); ctx.moveTo(p[0].x, p[0].y);
     for (var i = 1; i < n && i < p.length; i++) ctx.lineTo(p[i].x, p[i].y);
@@ -254,23 +295,26 @@
     ctx.beginPath();
     ctx.moveTo(x - dx * s + nx * s, y - dy * s + ny * s); ctx.lineTo(x + dx * s - nx * s, y + dy * s - ny * s);
     ctx.lineTo(x + dx * s + nx * s, y + dy * s + ny * s); ctx.lineTo(x - dx * s - nx * s, y - dy * s - ny * s); ctx.closePath();
-    ctx.fillStyle = BG; ctx.fill(); ctx.stroke();
+    ctx.fillStyle = BG;
+    if (pen) { ctx.beginPath(); [1, -1].forEach(function (e) { ctx.moveTo(x, y); ctx.lineTo(x + e * (dx * s - nx * s), y + e * (dy * s - ny * s)); ctx.lineTo(x + e * (dx * s + nx * s), y + e * (dy * s + ny * s)); ctx.closePath(); }); } // its two halves
+    ctx.fill(); ctx.stroke();
   }
   function road2(p, unitsWide, a) {
     ink(a); ctx.lineWidth = unitsWide; poly2(p);
     ctx.strokeStyle = BG; ctx.lineWidth = Math.max(unitsWide - 2.2 / K, unitsWide * 0.5); poly2(p);
   }
+  function ours(o) { return pen ? o.pen : o.path; }
   function drawMap(al, p) {
     var draw = sstep(0.0, 0.035, p);
     ctx.globalAlpha = al * (0.4 + 0.6 * sstep(0, 0.04, p));
-    ink(0.05); lw(0.8); ctx.stroke(grid);
-    ink(0.13); lw(0.8); ctx.stroke(gridTicks);
-    for (var i = 0; i < contours.length; i++) { ink(contours[i].major ? 0.26 : 0.1); lw(contours[i].major ? 1 : 0.7); ctx.stroke(contours[i].path); }
+    ink(0.05); lw(0.8); ctx.stroke(ours(grid));
+    ink(0.13); lw(0.8); ctx.stroke(ours(gridTicks));
+    for (var i = 0; i < contours.length; i++) { ink(contours[i].major ? 0.26 : 0.1); lw(contours[i].major ? 1 : 0.7); ctx.stroke(ours(contours[i])); }
     ink(0.5); lw(1.6); poly2(river.p);
     ink(0.32); lw(0.9); creeks.forEach(function (c) { poly2(c.p); });
     roads0.forEach(function (r) { road2(r.p, 4.5 / K, 0.42); });
     ink(0.3); lw(0.9); dash(5, 4); poly2(track0.p); dash();
-    ink(0.45); lw(1); poly2(rail.p); ink(0.35); lw(0.8); ctx.stroke(railTies);
+    ink(0.45); lw(1); poly2(rail.p); ink(0.35); lw(0.8); ctx.stroke(ours(railTies));
     ctx.globalAlpha = al;
     ink(0.62); lw(1); dash(10, 3); poly2(pipeB.p, pipeB.p.length * draw); poly2(pipeC.p, pipeC.p.length * draw); dash();
     glow(10, 0.7); ink(0.92); lw(1.5); poly2(pipeMain.p, pipeMain.p.length * draw); noGlow();
@@ -315,6 +359,7 @@
     return [cam.ox + c * cam.s, cam.oy - (Hh - cam.mid) * cam.s * cam.cp + d * cam.s * cam.sp];
   }
   function pl(pts, close) {
+    if (pen) { pen.pl(pts, close); return; }
     for (var i = 0; i < pts.length; i++) { var q = pj(pts[i][0], pts[i][1], pts[i][2]); if (i) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]); }
     if (close) ctx.closePath();
   }
@@ -336,13 +381,14 @@
   // Fan blades turning inside a ring on a flat top (x, z centre, height y, radius r).
   function fan(x, y, z, r, sp, o) {
     var ph = Math.random() * 6.2832;
-    return part([x, z], function () {
+    o = part([x, z], function () {
       var a0 = ph + (CK > 1 ? CLK[CK] : NOW) * sp; // (a layer's fans start when the light reaches it)
+      if (pen) { pen.blades(x, y, z, r, ph, sp); return; }
       for (var i = 0; i < 4; i++) {
         var a = a0 + i * 1.5708, b = a + 0.5;
         pl([[x, y, z], [x + r * 0.85 * Math.cos(a), y, z + r * 0.85 * Math.sin(a)], [x + r * 0.7 * Math.cos(b), y, z + r * 0.7 * Math.sin(b)], [x, y, z]]);
       }
-    }, o);
+    }, o); o.fan = true; return o;
   }
   function cyl(x, z, r, y0, y1, o) { o = o || {}; o.t = "cyl"; o.c = [x, z]; o.r = r; o.y0 = y0; o.y1 = y1; return o; }
   function offset(pts, w) {
@@ -384,10 +430,10 @@
   }
   function fence(runs, hgt, gap) {
     var ls = [];
-    runs.forEach(function (r) {
+    runs.forEach(function (r, run) {
       var a = Q(r[0], r[1]), b = Q(r[2], r[3]), L = Math.hypot(b[0] - a[0], b[2] - a[2]), n = Math.max(1, Math.round(L / gap));
-      ls.push([[a[0], hgt, a[2]], [b[0], hgt, b[2]]], [[a[0], hgt * 0.5, a[2]], [b[0], hgt * 0.5, b[2]]]);
-      for (var i = 0; i <= n; i++) { var x = lerp(a[0], b[0], i / n), z = lerp(a[2], b[2], i / n); ls.push([[x, 0, z], [x, hgt, z]]); }
+      ls.push([[a[0], hgt, a[2]], [b[0], hgt, b[2]]], [[a[0], hgt * 0.5, a[2]], [b[0], hgt * 0.5, b[2]]]); ls[ls.length - 1].low = hgt * 0.5; // (low: for the pen)
+      for (var i = 0; i <= n; i++) { var x = lerp(a[0], b[0], i / n), z = lerp(a[2], b[2], i / n); ls.push([[x, 0, z], [x, hgt, z]]); ls[ls.length - 1].low = hgt; if (run && !i) ls[ls.length - 1].twice = true; } // (the post at the corner stands there already)
     });
     return ls;
   }
@@ -415,13 +461,10 @@
 
   // Local contours: the map's own terrain around the site, four times finer (every fourth line is a map line).
   var cMinor = [], cMid = [], cMajor = [];
-  (function localContours() {
-    var n = 160, m = 128, st = 2 / n, vals = new Float32Array((n + 1) * (m + 1)), lo = 1e9, hi = -1e9;
-    for (var j = 0; j <= m; j++) for (var i = 0; i <= n; i++) {
-      var v = field(A1.x + (-1 + i * st) * 40, A1.y + 3 + (-ZP + j * st) * 40); vals[j * (n + 1) + i] = v; if (v < lo) lo = v; if (v > hi) hi = v;
-    }
-    var stepL = (fHi - fLo) / 120;
-    for (var l = Math.ceil((lo - fLo) / stepL); l <= Math.floor((hi - fLo) / stepL); l++) {
+  function localContours() {
+    var n = 160, m = 128, st = 2 / n, vals = fieldGrid(A1.x - 40, A1.y + 3 - ZP * 40, st * 40, n, m), stepL = (fHi - fLo) / 120, l0 = Math.ceil((lowest - fLo) / stepL), l1 = Math.floor((highest - fLo) / stepL), half = (l0 + l1) >> 1;
+    parts.unshift(function () { some(l0, half); }, function () { some(half + 1, l1); }); // the lines themselves in two parts
+    function some(from, to) { for (var l = from; l <= to; l++) {
       var bucket = l % 20 === 0 ? cMajor : l % 4 === 0 ? cMid : cMinor;
       march(vals, n, m, function (i) { return -1 + i * st; }, function (j) { return -ZP + j * st; }, fLo + l * stepL, function (a, b) {
         var mx = (a.x + b.x) / 2, mz = (a.y + b.y) / 2, u = 500 + mx * 400, v = 530 + mz * 400;
@@ -429,8 +472,31 @@
         if (Math.abs(u - 475) < 24 && v > 790) return; // access road
         bucket.push([[a.x, 0, a.y], [b.x, 0, b.y]]);
       });
+    } }
+  }
+  // These lines take a phone a tenth of a second and are not seen while the page opens: there they wait for a quiet moment, one part at a time.
+  var parts = [buildField, localContours], penHas = 0; // penHas: how many of its six parts of the map the pen has
+  // The part of the map a phone's picture can show (in the map's units, with room for the camera's way to the site): only its lines are worked out for the pen.
+  var mapPart = null;
+  function mapSeen() {
+    var PD = window.innerHeight * 0.09, Ho = H - EX, u = Math.min(W * 1.15, Ho) / 1000, cy = EX + PD + (Ho - PD) * 0.47, a = [500 - W / 2 / u - 90, 500 - (cy - EX - PD) / u - 90, 500 + W / 2 / u + 90, 500 + (H - cy) / u + 90], b = mapPart;
+    if (!b || a[0] < b[0] || a[1] < b[1] || a[2] > b[2] || a[3] > b[3]) { mapPart = [a[0] - 40, a[1] - 40, a[2] + 40, a[3] + 40]; penHas = 0; }
+  }
+  function mapForPen() {
+    if (penHas < 5) traceContours(6 * penHas, Math.min(29, 6 * penHas + 6));
+    else {
+      [grid, gridTicks, railTies].forEach(function (o) { o.pen = new PenPath(); o.pen.box = mapPart; }); drawGrid(grid.pen, gridTicks.pen); drawTies(railTies.pen); [grid, gridTicks, railTies].forEach(function (o) { o.pen.packed(); });
+      pipes.concat(creeks, roads0, river, track0, rail).forEach(function (f) { var a = []; f.p.forEach(function (o) { a.push(o.x, o.y); }); (f.p.pen = new PenPath()).run(a); f.p.pen.packed(); });
     }
-  })();
+    penHas++;
+  }
+  function mapForCanvas() { if (contours[0].path) return; buildContours(); drawGrid(grid.path = new Path2D(), gridTicks.path = new Path2D()); drawTies(railTies.path = new Path2D()); }
+  function prepare(all) { // the next part, or all of them; false when nothing is left
+    do {
+      if (parts.length) parts.shift()(); else if (pen && penHas < 6) mapForPen(); else { if (!pen) mapForCanvas(); return false; }
+    } while (all);
+    return true;
+  }
 
   function pumpjackOld() { // built along x in the stacked-layers units (wellhead at x 0.77), then mapped onto the plan
     var k = [], zp = 0, z1 = zp - 0.035, z2 = zp + 0.035;
@@ -454,7 +520,8 @@
     function r(x, y, z) { return pjMap([0.5 + (x - 0.5) * c - (y - 0.25) * s, 0.25 + (x - 0.5) * s + (y - 0.25) * c, z]); }
     var zs = [-0.014, 0.014], i, a;
     zs.forEach(function (z) {
-      pl([r(0.28, 0.235, z), r(0.73, 0.235, z), r(0.73, 0.262, z), r(0.28, 0.262, z)], true);
+      var beam = [r(0.28, 0.235, z), r(0.73, 0.235, z), r(0.73, 0.262, z), r(0.28, 0.262, z)];
+      if (pen) { pl([beam[3], beam[2]]); beam = [beam[3], beam[0], beam[1], beam[2]]; beam.low = 0.027 * PJ; if (z > 0) pl(beam); } else pl(beam, true);
       var hh = [];
       for (i = 0; i <= 10; i++) { a = -0.9 + 1.8 * i / 10; hh.push(r(0.72 + 0.05 * Math.cos(a), 0.25 + 0.1 * Math.sin(a), z)); }
       pl(hh);
@@ -489,7 +556,7 @@
     lines([[Q(405, 440), Q(405, 521), Q(272, 521)]], { flat: true, dash: true, faint: true, on: "e" }),
     lines([[Q(430, 400), Q(430, 340), Q(352, 340)]], { flat: true, faint: true, a: 0.9, on: "e" }),
     lines([ring(FL[0], 0, FL[2], D(34), 48, "xz")], { flat: true, dash: true, faint: true, on: "e" }),
-    lines([gasPlan.map(function (p) { return Q(p.x, p.y); }), [Q(545, 357), Q(545, 525)]], { flat: true, glow: true, a: 0.95, on: "e" }),
+    lines([gasPlan.map(function (p) { return Q(p.x, p.y); }), [Q(545, 357), Q(545, 525)]], { alone: [gasPlan.map(function (p) { return Q(p.x, p.y); }), [Q(545, 420), Q(545, 525)]], flat: true, glow: true, a: 0.95, on: "e" }),
     lines([[Q(480, 412), Q(480, salesY)]].concat(bow(480, 300, 0, 1, 5), bow(515, 420, 1, 0, 6)), { flat: true, a: 0.8, on: "e" }),
     lines([[Q(755, 445), Q(755, 620)]], { flat: true, glow: true, a: 0.9, on: "x" }),
     lines([[Q(900, 700), Q(767, 700)]], { flat: true, dash: true, a: 0.8 }),
@@ -573,6 +640,7 @@
       ctx.fillStyle = "rgb(" + INKC + ")";
       for (var i = 0; i < L.length; i += sz < 1.4 ? 3 : 1) { // a third of them when the hall is drawn small
         var l = L[i], v = l.sp ? (Math.sin(NOW * l.sp + l.ph) > 0.2 ? 1 : l.lo) : 0.8, q = pj(l.x, l.y, zf);
+        if (pen) { pen.spot(l.x, l.y, zf, sz / 2 * dpr, base * Math.min(1, a * BK * 1.6) * v); continue; }
         ctx.globalAlpha = base * Math.min(1, a * 1.6) * v;
         ctx.fillRect(q[0] - sz / 2, q[1] - sz / 2, sz, sz);
       }
@@ -690,6 +758,7 @@
 
   // ---------- item drawing on the canvas ----------
   function boxFaces(b) {
+    if (pen) { pen.box(b[0], b[1], b[2], b[3], b[4], b[5], 1); return; }
     var x0 = b[0], x1 = b[1], y0 = b[2], y1 = b[3], z0 = b[4], z1 = b[5], xf = cam.sF > 0 ? x1 : x0, zf = cam.cF > 0 ? z1 : z0;
     pl([[xf, y0, z0], [xf, y0, z1], [xf, y1, z1], [xf, y1, z0]], true);
     pl([[x0, y0, zf], [x1, y0, zf], [x1, y1, zf], [x0, y1, zf]], true);
@@ -716,14 +785,16 @@
     pl(pts);
     if (o.extra) for (i = 0; i < o.extra.length; i++) pl(o.extra[i]);
   }
-  function linesPath(o) { for (var i = 0; i < o.lines.length; i++) pl(o.lines[i], o.closed); }
+  function linesPath(o) { for (var i = 0, l = pen && o.alone || o.lines; i < l.length; i++) if (!pen || !l[i].twice) pl(l[i], o.closed); } // alone (for the pen): without the piece that lies in the same place twice
   function outline(o) { // the whole drawing of an item, for the glow pass
     if (o.t === "part") { if (o.path) o.path(o); }
     else if (o.t === "box") { boxFaces(o.b); boxExtras(o); }
     else if (o.t === "cyl") { cylFaces(o); cylExtras(o); }
     else linesPath(o);
   }
+  var DASHED = [4, 5], WHOLE = [];
   function stroke(a, faint, dashed) {
+    if (pen) { pen.setLineDash(dashed ? DASHED : WHOLE); pen.line(200, a * (faint ? 0.55 : 1) * LKA); return; }
     ctx.strokeStyle = "rgba(" + INKC + "," + Math.min(1, Math.max(0, a * (faint ? 0.55 : 1) * LKA)).toFixed(3) + ")";
     ctx.setLineDash(dashed ? [4, 5] : []);
     ctx.stroke();
@@ -747,7 +818,7 @@
     if (o.t === "lines") { ctx.beginPath(); linesPath(o); stroke(a, o.faint, o.dash); return; }
     if (o.t === "part") { if (o.path) { ctx.beginPath(); o.path(o); stroke(a, o.faint, false); } if (o.dots) o.dots(o, a); return; }
     if (o.f) { // the GPU server's parts keep their own tones, also when the servers are the visitor's
-      litBox(o.b, o.f[0], o.f[1], o.f[2], a * 1.1 * (o.die == null ? 1 : DIE[o.die]) * (1 - 0.42 * OUT));
+      litBox(o.b, o.f[0], o.f[1], o.f[2], a * 1.1 * BK * (o.die == null ? 1 : DIE[o.die]) * (1 - 0.42 * OUT));
       ctx.beginPath(); boxFaces(o.b); stroke(a, false, false); return;
     }
     ctx.beginPath();
@@ -814,6 +885,7 @@
       stroke(st.b * 0.55 * st.plateA, false, true);
     }
     if (!Ly.items.length) return;
+    if (pen) { keptLayer(CK + "/" + i + (st.items === enPad ? "p" : ""), st, st.items || Ly.items, sceneA); return; }
     var list = sortedItems(st.items || Ly.items);
     // glow pass under the lines
     if (st.glow > 0.01) {
@@ -831,6 +903,48 @@
     ctx.globalAlpha = 1; ctx.setLineDash([]);
   }
 
+  // the same layer with the pen: each part is written down once and kept (pen.item); what moves, blinks or changes is written again.
+  // What is asked of each part in every picture is put side by side once (partOf): on phones looking it up again and again was the dearest thing here.
+  var KINDS = { x: 1, ghost: 2, fine: 3, lod: 4, inner: 5, roof: 6 }, SHOW = [1, 1, 1, 1, 1, 1, 1], IS = [];
+  function partOf(o, j) {
+    var wall = o.t === "wall", fixed = !!(o.flat || o.key != null || o.front), c = wall || fixed ? null : o._c || (o._c = itemCenter(o));
+    return { k: o.flat ? -100 + j * 0.01 : o.key != null ? o.key : o.front || 0, j: j, o: o, wall: wall, fixed: fixed, x: c ? c[0] : 0, z: c ? c[1] : 0, y: c ? (o.bias || 0) + c[2] * 0.3 + j * 1e-4 : 0,
+      kind: o.on === "x" ? 1 : KINDS[o.vis] || 0, a: o.a || 0.9, glow: !!o.glow, main: !!o.main, die: o.die == null ? -1 : o.die, live: o.t === "part" && !o.fan || o.t === "cyl" || !!o.dash || !!o.f, side: o.side || "", as: "" };
+  }
+  function keptLayer(id, st, items, sceneA) {
+    if (!items.order) { items.order = items.map(partOf); items.order.main = items.some(function (o) { return o.main; }); }
+    var list = items.order, n = list.length, i, j, e, w, v, parts, yaw = Math.atan2(cam.sF, cam.cF), moved = list.shut !== SHUT || list.side !== cam.sF > 0 || Math.abs(list.yaw - yaw) > (yaw === list.was ? 0 : 0.02) || list.yaw == null, same = !moved, place = CK ? 1 : 0;
+    list.was = yaw;
+    if (moved) { // the drawing order of sortedItems(); looked at again for every degree of the turn, and when it stops
+      list.yaw = yaw; list.side = cam.sF > 0; list.shut = SHUT; same = true;
+      for (i = 0; i < n; i++) {
+        e = list[i];
+        if (e.wall) { w = wallItem(e.side); v = w.o.b.join() + w.o.faint + w.o.sx; if (e.as !== v) { e.as = v; e.o = w.o; same = false; } e.k = w.key; }
+        else if (!e.fixed) e.k = e.x * cam.sF + e.z * cam.cF + e.y;
+        for (j = i; j > 0 && (list[j - 1].k > e.k || list[j - 1].k === e.k && list[j - 1].j > e.j); j--) list[j] = list[j - 1];
+        if (j !== i) { list[j] = e; same = false; }
+      }
+    }
+    for (i = 1; i < 7; i++) SHOW[i] = i === 1 && st.x == null ? 1 : visOf(IS[i], st);
+    pen.layer(id, st.b, CK > 1 ? CLK[CK] : NOW);
+    if (BLUR && st.glow > 0.01) {
+      parts = []; for (i = 0; i < n; i++) if (list[i].glow && SHOW[list[i].kind] > 0.5) parts.push(list[i].o);
+      pen.glow(4, sceneA * st.glow * GLK, 2.5 * PHONE_LW * dpr, parts, outline);
+    }
+    ctx.lineWidth = 1;
+    // nothing about the layer has changed but the camera: only its moving parts are looked at
+    var look = LIT * 7 + OUT * 131, faint = false; if (!list.kinds) { list.kinds = []; list.forEach(function (e) { list.kinds[e.kind] = true; }); }
+    for (i = 0; i < 7; i++) if (list.kinds[i] && SHOW[i] >= 0.01 && sceneA * SHOW[i] < PHONE_LW) faint = true; // (their light is written into the parts themselves)
+    var only = pen.still(same, faint, [look, list.main ? WK : 0, sceneA, SHOW[1], SHOW[2], SHOW[3], SHOW[4], SHOW[5], SHOW[6], place, items]); // (items: the ground is drawn with or without its energy)
+    for (i = 0; i < n; i++) {
+      e = list[i]; if (only && !e.live) continue;
+      v = SHOW[e.kind]; if (v < 0.01) continue;
+      pen.item(e.o, place, sceneA * v, e.a, look + (e.main ? WK * 1777 : 0) + (e.die < 0 ? 0 : DIE[e.die] * 20011), drawItem, only);
+    }
+    pen.layerEnd(); ctx.globalAlpha = 1; ctx.setLineDash(WHOLE);
+  }
+  IS = [null, { on: "x" }, { vis: "ghost" }, { vis: "fine" }, { vis: "lod" }, { vis: "inner" }, { vis: "roof" }];
+
   /* ---------- labels (screen space): the map's, then the plan's (they fade as the camera tilts) ---------- */
   var labels = [
     { lv: 0, x: 880, y: 372, t: "Gas pipeline", m: 1 }, { lv: 0, x: 600, y: 760, t: "River", m: 1 },
@@ -843,8 +957,17 @@
     { lv: 1, x: 514, y: 732, t: "Parking" }, { lv: 1, x: 800, y: 688, t: "Fiber", m: 1 }, { lv: 1, x: 486, y: 830, t: "Access road" }
   ];
   labels[5].y = yAt(pipe1, 120) - 42;
+  var named = true; // phones: something is written on the canvas
   function drawLabels(t0, a0, a1) {
-    if (a0 < 0.01 && a1 < 0.01) return;
+    var none = a0 < 0.01 && a1 < 0.01;
+    if (pen) { // the map's names are type: they stay on the canvas, which lies over the pen's
+      if (named === none) { named = !none; canvas.style.visibility = none ? "hidden" : ""; }
+      if (none) { if (lastP > 0.45 && canvas.width > 1) canvas.width = canvas.height = 1; }
+      else if (canvas.width !== CW || canvas.height !== CH) { canvas.width = CW; canvas.height = CH; }
+      else { ctx2.setTransform(1, 0, 0, 1, 0, 0); ctx2.clearRect(0, 0, CW, CH); }
+    }
+    if (none) return;
+    ctx = ctx2;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     var fs = phone ? 15 : 16, used = [], lh = fs + 6;
     ctx.font = "500 " + fs + "px Jost, Futura, Arial, sans-serif";
@@ -871,7 +994,7 @@
       ctx.lineWidth = phone ? 10 : 6; ctx.strokeStyle = "rgba(" + BGC + "," + (0.85 * la).toFixed(3) + ")"; ctx.strokeText(lb.t, x, y);
       ctx.fillStyle = "rgba(" + INKC + "," + la.toFixed(3) + ")"; ctx.fillText(lb.t, x, y);
     });
-    ctx.lineWidth = 1;
+    ctx.lineWidth = 1; if (pen) ctx = pen;
   }
 
   /* ---------- the scroll timeline ---------- */
@@ -1123,13 +1246,14 @@
     ctx.globalAlpha = 1;
   }
   function render(force) {
+    if (pen && !pen.on) return; // phones: not ready yet (getReady)
     var still = reduce.matches, p = still ? T.end : warp(shownP()), k, i;
     if (!running && moveT < 1) { moveT = 1; sides(); blend(); }
     if (!running && opT < 1) { opT = 1; openBlend(); }
     if (opened >= 0 && p < T.tag0) openLayer(-1); // scrolled away: the tapped layer closes
     lastP = p;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.clearRect(0, 0, CW, CH);
     ctx.lineCap = "round"; ctx.lineJoin = "round";
 
     // the dive (the map preview's nesting math, depth 0 -> 1 only)
@@ -1148,7 +1272,7 @@
       ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = "destination-out";
       var pd = EX + PD, eg = ctx.createLinearGradient(0, 0, 0, (pd + 60) * dpr);
       eg.addColorStop(0, "rgba(0,0,0," + a0 + ")"); eg.addColorStop(pd / (pd + 60), "rgba(0,0,0," + a0 + ")"); eg.addColorStop(1, "rgba(0,0,0,0)");
-      ctx.fillStyle = eg; ctx.fillRect(0, 0, canvas.width, (pd + 60) * dpr); ctx.restore();
+      ctx.fillStyle = eg; ctx.fillRect(0, 0, CW, (pd + 60) * dpr); ctx.restore();
     }
 
     // phases
@@ -1203,12 +1327,12 @@
     };
 
     // the scene, bottom layer first, each gap drawn just before the layer above it
-    var lined = false, tagY = null, posts = (1 - fin) * (1 - 0.7 * back), main = ctx;
+    var lined = false, tagY = null, posts = (1 - fin) * (1 - 0.7 * back);
     for (k = 0; k < 6; k++) {
       if (k === 1 && ea < 0.001 || arrs[k] < 0.003 || k === 2 && a1 * (0.001 + lift) <= 0) continue;
       if (!lined && Y[k] > YL) { tagY = drawSplit(YL, lineW, a1); lined = true; }
-      var gone = op.clear[k], g0 = Math.max(0, Math.floor((cam.oy - (Y[k] + 0.4) * u - half) * dpr)), g1 = Math.min(canvas.height, Math.ceil((cam.oy - (k ? Y[k - 1] : 0) * u + half + 12) * dpr));
-      if (gone > 0.001 && g1 > g0) ctx = clearSheet(g0, g1); // above the tapped layer: drawn apart, laid over nearly clear
+      var gone = op.clear[k], g0 = Math.max(0, Math.floor((cam.oy - (Y[k] + 0.4) * u - half) * dpr)), g1 = Math.min(CH, Math.ceil((cam.oy - (k ? Y[k - 1] : 0) * u + half + 12) * dpr));
+      var apart = gone > 0.001 && g1 > g0; if (apart) { if (pen) pen.apart(); else ctx = clearSheet(g0, g1); } // above the tapped layer: drawn apart, laid over nearly clear
       if (k > 1) {
         var lo = k === 2 ? Y[1] * (ea > 0.001 ? 1 : 0) : Y[k - 1], gate = k === 2 ? e2 : arrs[k];
         drawGap(k - 2, e2, lo, Y[k], a1 * (1 - 0.6 * op.v), gate, posts, climb[k]);
@@ -1235,7 +1359,8 @@
         var t = lookOf(0); t.e = 0; t.plateA = 0; t.fill = lift;
         setLayer(2, 0, 0); drawLayer(2, t, sa);
       }
-      if (ctx !== main) { ctx = main; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = lerp(1, CLEAR, gone); ctx.drawImage(gctx.canvas, 0, g0, canvas.width, g1 - g0, 0, g0, canvas.width, g1 - g0); ctx.globalAlpha = 1; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+      if (apart && pen) pen.together(lerp(1, CLEAR, gone));
+      else if (apart) { ctx = ctx2; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = lerp(1, CLEAR, gone); ctx.drawImage(gctx.canvas, 0, g0, CW, g1 - g0, 0, g0, CW, g1 - g0); ctx.globalAlpha = 1; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
     }
     if (!lined) tagY = drawSplit(YL, lineW, a1);
     LIT = OUT = WK = 0;
@@ -1250,17 +1375,17 @@
       var ke = wide ? smooth((p - 0.605) / 0.03) : p > 0.6 ? 1 : 0, open0 = 1 - smooth((p - 0.3) / 0.2), e0 = wide ? lerp(EX + PD, 0, ke) : ke ? edge : EX, e9 = e0 + (wide ? lerp(Hs * 0.1, 30, ke) : ke ? 22 : Math.max(1, 0.14 * Ho * open0)), ew;
       ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = "destination-out";
       ew = ctx.createLinearGradient(0, 0, 0, e9 * dpr); ew.addColorStop(0, "#000"); ew.addColorStop(c01(e0 / e9), "#000"); ew.addColorStop(1, "rgba(0,0,0,0)");
-      ctx.fillStyle = ew; ctx.fillRect(0, 0, canvas.width, e9 * dpr);
+      ctx.fillStyle = ew; ctx.fillRect(0, 0, CW, e9 * dpr);
       if (!wide && open0 > 0.002) { // the map's soft bottom edge opens as the plan tilts
         var bh = 0.08 * Ho * open0; ew = ctx.createLinearGradient(0, (H - bh) * dpr, 0, H * dpr); ew.addColorStop(0, "rgba(0,0,0,0)"); ew.addColorStop(1, "#000");
-        ctx.fillStyle = ew; ctx.fillRect(0, (H - bh) * dpr, canvas.width, bh * dpr + 1);
+        ctx.fillStyle = ew; ctx.fillRect(0, (H - bh) * dpr, CW, bh * dpr + 1);
       }
       ctx.restore();
     }
     drawLabels(t0, a0, a1 * (1 - smooth(tilt * 4)) * sstep(0.84, 0.97, f));
     drawNames(p, Y, u, yaw, gl, fin, ea, wide, a1, back, shut);
-    var tg = smooth((p - T.tag0) / (T.tag1 - T.tag0)); split.style.opacity = (tg * arm() * (1 - smooth(op.v / 0.25))).toFixed(3);
-    if (tg > 0 && tagY != null) { split.style.left = EC.x1.toFixed(1) + "px"; split.style.top = tagY.toFixed(1) + "px"; } // the two words end where the line ends
+    var tg = smooth((p - T.tag0) / (T.tag1 - T.tag0)); put(split, "opacity", (tg * arm() * (1 - smooth(op.v / 0.25))).toFixed(3));
+    if (tg > 0 && tagY != null) { put(split, "left", EC.x1.toFixed(1) + "px"); put(split, "top", tagY.toFixed(1) + "px"); } // the two words end where the line ends
     names.classList.toggle("tap", p >= T.end - 0.012);
 
     // the black hole overlaps the back of the servers, as on the live page: 0.42 of its size below where its lower line would rest on their back corner
@@ -1279,8 +1404,10 @@
       if (slides[k]._v === v) continue;
       slides[k]._v = v; slides[k].style.setProperty("--in", v.toFixed(3)); slides[k].style.visibility = v > 0 || slides[k] === lastS ? "visible" : "hidden";
     }
+    if (pen && !pen.flush()) { penTries = 9; choosePen(); render(false); } // no graphics chip after all: the canvas, as before
   }
   // A thin line from each floor's edge to its name, then the name. Both draw in with the scroll once the floor has landed.
+  function put(el, what, v) { var k = "_" + what; if (el[k] !== v) { el[k] = v; el.style[what] = v; } }
   function drawNames(p, Y, u, yaw, gl, fin, ea, wide, sceneA, back, shut) {
     var x0 = cam.ox + sideOf(yaw) * cam.s + 3, nx = wide ? cam.ox + hw(yaw) * cam.s + EC.lead : EC.nx, up = now.up * shut, k; // up: the longest name moves up a little where floors are close
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.setLineDash([]); ctx.lineWidth = 1;
@@ -1289,16 +1416,16 @@
       var a = lerp(lerp(0.7, 1, lerp(k > 1 ? Math.max(gl[k], back * 0.8) : 0, now.lit[k], fin)), 0.6, Math.max(op.dim[k], op.clear[k]));
       if (opened === k) a = lerp(a, 1, op.v);
       a *= k === 1 ? ea : 1;
-      li.style.opacity = (smooth((t - 0.35) / 0.65) * a).toFixed(3);
+      put(li, "opacity", (smooth((t - 0.35) / 0.65) * a).toFixed(3));
       if (t <= 0 || a <= 0) continue;
-      li.style.transform = "translate(" + nx.toFixed(1) + "px," + (y - (k === 5 ? up : 0)).toFixed(1) + "px) translateY(-50%)";
+      put(li, "transform", "translate(" + nx.toFixed(1) + "px," + (y - (k === 5 ? up : 0)).toFixed(1) + "px) translateY(-50%)");
       ctx.globalAlpha = sceneA * a; ctx.strokeStyle = "rgba(" + INKC + ",.7)";
       ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(lerp(x0, nx - (phone ? 3 : 7), smooth(t / 0.6)), y); ctx.stroke();
     }
     ctx.globalAlpha = 1;
     if (p >= T.end - 0.012 && moveT >= 1) touchZones(function (k) { return cam.oy - Y[k] * u - (k === 5 ? up : 0); });
-    names.style.setProperty("--e", ea.toFixed(3)); // the ground's name: "Land + energy", or "Land" once the energy has its own floor
-    if (hint) { hint.style.opacity = smooth((p - T.lit1) / (T.end - T.lit1)).toFixed(3); hint.style.transform = "translate(" + nx.toFixed(1) + "px," + (cam.oy + (EC.nh[0] || 36) / 2 + (phone ? 7 : 12)).toFixed(1) + "px)"; }
+    if (names._e !== ea.toFixed(3)) names.style.setProperty("--e", names._e = ea.toFixed(3)); // the ground's name: "Land + energy", or "Land" once the energy has its own floor
+    if (hint) { put(hint, "opacity", smooth((p - T.lit1) / (T.end - T.lit1)).toFixed(3)); if (p > T.lit1) put(hint, "transform", "translate(" + nx.toFixed(1) + "px," + (cam.oy + (EC.nh[0] || 36) / 2 + (phone ? 7 : 12)).toFixed(1) + "px)"); }
   }
   // What a finger reaches around each name: 44 px; where names stand closer, two of them meet in the middle of the space between their letters.
   var zoned = "";
@@ -1395,6 +1522,339 @@
   function wkCross() { return WKS[3] < 1 ? WKS[3] : c01((CROSS % 8 - 3) / 3); }
 
   /* =====================================================================
+     THE PEN (phones). On a phone the scene is not drawn with the browser's canvas. The same calls (path, stroke, fill, dash, soft light) are only written down
+     here, and the finished picture goes to the graphics chip in a handful of draws. Every line keeps its place, width and brightness, so the story's own code
+     does not know the difference. Computers, tablets, the layout without motion and phones without a graphics chip use the canvas itself, as before.
+     One piece of a line, or one four-cornered face = 16 numbers: the point before, its start, its end, the point after (x, y, z each) | tone and light, half its
+     width, its length so far (or its blur), its dash (or what else it is: FACE, FLAT, HAZE, BALL, SPOT, FAN, EDGE). On the flat picture a point is x, 0, y; the parts of a
+     layer (pen.item) are kept in the layer's own units, as long as they look the same, and the graphics chip works out where they stand as the camera moves.
+     ===================================================================== */
+  var pen = null, penTries = 0, BK = 1; // pen: the pen while it is in use (ctx is then the pen); BK: the brightness of the layer being drawn
+  // what a piece is: a face with smooth edges; a blurred line; a blurred dot; a face without smooth edges (its outline covers them); a small square facing the reader;
+  // a side of a turning blade; the lower edge of a box, or a post (its length so far = how high it is: seen from above it fades into the edge over it)
+  var FACE = -1, HAZE = -2, BALL = -3, FLAT = -4, SPOT = -5, FAN = -6, EDGE = -7;
+  var PENV = "precision highp float;attribute vec2 c;attribute vec3 p,a,b,n;attribute vec4 l;uniform vec4 X,Y,Z;uniform vec3 R;uniform vec2 K;varying vec4 v,w;varying vec3 k;" +
+    "vec2 at(vec3 q){return vec2(X.x+dot(X.yzw,q),Y.x+dot(Y.yzw,q))*R.z;}" +
+    "vec2 un(vec2 d){float l=length(d);return l<1e-3?vec2(0.):d/l;}" +
+    "vec2 fan(float j){j=mod(j,3.);float e=a.y+a.z*K.y+b.x+(j>1.5?.5:0.),r=j<.5?0.:a.x*(j>1.5?.7:.85);return at(p+vec3(r*cos(e),0.,r*sin(e)));}" +
+    "vec4 eg(vec2 x,vec2 y,float g){vec2 d=un(y-x);return vec4(vec2(-d.y,d.x)*g,x);}" +
+    "float ds(vec4 e,vec2 x){return dot(e.xy,e.xy)<.5?99.:dot(x-e.zw,e.xy);}" +
+    "void main(){vec4 s=Z.y>0.?vec4(Z.xy,l.x*Z.z,Z.w):l;vec2 P=at(p),A=at(a),B=at(b),N=at(n),x;float q=abs(s.x),t=floor(q*.5),h=s.y*R.z;q-=2.*t;k=vec3(t/200.,s.x<0.?q:min(1.,q*2.*K.x),0.);if(s.w==-6.){A=fan(b.y);B=fan(b.y+1.);P=N=fan(b.y+2.);if(b.y>.5&&k.y<.9&&a.x*length(X.yw)*R.z<4.)k.y*=.5;s.w=0.;}if(s.w==-7.){k.y*=min(1.,abs(Y.z*s.z)*.5/s.y);s.w=0.;}w=vec4(1.,1.,s.zw);" +
+    "if(s.w==-1.||s.w==-4.){vec2 d=B-P,f=N-A;float g=d.x*f.y-d.y*f.x<0.?-1.:1.;vec4 e0=eg(P,A,g),e1=eg(A,B,g),e2=eg(B,N,g),e3=eg(N,P,g),i,j;" +
+    "if(c.y<0.){if(c.x<.5){x=P;i=e3;j=e0;}else{x=A;i=e0;j=e1;}}else{if(c.x>.5){x=B;i=e1;j=e2;}else{x=N;i=e2;j=e3;}}" +
+    "k.z=2.;if(s.w>-2.){k.z=1.;d=i.xy+j.xy;float z=dot(i.xy,i.xy)<.5||dot(j.xy,j.xy)<.5?1.:max(dot(d,d)*.5,.3);x-=d*.75/z;}v=vec4(ds(e0,x),ds(e1,x),ds(e2,x),ds(e3,x));}" +
+    "else if(s.w==-5.){vec2 o=vec2(c.x*2.-1.,c.y)*(h+1.);x=A+o;k.z=1.;v=vec4(h+o.y,h-o.x,h-o.y,h+o.x);}" +
+    "else{vec2 d=B-A;float L=length(d),e=h+1.;vec2 u=L<1e-3?vec2(1.,0.):d/L,m=vec2(-u.y,u.x);if(s.w<-.5){k.z=s.w<-2.5?4.:3.;w.z=s.z*R.z;w.x=s.w<-2.1?0.:h;w.y=s.w<-2.25?h:w.x;e=h+3.*w.z;}" +
+    "x=A+u*(c.x*L+(c.x*2.-1.)*e)+m*(c.y*e);v=vec4(dot(x-A,u),dot(x-A,m),L,h);" +
+    "if(k.z<.5){d=un(A-P);if(dot(d,d)>.5)w.x=dot(x-A,un(d+u));d=un(N-B);if(dot(d,d)>.5){d=un(u+d);if(dot(d,d)>.5)w.y=-dot(x-B,d);}}}" +
+    "gl_Position=a.y>9e5?vec4(2.,2.,0.,1.):vec4(x.x*R.x-1.,1.-x.y*R.y,0.,1.);}";
+  var PENF = "precision highp float;uniform vec3 G,I;uniform float D;varying vec4 v,w;varying vec3 k;" +
+    "float E(float x){float y=abs(x),t=1./(1.+.47047*y);y=1.-t*(.3480242+t*(-.0958798+t*.7478556))*exp(-y*y);return x<0.?-y:y;}" +
+    "void main(){float g=1.;if(k.z<.5){if(w.x<-.01&&v.x<0.||w.y<=0.&&v.x>v.z)discard;float o=max(max(-v.x,v.x-v.z),0.);" +
+    "if(w.w>0.){float n=floor(w.w/64.)*D,T=n+mod(w.w,64.)*D,t=mod(w.z+clamp(v.x,0.,v.z),T);o=max(o,t<n?0.:min(t-n,T-t));}" +
+    "g=clamp(max(v.w,.5)+(v.z<.01&&v.w>1.5?.62:.5)-length(vec2(o>0.?o+.3:0.,v.y)),0.,1.)*min(1.,v.w*2.);}" +
+    "else if(k.z<1.5){vec4 q=clamp(v+.5,0.,1.);g=max(0.,q.x+q.z-1.)*max(0.,q.y+q.w-1.);}" +
+    "else if(k.z>3.5){float r=v.w/w.z;g=(1.-exp(-r*r*.5))*exp(-pow(length(v.xy)/(w.z*(1.4+r*(.21*r-.0137))),2.3314+r*(.2832*r-.5801)));}" +
+    "else if(k.z>2.5){float q=1.4142*w.z;g=.25*(E((v.y+v.w)/q)-E((v.y-v.w)/q))*(E((v.x+w.x)/q)-E((v.x-v.z-w.y)/q));}" +
+    "g*=k.y;gl_FragColor=vec4((k.x>1.07?vec3(1.):mix(G,I,k.x))*g,g);}";
+  // whole surfaces: a soft edge (J.x 0: straight, 1: round, with up to 8 stops), a sheet laid over (2: as light in the ink's tone, 3: as it is), one pass of a blur (4)
+  var SHV = "precision highp float;attribute vec2 c;uniform vec4 Q;uniform vec2 R;varying vec2 x;void main(){x=vec2(mix(Q.x,Q.z,c.x),mix(Q.y,Q.w,c.y*.5+.5));gl_Position=vec4(x.x*R.x-1.,1.-x.y*R.y,0.,1.);}";
+  var SHF = "precision highp float;uniform sampler2D S;uniform vec2 R;uniform vec4 J,L;uniform vec3 G;uniform float O[8],A[8];varying vec2 x;" +
+    "void main(){vec2 u=vec2(x.x*R.x*.5,1.-x.y*R.y*.5);if(J.x<1.5){float t=J.x<.5?(x.y-L.y)/L.z:length(x-L.xy)/L.z,a=A[0];for(int i=1;i<8;i++)a=mix(a,A[i],clamp((t-O[i-1])/max(O[i]-O[i-1],1e-5),0.,1.));gl_FragColor=vec4(G*a,a);}" +
+    "else if(J.x<2.5)gl_FragColor=vec4(G,1.)*texture2D(S,u).a*J.y;else if(J.x<3.5)gl_FragColor=texture2D(S,u)*J.y;" +
+    "else{float s=0.,z=0.,q;for(int i=-7;i<8;i++){q=float(i);q=exp(-q*q/(2.*J.y*J.y));s+=q;z+=q*texture2D(S,u+L.xy*float(i)).a;}gl_FragColor=vec4(z/s);}}";
+  function makePen() {
+    var M = 1, E = 0, F = 0, PX = new Float32Array(12288), np = 0, SS = [], CL = [], KS = [], HS = [], ns = 0, disc = null;
+    var D = new Float32Array(16 * 12288), n = 0, top = [], cur = top, over = [], saved = [], inks = {}, inksOf = null, IDENT = [0, 1, 0, 0, 0, 0, 0, 1];
+    var T = new Float32Array(0), el = null, g = null, P = null, SH = null, buf = null, quad = null, made = false, sheets = [], full = [], tmp = [], used = null;
+    var deep = false, ax, bx, bz, by, ay, cy, bw, how = 0; // deep: writing in the layer's own units; then where one of its points stands on the picture (proj); how: which sides are seen, the tone and the density
+    var q = { on: false, globalAlpha: 1, lineWidth: 1, strokeStyle: "#000", fillStyle: "#000", filter: "none", shadowBlur: 0, shadowColor: "transparent", lineDashOffset: 0, globalCompositeOperation: "source-over", dash: null };
+    var KEEP = ["globalAlpha", "lineWidth", "strokeStyle", "fillStyle", "filter", "shadowBlur", "shadowColor", "lineDashOffset", "globalCompositeOperation", "dash"];
+    q.save = function () { var o = { M: M, E: E, F: F }; KEEP.forEach(function (k) { o[k] = q[k]; }); saved.push(o); };
+    q.restore = function () { var o = saved.pop(); M = o.M; E = o.E; F = o.F; KEEP.forEach(function (k) { q[k] = o[k]; }); };
+    q.setTransform = function (a, b, c, d, e, f) { M = a; E = e; F = f; };
+    q.setLineDash = function (d) { q.dash = d.length ? d : null; };
+    // ---- the path ----
+    q.beginPath = function () { np = ns = 0; disc = fan = null; };
+    function start(kind) { SS[ns] = np; CL[ns] = 0; HS[ns] = 0; KS[ns++] = kind; }
+    function add(x, y, z) { var i = 3 * np++; if (i + 3 > PX.length) { var o = PX; PX = new Float32Array(2 * o.length); PX.set(o); } PX[i] = x; PX[i + 1] = y; PX[i + 2] = z; }
+    function on(x, y, z) { var i = 3 * np - 3, u = x - PX[i], v = y - PX[i + 1], w = z - PX[i + 2]; if (u * u + v * v + w * w > (deep ? 1e-10 : 1e-4)) add(x, y, z); }
+    q.moveTo = function (x, y) { start(0); add(x * M + E, 0, y * M + F); };
+    q.lineTo = function (x, y) { on(x * M + E, 0, y * M + F); };
+    q.closePath = function () { if (ns) CL[ns - 1] = 1; };
+    q.arc = function (x, y, r) { disc = [x * M + E, y * M + F, r * M]; }; // always a whole circle here
+    // ---- the site in 3D: pj() for many points at once ----
+    function proj() {
+      var k = LT.k, s = cam.s * M, u = LT.ax - k * LT.px, w = LT.az - k * LT.pz;
+      ax = E + M * cam.ox + s * (u * cam.cF - w * cam.sF); bx = s * k * cam.cF; bz = -s * k * cam.sF;
+      ay = F + M * cam.oy - s * cam.cp * (LT.Y - cam.mid) + s * cam.sp * (u * cam.sF + w * cam.cF); by = -s * k * cam.cp; cy = s * cam.sp * k * cam.sF; bw = s * cam.sp * k * cam.cF;
+    }
+    function put(x, y, z, first) { if (!deep) { var u = ax + bx * x + bz * z; z = ay + cy * x + by * y + bw * z; x = u; y = 0; } if (first) add(x, y, z); else on(x, y, z); }
+    q.pl = function (pts, close) {
+      if (!deep) proj(); start(close ? 0 : 2); HS[ns - 1] = pts.low || 0; // (low: how far under the line it belongs to)
+      for (var i = 0; i < pts.length; i++) put(pts[i][0], pts[i][1], pts[i][2], !i);
+      if (close) CL[ns - 1] = 1;
+    };
+    var fan = null;
+    q.blades = function () { fan = arguments; }; // the four blades of a fan on a flat top: x, y, z, radius, where they start, how fast they turn. The graphics chip turns them
+    function blades(code, h) {
+      for (var i = 0, j, k; i < 4; i++) for (j = 0; j < 3; j++) { room(1); k = 16 * n++; D[k] = fan[0]; D[k + 1] = fan[1]; D[k + 2] = fan[2]; D[k + 3] = fan[3]; D[k + 4] = fan[4]; D[k + 5] = fan[5]; D[k + 6] = i * 1.5708; D[k + 7] = j; D[k + 8] = D[k + 9] = D[k + 10] = D[k + 11] = 0; D[k + 12] = code; D[k + 13] = h; D[k + 14] = 0; D[k + 15] = FAN; }
+    }
+    // the three faces of a box that show: filled as faces, drawn as the top and the edges below it (so no edge is drawn twice)
+    q.box = function (x0, x1, y0, y1, z0, z1) {
+      if (!deep) proj(); var xf = cam.sF > 0 ? x1 : x0, xo = cam.sF > 0 ? x0 : x1, zf = cam.cF > 0 ? z1 : z0, zo = cam.cF > 0 ? z0 : z1;
+      start(1); put(xf, y0, zo, 1); put(xf, y0, zf); put(xf, y1, zf); put(xf, y1, zo);
+      start(1); put(xo, y0, zf, 1); put(xf, y0, zf); put(xf, y1, zf); put(xo, y1, zf);
+      start(1); put(xo, y1, zo, 1); put(xf, y1, zo); put(xf, y1, zf); put(xo, y1, zf);
+      start(2); CL[ns - 1] = 1; put(xo, y1, zo, 1); put(xf, y1, zo); put(xf, y1, zf); put(xo, y1, zf);
+      start(2); HS[ns - 1] = y1 - y0; put(xf, y1, zo, 1); put(xf, y0, zo); put(xf, y0, zf); put(xo, y0, zf); put(xo, y1, zf);
+      start(2); HS[ns - 1] = y1 - y0; put(xf, y1, zf, 1); put(xf, y0, zf);
+    };
+    // ---- writing pieces down ----
+    function open() { var c = cur[cur.length - 1]; if (!c || c.k || c.b !== n) cur.push(c = { k: 0, a: n, b: n, U: IDENT, K: 1 }); return c; }
+    function room(m) { if (16 * (n + m) > D.length) { var o = D; D = new Float32Array(Math.max(2 * o.length, 16 * (n + m))); D.set(o); } }
+    function piece(p, a, b, c, code, h, s, kind) { // p, a, b, c: which points of the path
+      room(1); var i = 16 * n++; p *= 3; a *= 3; b *= 3; c *= 3;
+      D[i] = PX[p]; D[i + 1] = PX[p + 1]; D[i + 2] = PX[p + 2]; D[i + 3] = PX[a]; D[i + 4] = PX[a + 1]; D[i + 5] = PX[a + 2]; D[i + 6] = PX[b]; D[i + 7] = PX[b + 1]; D[i + 8] = PX[b + 2]; D[i + 9] = PX[c]; D[i + 10] = PX[c + 1]; D[i + 11] = PX[c + 2];
+      D[i + 12] = code; D[i + 13] = h; D[i + 14] = s; D[i + 15] = kind;
+    }
+    function spot(x, y, z, code, h, s, kind) { room(1); var i = 16 * n++, j; for (j = 0; j < 12; j += 3) { D[i + j] = x; D[i + j + 1] = y; D[i + j + 2] = z; } D[i + 12] = code; D[i + 13] = h; D[i + 14] = s; D[i + 15] = kind; }
+    function same(i, j) { i *= 3; j *= 3; var u = PX[i] - PX[j], v = PX[i + 1] - PX[j + 1], w = PX[i + 2] - PX[j + 2]; return u * u + v * v + w * w < (deep ? 1e-10 : 1e-4); }
+    function segs(code, h, blur) {
+      var d = q.dash, kind = blur ? ns > 1 || CL[0] ? HAZE - 0.2 : HAZE : dashes(), arms = blur && ns > 1, z = h + 2 + 3 * (blur || 0), k, j, s, u, v;
+      for (k = 0; k < ns; k++) {
+        if (KS[k] === 1) continue;
+        var i0 = SS[k], m = (k + 1 < ns ? SS[k + 1] : np) - i0, shut = CL[k]; if (m < 2) continue;
+        if (m > 2 && same(i0, i0 + m - 1)) { shut = 1; m--; } if (m === 2) shut = 0;
+        var low = HS[k] && !blur && !kind, look = low && !deep ? -(2 * Math.floor(-code / 2) + (-code % 2) * Math.min(1, Math.abs(by * HS[k]) / (2 * h))) : code; // (code is written as minus the look here)
+        for (j = 0, s = kind > 0 ? q.lineDashOffset * M : low ? HS[k] : blur || 0; j < (shut ? m : m - 1); j++) {
+          var ia = i0 + j, ib = j + 1 < m ? ia + 1 : i0, a = 3 * ia, b = 3 * ib;
+          if (deep || !(PX[a + 2] < -z && PX[b + 2] < -z || PX[a + 2] > CH + z && PX[b + 2] > CH + z || PX[a] < -z && PX[b] < -z || PX[a] > CW + z && PX[b] > CW + z))
+            piece(j ? ia - 1 : shut ? i0 + m - 1 : ia, ia, ib, j + 2 < m ? ia + 2 : shut ? i0 + (j + 2) % m : ib, look, h, s, low && deep ? EDGE : arms && m === 2 ? HAZE - 0.3 : kind);
+          if (kind > 0) { u = PX[b] - PX[a]; v = PX[b + 2] - PX[a + 2]; if (deep) { d = PX[b + 1] - PX[a + 1]; a = bx * u + bz * v; v = cy * u + by * d + bw * v; u = a; } s += Math.sqrt(u * u + v * v); }
+        }
+      }
+    }
+    // a colour as [how far from the page's tone to the ink's, light, its numbers]
+    function ink(s) {
+      if (inksOf !== light) { inks = {}; inksOf = light; }
+      var o = inks[s]; if (o) return o;
+      var v = s === "transparent" ? [0, 0, 0, 0] : s.charAt(0) === "#" ? (s.length < 5 ? [1, 2, 3].map(function (i) { return parseInt(s.charAt(i), 16) * 17; }) : [1, 3, 5].map(function (i) { return parseInt(s.substr(i, 2), 16); })) : s.slice(s.indexOf("(") + 1).split(",").map(parseFloat);
+      return (inks[s] = [Math.round(Math.max(0, light ? (255 - v[0]) / 244 : (v[0] - 5) / 231) * 200), v.length > 3 ? v[3] : 1, v]);
+    }
+    function code(t, a) { return -(2 * t + Math.min(1, a)); }
+    function blurred() { return q.filter === "none" ? 0 : parseFloat(q.filter.slice(5)); }
+    // soft light of a whole drawing: drawn on a small sheet, blurred there, laid under what comes next
+    function hazy(blur, t, a, draw) { var c = { k: 1, list: [], s: blur, t: t, a: a }; cur.push(c); over.push(cur); cur = c.list; draw(); cur = over.pop(); }
+    function write(draw) { var r = open(); draw(); r.b = n; }
+    function ring(code, h, blur) { // the outline of a circle
+      var m = Math.max(12, Math.min(64, Math.ceil(disc[2] * 1.5))), i, was = [np, ns]; ns = 0; start(2); SS[0] = np; CL[0] = 1;
+      for (i = 0; i < m; i++) add(disc[0] + disc[2] * Math.cos(i / m * 6.283185), 0, disc[1] + disc[2] * Math.sin(i / m * 6.283185)); segs(code, h, blur); np = was[0]; ns = was[1];
+    }
+    q.stroke = function (path, upto) { var c = ink(q.strokeStyle); q.line(c[0], c[1], path, upto); };
+    function dashes() { return q.dash ? 64 * Math.round(q.dash[0] * M / dpr) + Math.round(q.dash[1] * M / dpr) : 0; }
+    q.line = function (t, a, path, upto) { // finer lines on phones, that much stronger: see finer()
+      var blur = blurred(), ga = blur ? q.globalAlpha : Math.min(1, q.globalAlpha / PHONE_LW), h = q.lineWidth * PHONE_LW * M / 2, al, sh;
+      if (deep) { al = ga < 1 ? code(t, c01(a * BK) * ga) : 2 * t + a / 2; if (fan) blades(al, h); else segs(al, h, 0); return; }
+      al = c01(a) * ga; if (al < 0.002) return;
+      var fixed = path && { k: 3, p: path, c: code(t, al), h: h, U: [E, M, 0, 0, F, 0, 0, M], d: dashes(), upto: upto || 1e9 };
+      if (q.shadowBlur && path) { sh = ink(q.shadowColor); if (sh[1] > 0.002) hazy(q.shadowBlur / 2, sh[0], al * sh[1], function () { cur.push({ k: 3, p: path, c: code(200, 1), h: h, U: fixed.U, d: 0, upto: fixed.upto }); }); }
+      if (path) { cur.push(fixed); return; }
+      if (q.shadowBlur) { sh = ink(q.shadowColor); if (sh[1] > 0.002) hazy(q.shadowBlur / 2, sh[0], al * sh[1], function () { write(function () { if (disc) ring(code(200, 1), h, 0); else segs(code(200, 1), h, 0); }); }); }
+      if (blur && (np > 12 || np === 4)) hazy(blur, t, al, function () { write(function () { segs(code(200, 1), h, 0); }); });
+      else write(function () { if (disc) ring(code(t, al), h, blur); else segs(code(t, al), h, blur); });
+    };
+    q.fill = function () {
+      var c = ink(q.fillStyle), al = c[1] * q.globalAlpha, blur = blurred(); if (al < 0.002) return;
+      if (deep) { faces(code(c[0], al)); return; }
+      if (disc && q.shadowBlur) { var sh = ink(q.shadowColor); hazy(q.shadowBlur / 2, sh[0], al * sh[1], function () { write(function () { spot(disc[0], 0, disc[1], code(200, 1), disc[2], 0, 0); }); }); }
+      write(function () { if (disc) spot(disc[0], 0, disc[1], code(c[0], al), disc[2], blur, blur ? BALL : 0); else faces(code(c[0], al)); });
+    };
+    function faces(w) {
+      for (var k = 0; k < ns; k++) {
+        if (KS[k] === 2) continue; var i0 = SS[k], m = (k + 1 < ns ? SS[k + 1] : np) - i0, t; if (m > 3 && same(i0, i0 + m - 1)) m--; if (m < 3) continue;
+        if (m < 5) piece(i0, i0 + 1, i0 + 2, m > 3 ? i0 + 3 : i0 + 2, w, 0, 0, FACE);
+        else for (t = 0; t + 1 < m - 1 - t; t++) piece(i0 + t, i0 + t + 1, i0 + m - 2 - t, i0 + m - 1 - t, w, 0, 0, FLAT);
+      }
+    }
+    q.fillRect = function (x, y, w, h) {
+      var s = q.fillStyle;
+      if (s.stops) { cur.push({ k: 4, r: [x * M + E, y * M + F, (x + w) * M + E, (y + h) * M + F], g: s, m: M, e: E, f: F, a: q.globalAlpha, how: q.globalCompositeOperation }); return; }
+      q.beginPath(); q.moveTo(x, y); q.lineTo(x + w, y); q.lineTo(x + w, y + h); q.lineTo(x, y + h); q.closePath(); q.fill();
+    };
+    q.strokeRect = function (x, y, w, h) { q.beginPath(); q.moveTo(x, y); q.lineTo(x + w, y); q.lineTo(x + w, y + h); q.lineTo(x, y + h); q.closePath(); q.stroke(); };
+    function stops(o) { o.stops = []; o.addColorStop = function (at, c) { o.stops.push([at, ink(c)]); }; return o; }
+    q.createLinearGradient = function (x0, y0, x1, y1) { return stops({ y: y0, h: y1 - y0 }); }; // only up and down here
+    q.createRadialGradient = function (x, y, r0, x1, y1, r) { return stops({ x: x, y: y, r: r }); };
+    // a layer that is drawn apart and then laid over the picture nearly clear
+    q.apart = function () { var c = { k: 2, list: [], a: 1 }; cur.push(c); over.push(cur); cur = c.list; };
+    q.together = function (a) { cur = over.pop(); cur[cur.length - 1].a = a; };
+    q.clearRect = function () { n = 0; top = []; cur = top; over = []; };
+
+    // ---- a layer: its parts are written once, stay in the graphics chip in the order they are drawn, and only what looks different is sent again ----
+    var time = 0, U = null, yaw = 0, turn = 0, L = null, kept = {}; // turn: how far the camera may turn before a round tank gets its new outline (nothing once it stands still)
+    function shelf(id) { L = kept[id] || (kept[id] = { of: null, at: null, had: [], ver: [], cnt: [], now: [], n: 0, m: 0, all: 0, like: null, how: -1, K: 0, yaw: 9 }); L.m = 0; }
+    function place(c) { L.now[L.m++] = c; }
+    function shelved(K) { cur.push({ k: 0, L: L, U: U, K: K, m: L.m, t: time }); }
+    q.still = function (same, faint, like) { // true: the layer looks as in its last picture and its parts are drawn in the same order
+      var was = L.like, i; if (!was || L.how !== how || faint && L.K !== BK) same = false;
+      for (i = 0; same && i < like.length; i++) if (like[i] !== was[i]) same = false;
+      L.like = like; L.how = how; L.K = BK; if (same) L.m = L.all; return same;
+    };
+    function send(L, m) { // before the picture is drawn: the parts that changed, or all of them when their order did
+      var i, c, now = L.now, n = 0, whole = L.of !== g || L.had.length !== m, late = 0;
+      for (i = 0; i < m; i++) { c = now[i]; if (L.had[i] !== c || L.cnt[i] !== c.n) whole = true; else if (L.ver[i] !== c.v) late += c.n; n += c.n; }
+      L.n = n; if (!n) return;
+      if (L.of !== g) { L.of = g; L.at = g.createBuffer(); }
+      g.bindBuffer(g.ARRAY_BUFFER, L.at);
+      if (whole || late > n / 2) { if (16 * n > T.length) T = new Float32Array(32 * n); for (i = n = 0; i < m; i++) { c = now[i]; T.set(c.n * 16 === c.d.length ? c.d : c.d.subarray(0, 16 * c.n), n); n += 16 * c.n; L.cnt[i] = c.n; L.ver[i] = c.v; L.had[i] = c; } L.had.length = m; g.bufferData(g.ARRAY_BUFFER, T.subarray(0, n), g.DYNAMIC_DRAW); }
+      else for (i = n = 0; i < m; i++) { c = now[i]; if (L.ver[i] !== c.v) { L.ver[i] = c.v; g.bufferSubData(g.ARRAY_BUFFER, 64 * n, c.n * 16 === c.d.length ? c.d : c.d.subarray(0, 16 * c.n)); } n += c.n; }
+    }
+    // writes a part down (again): c keeps it
+    function record(c, draw) {
+      var from = n; deep = true; draw(); deep = false; var m = n - from; n = from; c = c || { v: 0, n: 0, d: new Float32Array(16 * m), how: 0, yaw: 0, ga: 0, what: 0, K: 0, bx: 0, bz: 0, bw: 0, h: 0 };
+      if (c.d.length < 16 * m) c.d = new Float32Array(16 * m); c.d.set(D.subarray(16 * from, 16 * (from + m))); c.n = m; c.v++; c.how = how; c.yaw = yaw; return c;
+    }
+    q.layer = function (id, b, now) { time = now % 62.831853; proj(); // (every fan turns a whole number of times in 62.8 seconds)
+       U = [ax, bx, 0, bz, ay, cy, by, bw]; BK = b; how = (cam.sF > 0 ? 1 : 0) + (cam.cF > 0 ? 2 : 0) + (light ? 4 : 0) + 8 * dpr; yaw = Math.atan2(cam.sF, cam.cF); q.id = id; shelf(id); turn = yaw === L.yaw ? 0 : 0.06; L.yaw = yaw; };
+    q.layerEnd = function () { L.all = L.m; shelved(BK); BK = 1; };
+    // on: 0 or 1 (the hall also stands, small, on the ground); draw(o, a): the story's own drawItem; what: what else its look hangs on
+    q.item = function (o, on, ga, a, what, draw, only) {
+      var K = o.kept || (o.kept = [null, null, null]), c = K[on];
+      if (!c || o.t === "part" && !o.fan || c.how !== how || c.ga !== ga || c.what !== what || (ga < PHONE_LW || o.f) && c.K !== BK || o.t === "cyl" && Math.abs(c.yaw - yaw) > turn || o.dash && (c.bx !== bx || c.bz !== bz || c.bw !== bw)) {
+        q.globalAlpha = ga; c = K[on] = record(c, function () { draw(o, a); }); c.ga = ga; c.what = what; c.K = BK; c.bx = bx; c.bz = bz; c.bw = bw;
+      }
+      if (!only) place(c);
+    };
+    // the soft light under a layer: the same parts, only as light
+    q.glow = function (blur, a, h, parts, trace) {
+      var was = L; hazy(blur, 200, a, function () {
+        shelf(q.id + "g"); q.setLineDash([]);
+        parts.forEach(function (o) {
+          var K = o.kept || (o.kept = [null, null, null]), c = K[2];
+          if (!c || o.t === "part" || c.how !== how || c.h !== h || o.t === "cyl" && Math.abs(c.yaw - yaw) > turn) { c = K[2] = record(c, function () { q.beginPath(); trace(o); segs(code(200, 1), h, 0); }); c.h = h; }
+          place(c);
+        });
+        shelved(1);
+      }); L = was;
+    };
+    q.spot = function (x, y, z, h, a) { spot(x, y, z, code(200, a), h, 0, SPOT); };
+
+    // ---- the graphics chip ----
+    q.wake = function () { // makes the canvas and hands the small programs over; false when there is no graphics chip for it
+      if (g) return true;
+      el = document.createElement("canvas"); el.className = "cb-fx"; el.setAttribute("aria-hidden", "true"); el.style.willChange = "transform";
+      try { g = el.getContext("webgl", { antialias: false, depth: false, stencil: false, premultipliedAlpha: true, failIfMajorPerformanceCaveat: true }); } catch (e) { g = null; }
+      q.ext = g && g.getExtension("ANGLE_instanced_arrays"); var hp = g && g.getShaderPrecisionFormat(g.FRAGMENT_SHADER, g.HIGH_FLOAT);
+      if (!q.ext || !hp || !hp.precision) { g = el = null; return false; }
+      el.addEventListener("webglcontextlost", function (e) { e.preventDefault(); if (e.target === el) penLost(); });
+      var prog = function (v, f, names, at) { var p = g.createProgram(); [[g.VERTEX_SHADER, v], [g.FRAGMENT_SHADER, f]].forEach(function (o) { var s = g.createShader(o[0]); g.shaderSource(s, o[1]); g.compileShader(s); g.attachShader(p, s); }); at.forEach(function (a, i) { g.bindAttribLocation(p, i, a); }); g.linkProgram(p); return { p: p, names: names }; };
+      P = prog(PENV, PENF, "X Y Z R K G I D", ["c", "p", "a", "b", "n", "l"]); SH = prog(SHV, SHF, "Q R S J L G O A", ["c"]);
+      quad = g.createBuffer(); g.bindBuffer(g.ARRAY_BUFFER, quad); g.bufferData(g.ARRAY_BUFFER, new Float32Array([0, -1, 1, -1, 0, 1, 1, 1]), g.STATIC_DRAW); buf = g.createBuffer();
+      return true;
+    };
+    var since = 0;
+    q.compiled = function () { // the programs are handed over and the phone has had time to prepare them (true also when there is no graphics chip: then the canvas takes over)
+      if (!g) { since = Date.now(); if (!q.wake()) return true; q.par = g.getExtension("KHR_parallel_shader_compile"); return false; }
+      return q.par ? [P, SH].every(function (o) { return g.getProgramParameter(o.p, q.par.COMPLETION_STATUS_KHR); }) || Date.now() - since > 3000 : Date.now() - since > 250;
+    };
+    function ready() { // asked for only when the first picture is drawn: until then the programs are prepared without holding anything up
+      if (made) return true;
+      made = [P, SH].every(function (o) { if (!g.getProgramParameter(o.p, g.LINK_STATUS)) return false; o.u = {}; o.names.split(" ").forEach(function (k) { o.u[k] = g.getUniformLocation(o.p, k); }); return true; });
+      if (!made) return false;
+      g.bindBuffer(g.ARRAY_BUFFER, quad); g.enableVertexAttribArray(0); g.vertexAttribPointer(0, 2, g.FLOAT, false, 0, 0); g.enable(g.BLEND);
+      for (var i = 1; i < 6; i++) { g.enableVertexAttribArray(i); q.ext.vertexAttribDivisorANGLE(i, 1); }
+      canvas.parentNode.insertBefore(el, canvas); canvas.style.position = "absolute"; canvas.style.left = canvas.style.top = "0"; // the labels' canvas lies over it
+      return true;
+    }
+    function sheet(list, i, w, h) { // a surface of its own size, kept for the next picture
+      var o = list[i]; if (o && o.w === w && o.h === h) return o; if (o) { g.deleteTexture(o.t); g.deleteFramebuffer(o.f); }
+      o = list[i] = { w: w, h: h, t: g.createTexture(), f: g.createFramebuffer() }; g.bindTexture(g.TEXTURE_2D, o.t); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, w, h, 0, g.RGBA, g.UNSIGNED_BYTE, null);
+      [[g.TEXTURE_MIN_FILTER, g.LINEAR], [g.TEXTURE_MAG_FILTER, g.LINEAR], [g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE]].forEach(function (p) { g.texParameteri(g.TEXTURE_2D, p[0], p[1]); });
+      g.bindFramebuffer(g.FRAMEBUFFER, o.f); g.framebufferTexture2D(g.FRAMEBUFFER, g.COLOR_ATTACHMENT0, g.TEXTURE_2D, o.t, 0); return o;
+    }
+    function onto(o, clear) { g.bindFramebuffer(g.FRAMEBUFFER, o ? o.f : null); g.viewport(0, 0, o ? o.w : CW, o ? o.h : CH); if (clear) { g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT); } }
+    function use(o) { if (used !== o) { used = o; g.useProgram(o.p); } return o.u; }
+    function whole(kind, x, w, h) { var u = use(SH); g.uniform1i(u.S, 0); g.uniform4f(u.Q, 0, 0, w, h); g.uniform2f(u.R, 2 / w, 2 / h); g.uniform4f(u.J, kind, x, 0, 0); return u; }
+    var PAPER = [5, 5, 6, 236, 238, 241], WHITE = [255, 255, 255, 11, 12, 14];
+    function paint(list, k) { // k: how large the surface is against the picture (a quarter for soft light)
+      var i, c, u, b, j, w = CW, h = CH, C = light ? WHITE : PAPER, bound = null;
+      for (i = 0; i < list.length; i++) {
+        c = list[i];
+        if (!c.k && (c.L ? !c.L.n : c.a === c.b) || c.k === 3 && !c.p.packed().length) continue;
+        if (!c.k || c.k === 3) {
+          u = use(P);
+          if (!bound) { g.uniform3f(u.R, 2 / (w * k), 2 / (h * k), k); g.uniform3f(u.G, C[0] / 255, C[1] / 255, C[2] / 255); g.uniform3f(u.I, C[3] / 255, C[4] / 255, C[5] / 255); g.uniform1f(u.D, dpr * k); bound = 1; }
+          g.uniform4f(u.X, c.U[0], c.U[1], c.U[2], c.U[3]); g.uniform4f(u.Y, c.U[4], c.U[5], c.U[6], c.U[7]);
+          if (!c.k) {
+            g.uniform4f(u.Z, 0, 0, 0, 0); g.uniform2f(u.K, c.K, c.t || 0); g.bindBuffer(g.ARRAY_BUFFER, c.L ? c.L.at : buf);
+            for (j = 0; j < 5; j++) g.vertexAttribPointer(j + 1, j < 4 ? 3 : 4, g.FLOAT, false, 64, 64 * (c.a || 0) + 12 * j);
+            q.ext.drawArraysInstancedANGLE(g.TRIANGLE_STRIP, 0, 4, c.L ? c.L.n : c.b - c.a);
+          } else {
+            b = c.p; if (b.of !== g) { b.of = g; b.at = g.createBuffer(); g.bindBuffer(g.ARRAY_BUFFER, b.at); g.bufferData(g.ARRAY_BUFFER, b.packed(), g.STATIC_DRAW); } else g.bindBuffer(g.ARRAY_BUFFER, b.at);
+            g.uniform4f(u.Z, c.c, c.h, c.U[1], c.d); // one look for the whole drawing
+            for (j = 0; j < 5; j++) g.vertexAttribPointer(j + 1, j < 4 ? 3 : 1, g.FLOAT, false, 16, j < 4 ? 16 * j : 28);
+            q.ext.drawArraysInstancedANGLE(g.TRIANGLE_STRIP, 0, 4, Math.min(b.n, c.upto));
+          }
+        } else if (c.k < 3) { g.bindTexture(g.TEXTURE_2D, c.on.t); u = whole(c.k + 1, c.a, w, h); if (c.k === 1) { b = c.t / 200; g.uniform3f(u.G, lerp(C[0], C[3], b) / 255, lerp(C[1], C[4], b) / 255, lerp(C[2], C[5], b) / 255); } g.drawArrays(g.TRIANGLE_STRIP, 0, 4); }
+        else {
+          var o = [], a = [], s = c.g.stops, e; for (j = 0; j < 8; j++) { e = s[Math.min(j, s.length - 1)]; o.push(j < s.length ? e[0] : 2 + j); a.push(e[1][1] * c.a); }
+          u = whole(c.g.r ? 1 : 0, 0, w, h); g.uniform4f(u.Q, Math.max(0, c.r[0]), Math.max(0, c.r[1]), Math.min(w, c.r[2]), Math.min(h, c.r[3]));
+          g.uniform4f(u.L, (c.g.x || 0) * c.m + c.e, c.g.y * c.m + c.f, (c.g.r || c.g.h) * c.m, 0); g.uniform1fv(u.O, o); g.uniform1fv(u.A, a); e = s[0][1][2]; g.uniform3f(u.G, e[0] / 255, e[1] / 255, e[2] / 255);
+          if (c.how === "destination-out") g.blendFunc(g.ZERO, g.ONE_MINUS_SRC_ALPHA); else g.blendFunc(g.ONE_MINUS_DST_ALPHA, g.ONE);
+          g.drawArrays(g.TRIANGLE_STRIP, 0, 4); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA);
+        }
+      }
+    }
+    function sendAll(list) { list.forEach(function (c) { if (c.L) send(c.L, c.m); else if (c.list) sendAll(c.list); }); }
+    function before(list, at) { // the soft lights and the layers drawn apart come first, each on its own surface
+      list.forEach(function (c) {
+        if (c.k === 1) {
+          var w = Math.ceil(CW / 4), h = Math.ceil(CH / 4), o = c.on = sheet(sheets, at[0]++, w, h), t = sheet(tmp, 0, w, h), u;
+          onto(o, true); paint(c.list, 0.25); g.disable(g.BLEND);
+          onto(t); g.bindTexture(g.TEXTURE_2D, o.t); u = whole(4, Math.sqrt(Math.max(0.1, c.s * c.s / 16 - 0.25)), CW, CH); g.uniform4f(u.L, 4 / CW, 0, 0, 0); g.drawArrays(g.TRIANGLE_STRIP, 0, 4);
+          onto(o); g.bindTexture(g.TEXTURE_2D, t.t); g.uniform4f(u.L, 0, 4 / CH, 0, 0); g.drawArrays(g.TRIANGLE_STRIP, 0, 4); g.enable(g.BLEND);
+        } else if (c.k === 2) { before(c.list, at); c.on = sheet(full, at[1]++, CW, CH); onto(c.on, true); paint(c.list, 1); }
+      });
+    }
+    q.flush = function () { // false: it does not work here after all
+      if (!q.on || document.hidden || g && g.isContextLost()) return true;
+      if (!g && !q.wake() || !ready()) return false;
+      if (el.width !== CW || el.height !== CH) { el.width = CW; el.height = CH; }
+      g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA); g.bindBuffer(g.ARRAY_BUFFER, buf); g.bufferData(g.ARRAY_BUFFER, D.subarray(0, 16 * n), g.DYNAMIC_DRAW);
+      sendAll(top); before(top, [0, 0]); onto(null, true); paint(top, 1); return true;
+    };
+    q.gone = function () { // gives the graphics chip back at once: phones only have a few places there
+      var was = g && !g.isContextLost() && g.getExtension("WEBGL_lose_context"); if (el && el.parentNode) el.remove(); g = el = used = null; made = false; sheets = []; full = []; tmp = []; canvas.style.position = canvas.style.left = canvas.style.top = ""; if (was) was.loseContext(); };
+    q.count = function () { return n; };
+    return q;
+  }
+  // a drawing that never changes (the map's contour lines and grid), for the pen: its points lie in the graphics chip, only the zoom is new in each picture
+  function PenPath() { this.v = []; this.n = 0; }
+  PenPath.prototype.run = function (pts, shut) { // pts: x, y, x, y ... One point = x, 1e6 when no line starts here, y, the length so far
+    var v = this.v, m = pts.length, i, s = 0; v.push(pts[shut ? m - 2 : 0], 1e6, pts[shut ? m - 1 : 1], 0);
+    for (i = 0; i < m; i += 2) { v.push(pts[i], shut || i + 2 < m ? 0 : 1e6, pts[i + 1], s); if (i + 2 < m) s += Math.hypot(pts[i + 2] - pts[i], pts[i + 3] - pts[i + 1]); }
+    if (shut) v.push(pts[0], 1e6, pts[1], s, pts[2], 1e6, pts[3], s); else v.push(pts[m - 2], 1e6, pts[m - 1], s);
+  };
+  PenPath.prototype.moveTo = function (x, y) { this.x = x; this.y = y; };
+  PenPath.prototype.lineTo = function (x, y) { var b = this.box, u = this.x, v = this.y; if (!b || !(x < b[0] && u < b[0] || x > b[2] && u > b[2] || y < b[1] && v < b[1] || y > b[3] && v > b[3])) this.run([u, v, x, y]); this.x = x; this.y = y; };
+  PenPath.prototype.packed = function () { if (!this.done) { this.done = true; this.v = new Float32Array(this.v); this.n = Math.max(0, this.v.length / 4 - 3); } return this.v; }; // (n 0: a height that is nowhere on this part of the map)
+  // the phone took the graphics chip away (it may while the page is out of sight): a new one when the page is seen again, twice; after that the canvas
+  function penLost() { if (!pen) return; penTries++; pen.gone(); choosePen(); if (!document.hidden) render(false); }
+  document.addEventListener("visibilitychange", function () { if (!document.hidden && pen) render(false); });
+  function choosePen() { // the pen on phones, else the canvas
+    var want = phone && !reduce.matches && penTries < 3;
+    if (want !== !!pen) { if (pen) pen.gone(); pen = want ? makePen() : null; ctx = pen || ctx2; if (pen) pen.on = awake; canvas.style.visibility = ""; named = true; }
+    if (pen) { mapSeen(); if (awake) prepare(true); canvas.width = canvas.height = 1; } else { prepare(true); canvas.width = CW; canvas.height = CH; }
+  }
+  // On phones nothing is worked out or drawn while the page opens: nobody would see it. Once the page is in and quiet this gets ready, one part at a time;
+  // when the section comes near it hurries (hurry), and when it is on screen before that, the rest is done at once.
+  function wake() { if (!awake) { awake = true; if (pen) pen.on = true; resize(); } else if (pen && !pen.on) { pen.on = true; render(true); } }
+  var hurry = false, readying = false, near = false;
+  function quiet(f) { if (hurry) setTimeout(f, 12); else if (window.requestIdleCallback) requestIdleCallback(f, { timeout: 150 }); else setTimeout(f, 80); }
+  function getReady() { readying = true; if (!pen || pen.on) { readying = false; return; } if (prepare()); else if (!pen.compiled()) return setTimeout(getReady, 60); else if (awake) return wake(); else { awake = true; resize(); } quiet(getReady); }
+
+  /* =====================================================================
      THE BLACK HOLE of the finished outro and the hero. The grains carry its shape: they stream round the hole between the two lines, make up the lines
      themselves, scatter a little outside them, run in a thin band under the rings and cross the lower half of the hole as a faint veil. Every grain is one
      point of light on its own orbit (the same disk and the same bending as the outro), placed by the graphics chip, on a canvas of its own (glc) at the
@@ -1411,9 +1871,9 @@
   function rnd() { seed = seed * 16807 % 2147483647; return seed / 2147483647; }
   function bell() { return (rnd() + rnd() + rnd() - 1.5) / 1.5; }
   // one grain = 8 numbers: orbit, start angle, height, its node | radius, light, spread along the arc, how flat its orbit is seen far out
-  function makeGrains(disk, lane) {
-    var a = new Float32Array((disk + lane) * 8), i, r, h, fine, mist;
-    for (i = 0; i < disk + lane; i++) {
+  function makeGrains(disk, lane, a, from, to) {
+    a = a || new Float32Array((disk + lane) * 8); var i, r, h, fine, mist;
+    for (i = from || 0; i < (to || disk + lane); i++) {
       fine = rnd() < 0.62; mist = i % 7 === 0; // mist: a few wide, very faint ones, the glow the grains have in the film
       if (i < disk) {
         r = 0.74 * Math.pow(3.05 / 0.74, Math.pow(rnd(), 1.6)); h = r < 1.2 ? 0.2 * r / 1.2 : 0.2 * Math.pow(Math.max(0, 1 - (r - 1.2) / 2.2), 1.6);
@@ -1441,19 +1901,24 @@
     "float d=b.x*G.y,w=max(d,.55);L*=d*d/(w*w)*R.w;v=vec3(L,b.x>.01?-1.:w,2.*w+1.5);gl_PointSize=v.z;" +
     "gl_Position=L<.006?vec4(2.,2.,0.,1.):vec4(B.x+p.x*B.z,B.y+p.y*B.w,0.,1.);}";
   var FRAG = "precision mediump float;varying vec3 v;uniform vec3 C;void main(){float o=length(gl_PointCoord-.5),l=min(v.x,1.)*(v.y<0.?pow(max(0.,1.-4.*o*o),2.):clamp(v.y+.5-o*v.z,0.,1.));gl_FragColor=vec4(C*l,l);}";
+  var made = null, madeTo = 0; // phones: the grains worked out so far
+  function someGrains() {
+    if (glc) return; if (!made) { made = new Float32Array(30000 * 8); madeTo = 0; }
+    makeGrains(16000, 14000, made, madeTo, madeTo += 2500); if (madeTo < 30000) setTimeout(someGrains, 30); else startGrains();
+  }
   function startGrains() {
     if (glc) return;
-    glc = document.createElement("canvas"); glc.className = "cb-fx"; glc.setAttribute("aria-hidden", "true"); glc.style.visibility = "hidden"; glc.style.willChange = "transform"; /* or Safari may never show it when nothing moves */ fx.parentNode.insertBefore(glc, fx);
+    glc = document.createElement("canvas"); glc.className = "cb-fx"; glc.setAttribute("aria-hidden", "true"); glc.style.visibility = "hidden"; glc.style.willChange = "transform"; /* or Safari may never show it when nothing moves */ fx.parentNode.insertBefore(glc, fx); if (phone) fx.style.willChange = "transform";
     nDisk = phone ? 16000 : 20000; nLane = phone ? 14000 : 18000;
     try { gl = noGL ? null : glc.getContext("webgl", { antialias: false, depth: false, premultipliedAlpha: true }); } catch (e) { gl = null; }
     if (!gl) return;
     glc.addEventListener("webglcontextlost", function () { glc.remove(); glc = gl = null; noGL = true; sizedFor = ""; holeOn = null; placeHole(); });
     var pr = gl.createProgram(); [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, FRAG]].forEach(function (q) { var s = gl.createShader(q[0]); gl.shaderSource(s, q[1]); gl.compileShader(s); gl.attachShader(pr, s); });
-    gl.bindAttribLocation(pr, 0, "a"); gl.bindAttribLocation(pr, 1, "b"); gl.linkProgram(pr); gl.useProgram(pr);
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, makeGrains(nDisk, nLane), gl.STATIC_DRAW);
+    gl.bindAttribLocation(pr, 0, "a"); gl.bindAttribLocation(pr, 1, "b"); gl.linkProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, !phone || !made ? makeGrains(nDisk, nLane) : madeTo < 30000 ? makeGrains(nDisk, nLane, made, madeTo) : made, gl.STATIC_DRAW); madeTo = 30000; made = null;
     [0, 1].forEach(function (n) { gl.enableVertexAttribArray(n); gl.vertexAttribPointer(n, 4, gl.FLOAT, false, 32, n * 16); });
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-    gu = {}; "B R G T M I Q C".split(" ").forEach(function (n) { gu[n] = gl.getUniformLocation(pr, n); });
+    gu = null; glc.pr = pr;
   }
   // no graphics chip to draw them: the same grains, fewer, as one still picture (made once per size and theme)
   function stillGrains(ox, oy, S, far) {
@@ -1476,9 +1941,10 @@
   function drawGrains(ox, oy, S, A) {
     if (!gl) {
       i = [sizedFor, light].join(); if (still2 !== i) { still2 = i; stillGrains(ox, oy, S, Math.min(REACH, phone || innerWidth < 900 ? 9 : (EC.ox - EC.x0 + 56) / S)); }
-      glc.style.opacity = (A * hole.f).toFixed(3); return;
+      put(glc, "opacity", (A * hole.f).toFixed(3)); return;
     }
     var far = Math.min(REACH, (phone || innerWidth < 900 ? 9 : (EC.ox - EC.x0 + 56) / S)), i, w = glc.width, h = glc.height;
+    if (!gu) { gl.useProgram(glc.pr); gu = {}; "B R G T M I Q C".split(" ").forEach(function (n) { gu[n] = gl.getUniformLocation(glc.pr, n); }); }
     gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
     gl.uniform4f(gu.B, 2 * ox / bw - 1, 1 - 2 * oy / bh, 2 * S / bw, 2 * S / bh); gl.uniform4f(gu.R, Math.min(far, hole.x / S + 0.35), Math.min(far, (W - hole.x) / S + 0.35), far * 0.42, light ? 2.6 : 2.7);
     gl.uniform3f(gu.G, A, S * MD, 0.8); gl.uniform1f(gu.T, gT); gl.uniform3f(gu.C, INK[0] / 255, INK[1] / 255, INK[2] / 255);
@@ -1491,7 +1957,7 @@
     if (hole.vis && fctx) {
       startGrains();
       var key = spx.toFixed(2) + "/" + MD;
-      if (key !== sizedFor) { sizedFor = key; bw = Math.ceil(2 * REACH * spx); bh = Math.ceil(2 * RISE * spx); [fx, glc].forEach(function (c) { c.width = Math.round(bw * MD); c.height = Math.round(bh * MD); c.style.width = bw + "px"; c.style.height = bh + "px"; }); }
+      if (key !== sizedFor) { sizedFor = key; bw = Math.ceil(2 * REACH * spx); bh = Math.ceil(2 * RISE * spx); [fx, glc].forEach(function (c) { c.width = Math.round(bw * MD); c.height = Math.round(bh * MD); c.style.width = bw + "px"; c.style.height = bh + "px"; }); holeAt = -1; }
       // the servers melt into the background behind and around it: solid just past the rings, then down to nothing in one long soft curve, no edge
       // (taken away, not painted over, so the section's own soft light shows through and there is no halo); behind the rings the hole has the page's own black or white
       var on = hole.a * hole.f, soft = function (r, rgb, stops) { var g = ctx.createRadialGradient(hole.x, hole.y, 0, hole.x, hole.y, r); stops.forEach(function (q) { g.addColorStop(q[0], "rgba(" + rgb + "," + (q[1] * on).toFixed(3) + ")"); }); ctx.fillStyle = g; ctx.fillRect(hole.x - r, hole.y - r, 2 * r, 2 * r); };
@@ -1502,7 +1968,7 @@
     loopCheck();
     if (!running) drawHole(0, 0);
   }
-  var holeOn = null, drawnAt = 0, drawnAs = "", ringOn = false, ring0 = 0; // ringOn: the black hole is in view; ring0: since when
+  var holeOn = null, holeAt = -1, since = 0, drawnAt = 0, drawnAs = "", ringOn = false, ring0 = 0; // ringOn: the black hole is in view; ring0: since when
   // THE OUTRO'S RINGS (owner, Dec 23: "the same rings in the hero, the same rings in the outro"). These are the outro's own pictures, one per 1/30 second: three
   // steel hoops that turn like a gyroscope and settle flat into the logo, then hand over to the logo's own rings, at the outro's own times (HAND).
   // They start as the black hole comes up (SEEN), and again each time it comes back into view. Until the file is in, or without it, the flat rings draw themselves in.
@@ -1513,16 +1979,18 @@
     if (PACK.state || reduce.matches) return; // nothing moves now; asked for later if that changes (ringClock)
     if (!window.createImageBitmap || !window.fetch) { PACK.state = 3; return; }
     PACK.state = 1; PACK.asked = performance.now();
-    fetch(SRC.replace(/story\.js/, "story/rings.bin")).then(function (q) { if (!q.ok) throw 0; return q.arrayBuffer(); }).then(function (b) {
+    PACK.per = phone && 280 / 260 * EC.hole * EC.s * MD < 230 ? 16 : 1; // phones: the same pictures at the size they show them, 16 to a sheet (tools: see the notes of this job)
+    fetch(SRC.replace(/story\.js/, PACK.per > 1 ? "story/rings-s.bin" : "story/rings.bin")).then(function (q) { if (!q.ok) throw 0; return q.arrayBuffer(); }).then(function (b) {
       var d = new DataView(b), n = d.getUint32(0, true), o = 4 + 4 * n, at = [], k; if (o > b.byteLength) throw 0; for (k = 0; k < n; k++) { at.push(o); o += d.getUint32(4 + 4 * k, true); } at.push(o);
       if (!n || o !== b.byteLength) throw 0; // cut short on the way, or not this file: the drawn rings
-      PACK.n = n; PACK.at = at; PACK.buf = b; PACK.state = 2; wantRings(0);
+      PACK.n = PACK.per > 1 ? 206 : n; PACK.units = n; PACK.at = at; PACK.buf = b; PACK.state = 2; wantRings(0);
     }).catch(function () { PACK.state = 3; });
   }
   // only the pictures about to be shown are unpacked
   function wantRings(f) {
-    var k, e; for (k in PACK.bm) if (+k < f - 1 || +k > f + LOOK) { e = PACK.bm[k]; delete PACK.bm[k]; if (e && e.close) e.close(); }
-    for (k = f; k <= Math.min(PACK.n - 1, f + LOOK); k++) if (!(k in PACK.bm)) (function (k) {
+    var k, e, ahead = LOOK; if (PACK.per > 1) { f = Math.floor(f / PACK.per); ahead = 1; } // sheets: this one and the next
+    for (k in PACK.bm) if (+k < f - 1 || +k > f + ahead) { e = PACK.bm[k]; delete PACK.bm[k]; if (e && e.close && !(PACK.last && PACK.last.b === e)) e.close(); }
+    for (k = f; k <= Math.min(PACK.units - 1, f + ahead); k++) if (!(k in PACK.bm)) (function (k) {
       PACK.bm[k] = null; createImageBitmap(new Blob([new Uint8Array(PACK.buf, PACK.at[k], PACK.at[k + 1] - PACK.at[k])], { type: "image/webp" })).then(function (b) { if (k in PACK.bm) PACK.bm[k] = b; else b.close(); }, function () { PACK.state = 3; });
     })(k);
   }
@@ -1535,21 +2003,25 @@
   }
   var ringInk = null; // on the white page the same pictures, dark for light
   function ringPicture(f) {
-    var b = PACK.bm[f] || PACK.bm[f - 1]; if (!b) return PACK.last || null;
-    if (!ringInk) { ringInk = document.createElement("canvas"); ringInk.width = b.width; ringInk.height = b.height; }
-    var c = ringInk.getContext("2d"), w = ringInk.width, h = ringInk.height; c.globalCompositeOperation = "copy"; c.drawImage(b, 0, 0);
-    if (light) { c.globalCompositeOperation = "difference"; c.fillStyle = "#fff"; c.fillRect(0, 0, w, h); c.globalCompositeOperation = "multiply"; c.drawImage(ringInk, 0, 0); c.globalCompositeOperation = "destination-in"; c.drawImage(b, 0, 0); }
-    return (PACK.last = ringInk);
+    var u = PACK.per, b = u > 1 ? PACK.bm[Math.floor(f / u)] : PACK.bm[f] || PACK.bm[f - 1], z, x = 0, y = 0; if (!b) return PACK.last || null;
+    z = u > 1 ? b.width / 4 : b.width; if (u > 1) { x = f % 4 * z; y = (f % u >> 2) * z; }
+    if (u > 1 && !light) return (PACK.last = { b: b, x: x, y: y, z: z }); // on black the picture is laid down straight from its sheet
+    if (!ringInk) { ringInk = document.createElement("canvas"); ringInk.width = z; ringInk.height = u > 1 ? z : b.height; }
+    var c = ringInk.getContext("2d"), w = ringInk.width, h = ringInk.height; c.globalCompositeOperation = "copy"; c.drawImage(b, x, y, z, h, 0, 0, w, h);
+    if (light) { c.globalCompositeOperation = "difference"; c.fillStyle = "#fff"; c.fillRect(0, 0, w, h); c.globalCompositeOperation = "multiply"; c.drawImage(ringInk, 0, 0); c.globalCompositeOperation = "destination-in"; c.drawImage(b, x, y, z, h, 0, 0, w, h); }
+    return (PACK.last = { b: ringInk, x: 0, y: 0, z: w });
   }
   function drawHole(dt, t) {
     if (!fctx) return;
     if (holeOn !== hole.vis) { holeOn = hole.vis; fx.style.visibility = holeOn ? "" : "hidden"; if (glc) glc.style.visibility = fx.style.visibility; }
     var rt = ringClock(t), closed = rt >= ringEnd();
     if (!hole.vis) return;
-    INK = light ? INKS.light : INKS.dark; gT += dt;
+    INK = light ? INKS.light : INKS.dark; since += dt;
     var A = hole.a, S = spx, un = S / 260, j, g, x0 = Math.round((hole.x - bw / 2) * MD) / MD, y0 = Math.round((hole.y - bh / 2) * MD) / MD, cx = hole.x - x0, cy = hole.y - y0;
-    fx.style.transform = glc.style.transform = "translate(" + x0 + "px," + y0 + "px)";
-    fx.style.opacity = glc.style.opacity = hole.f.toFixed(3); // rings, star, line of light and grains come up together, as one picture
+    j = "translate(" + x0 + "px," + y0 + "px)"; put(fx, "transform", j); put(glc, "transform", j);
+    j = hole.f.toFixed(3); put(fx, "opacity", j); put(glc, "opacity", gl ? j : (A * hole.f).toFixed(3)); // rings, star, line of light and grains come up together, as one picture
+    if (phone && t && t - holeAt < 0.028 && t >= holeAt) return; // in place already; on phones its picture changes 30 times a second, as the rings' own pictures do
+    holeAt = t; gT += since; since = 0;
     drawGrains(cx, cy, S, A);
     j = [A, S, cx, cy, light, MD].join(); if (t && closed && j === drawnAs && t - drawnAt < 0.03) return; // the grains move in every picture; for the light on the rings 30 a second is enough
     drawnAs = j; drawnAt = t;
@@ -1571,7 +2043,7 @@
     var rw = Math.max(1.1, 3.5 * un), sp = tr * 2 * Math.PI / 30, sc = Math.cos(sp), ss = Math.sin(sp); // one slow turn in 30 seconds, as on the hero, from the logo's own position
     if (hand < 1 && ringOn) { // the outro's hoops: 280 of the logo's units across
       var fi = Math.min(PACK.n - 1, Math.floor(rt * 30)), pic; wantRings(fi); pic = ringPicture(fi);
-      if (pic) { fctx.save(); fctx.globalAlpha = A * smooth(rt / 0.26) * (1 - hand); fctx.shadowColor = rgba(0.45); fctx.shadowBlur = 5 * un * MD; fctx.imageSmoothingQuality = "high"; fctx.drawImage(pic, cx - 140 * un, cy - 140 * un, 280 * un, 280 * un); fctx.restore(); }
+      if (pic) { fctx.save(); fctx.globalAlpha = A * smooth(rt / 0.26) * (1 - hand); fctx.shadowColor = rgba(0.45); fctx.shadowBlur = 5 * un * MD; fctx.imageSmoothingQuality = "high"; fctx.drawImage(pic.b, pic.x, pic.y, pic.z, pic.z, cx - 140 * un, cy - 140 * un, 280 * un, 280 * un); fctx.restore(); }
     }
     RINGS.forEach(function (o, n) {
       var part = flat || reduce.matches ? drawn[n] : 1; if (part <= 0 || hand <= 0) return;
@@ -1601,6 +2073,7 @@
     ddpr = Math.min(window.devicePixelRatio || 1, 2); DW = Math.max(1, r.width); DH = Math.max(1, r.height);
     dustC.width = Math.round(DW * ddpr); dustC.height = Math.round(DH * ddpr);
   }
+  var dustT = 0, dustAt = 0;
   function drawDust(t) {
     if (!dctx) return;
     dctx.setTransform(ddpr, 0, 0, ddpr, 0, 0);
@@ -1624,10 +2097,11 @@
     NOW = lastT;
     CL += dt; CROSS = WKS[3] >= 1 ? CROSS + dt : 0; for (var k = 2; k < 6; k++) CLK[k] = WKS[k] > 0 ? CLK[k] + dt * WKS[k] : 0;
     // The moving parts need a fresh drawing even when the page is still (about 30 a second on phones).
-    var moved = tick(Math.min(0.3, gone)), slid = glide(dt); // an answer takes three quarters of a second on a slow computer too
+    var moved = tick(Math.min(0.3, gone)), slid = glide(dt, tm, moved); // an answer takes three quarters of a second on a slow computer too
     if (moved && !slid) { lastAnim = tm; render(false); }
     else if (!slid && lastP > 0.12 && (!phone || tm - lastAnim > 30)) { lastAnim = tm; render(false); }
-    drawDust(lastT);
+    if (!phone) drawDust(lastT);
+    else if (!slid) { dustT += dt; if (tm - dustAt > 45) { dustAt = tm; drawDust(dustT); } } // specks drift 2 px a second: 20 pictures a second show the same, and they rest while the page moves
     drawHole(dt, lastT);
   }
   function loopCheck() {
@@ -1636,63 +2110,70 @@
     else if (!want) running = false;
   }
 
+  function sameSize() { var a = canvas.getBoundingClientRect(), b = dustC ? dustC.getBoundingClientRect() : a; return awake && a.width === W && a.height === H && (!dustC || Math.max(1, b.width) === DW && Math.max(1, b.height) === DH); } // (the watcher also calls once at the start)
   var stackK = 1, stackY = 0.53, artK = 1;
   /* ---------- sizing and scroll wiring ---------- */
   function resize() {
     var r = canvas.getBoundingClientRect(), cs = getComputedStyle(sec);
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     W = Math.max(1, r.width); H = Math.max(1, r.height); phone = W < 600; stackK = parseFloat(cs.getPropertyValue("--stack-k")) || 1; stackY = parseFloat(cs.getPropertyValue("--stack-y")) || 0.53; artK = phone ? 1 : parseFloat(cs.getPropertyValue("--art-k")) || 1; // optional size-up for the stack (styles.css)
+    holdH = holdEl ? holdEl.offsetHeight : 0;
     EX = reduce.matches ? 0 : parseFloat(getComputedStyle(art).scrollMarginTop) || 0; // how much higher the picture box starts than steps 01 and 02 use (story.css)
-    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    CW = Math.round(W * dpr); CH = Math.round(H * dpr);
+    if (near && !awake && phone && !reduce.matches) { awake = true; if (pen) pen.on = true; } // (a window made narrow while the section is there)
+    choosePen();
+    if (pen && !awake) { if (!readying && document.readyState === "complete") quiet(getReady); return; } // see wake()
     MD = Math.min(window.devicePixelRatio || 1, 3); // the mark is drawn at the phone's full density
-    measure();
-    sizeDust(); drawDust(lastT);
+    measure(); if (near) loadRings(); // (how large they are shown is known now)
+    sizeDust(); drawDust(phone ? dustT : lastT);
     render(true);
   }
   // the site's black/white toggle: redraw everything in the new tone at once, on screen or not
   function onTheme() {
     readTheme();
-    drawDust(lastT);
+    drawDust(phone ? dustT : lastT);
     render(true);
-    drawHole(0, lastT);
+    holeAt = -1; drawHole(0, lastT);
   }
   document.addEventListener("ac-theme", onTheme);
   if (window.MutationObserver) new MutationObserver(function () { if ((document.documentElement.getAttribute("data-theme") === "light") !== light) onTheme(); })
     .observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   var away = 0; // how far the pinned picture has gone up with the page (0 while pinned)
+  var holdH = 0, seen = null; // the hold's height; where the section stood when last looked at
   function progress() {
-    var r = track.getBoundingClientRect(); away = Math.min(0, r.bottom - window.innerHeight);
-    var span = r.height - (holdEl ? holdEl.offsetHeight : 0) - window.innerHeight; // 1 = the end of today's scroll; the added layers and the hold come after it
+    var r = seen = track.getBoundingClientRect(); away = Math.min(0, r.bottom - window.innerHeight);
+    var span = r.height - holdH - window.innerHeight; // 1 = the end of today's scroll; the added layers and the hold come after it
     return span > 0 ? clamp(-r.top / span, 0, WARP[WARP.length - 1][0]) : 0;
   }
   // The drawing glides toward the scroll position (about a fifth of a second to catch up), so a wheel
   // notch becomes a smooth move instead of a jump. Off screen it simply snaps to where the page is.
   var shown = null;
   function shownP() { if (shown === null) shown = progress(); return shown; }
-  function glide(dt) {
-    var target = progress(), d = target - shownP();
+  function glide(dt, tm, busy) {
+    var target = progress(), d = target - shownP(); mark5(seen, target);
     if (Math.abs(d) < 0.00005) { if (d !== 0) { shown = target; render(false); return true; } return false; }
     shown += d * (1 - Math.exp(-dt * 11));
-    render(false);
+    if (phone && !busy && Math.abs(d) < 0.003 && tm - lastAnim < 30) return true; // phones: the last three pixels of the glide, 30 pictures a second like the picture at rest
+    lastAnim = tm; render(false);
     return true;
   }
-  var queued = false;
+  var queued = false, close = !("IntersectionObserver" in window); // close: the section is on screen or less than a screen away
   function onScroll() {
-    if (running) return; // the running loop eases toward the new position
-    shown = null;
+    if (running || !close || reduce.matches || pen && !awake) return; // the running loop eases toward the new position; without motion the picture never changes
     if (queued) return;
     queued = true;
-    requestAnimationFrame(function () { queued = false; render(false); });
+    requestAnimationFrame(function () { queued = false; if (running) return; var q = progress(); if (q === shown) return; shown = q; render(false); }); // above and below the section it stays the same: nothing is drawn there
   }
+  if (window.CSS && CSS.registerProperty) try { CSS.registerProperty({ name: "--in", syntax: "<number>", inherits: false, initialValue: "0" }); } catch (e) {} // --in is for the text block itself: what is inside need not be worked out again when it changes
   sec.classList.add("mz-live");
   // Turning the phone, another window size or the other layout changes the height of the whole page: who stood at the last step stays at the last step.
   // (at5: 1 = it holds still, 0.9 = still coming in or just begun to move on, 0 = elsewhere)
   var at5 = 0, keep = 0, wasW = window.innerWidth, wasH = window.innerHeight;
-  function atStep(part) {
-    var r = (reduce.matches ? lastS : track).getBoundingClientRect(), h = window.innerHeight;
-    return reduce.matches ? r.top < h * 0.6 && Math.max(r.bottom, art.getBoundingClientRect().bottom) > h * 0.2 : r.top < 0 && r.bottom > h * part - 1 && warp(progress()) >= (part < 1 ? T.line0 : T.end - 0.005);
+  function atStep(part, r, q) {
+    r = r || (reduce.matches ? lastS : track).getBoundingClientRect(); var h = window.innerHeight;
+    return reduce.matches ? r.top < h * 0.6 && Math.max(r.bottom, art.getBoundingClientRect().bottom) > h * 0.2 : r.top < 0 && r.bottom > h * part - 1 && warp(q == null ? progress() : q) >= (part < 1 ? T.line0 : T.end - 0.005);
   }
-  function mark5() { if (!keep && window.innerWidth === wasW && window.innerHeight === wasH) at5 = atStep(1) ? 1 : atStep(0.9) ? 0.9 : 0; }
+  function mark5(r, q) { if (!keep && window.innerWidth === wasW && window.innerHeight === wasH) at5 = atStep(1, r, q) ? 1 : atStep(0.9, r, q) ? 0.9 : 0; }
   function onResize() {
     var other = flatten(), turned = window.innerWidth !== wasW;
     if (other) placeAnchor();
@@ -1707,12 +2188,13 @@
   }
   ["wheel", "touchstart", "pointerdown", "keydown"].forEach(function (e) { window.addEventListener(e, function () { clearTimeout(keep); keep = 0; }, { passive: true }); });
   window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("scroll", mark5, { passive: true });
+  window.addEventListener("scroll", function () { if (!running && (inView || at5)) mark5(); }, { passive: true }); // (while it runs, glide() does it)
   window.addEventListener("resize", onResize);
-  if (window.ResizeObserver) { var ro = new ResizeObserver(resize); ro.observe(canvas); if (dustC) ro.observe(dustC); }
+  if (window.ResizeObserver) { var ro = new ResizeObserver(function () { if (!pen || !sameSize()) resize(); }); ro.observe(canvas); if (dustC) ro.observe(dustC); }
   if ("IntersectionObserver" in window) {
-    new IntersectionObserver(function (en, io) { if (en[0].isIntersecting) { io.disconnect(); loadRings(); if (fctx && !reduce.matches) setTimeout(startGrains, 60); } }, { rootMargin: "60% 0px" }).observe(track); // the grains too, before anything here moves: made as the black hole appears they cost a visible pause
-    new IntersectionObserver(function (en) { inView = en[0].isIntersecting; if (inView && !running) shown = null; loopCheck(); if (inView) render(false); }).observe(track);
+    new IntersectionObserver(function (en) { close = en[en.length - 1].isIntersecting; if (close) onScroll(); }, { rootMargin: "60% 0px" }).observe(track);
+    new IntersectionObserver(function (en, io) { if (en[en.length - 1].isIntersecting) { io.disconnect(); near = hurry = true; if (!readying) getReady(); if (!pen || awake) loadRings(); if (fctx && !reduce.matches) setTimeout(phone ? someGrains : startGrains, 60); } }, { rootMargin: "60% 0px" }).observe(track); // the grains too, before anything here moves: made as the black hole appears they cost a visible pause
+    new IntersectionObserver(function (en) { inView = en[en.length - 1].isIntersecting; /* (the newest: after a turn two reports can come at once) */ if (inView && !running) shown = null; if (inView) wake(); else if (!keep) at5 = 0; loopCheck(); if (inView) render(false); }).observe(track);
   } else inView = true;
   [calm, low].forEach(function (m) { if (m.addEventListener) m.addEventListener("change", onResize); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { resize(); });
@@ -1724,6 +2206,7 @@
   function toStep() { if (!reduce.matches && lastP < T.end - 0.005) anchor.scrollIntoView({ block: "start" }); }
   [lastS, names].forEach(function (el) { el.addEventListener("focusin", function () { toStep(); setTimeout(toStep, 50); }); });
   resize();
+  if (pen && !awake) { if (document.readyState === "complete") quiet(getReady); else window.addEventListener("load", function () { setTimeout(function () { quiet(getReady); }, 300); }); }
   // tap a layer: its plate (its name is a button). A second tap, another layer, Escape or an answer closes it.
   var stageXY = function (e) { var r = art.getBoundingClientRect(); return layerAt(e.clientX - r.left, e.clientY - r.top); }, busy = "a, button, label, input, .st-last.on";
   stage.addEventListener("click", function (e) { if (e.target.closest(busy)) return; var k = stageXY(e); if (k >= 0) openLayer(k); });
