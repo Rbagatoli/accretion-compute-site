@@ -90,7 +90,7 @@
     const racks = Math.floor(it * 1000 / RACK_KW);
     const halls = Math.max(1, RULES2 ? Math.ceil(it - 1e-9) : Math.ceil(it / 0.96));
     const acres = 5 + 1.2 * mw;
-    const mmbtu = btuh * 8760 * 0.95 / 1e6;
+    const mmbtu = btuh * 8760 * 0.95 * (RULES2 ? 0.85 : 1) / 1e6; // the computers and their cooling use 85% of the site power, so they need 85% of the gas (as on the sizing pages)
     const b = BANDS[mode];
     const payLo = mmbtu * b[0] + acres * LEASE[0], payHi = mmbtu * b[1] + acres * LEASE[1];
     return {mw, gens, run, genMW, xfmr, it, racks, gpus:racks*72, halls, acres, mmbtu, payLo, payHi, pay:(payLo+payHi)/2, own: OWN};

@@ -1,4 +1,4 @@
-<!--{"title": "East Central Regional Water Reclamation Facility, West Palm Beach, FL: site sizing | Accretion Compute", "description": "What the gas the site now flares could power, how much land it would take, and what it could earn each year.", "out": "sizings/west-palm-ecr.html", "noindex": true}-->
+<!--{"title": "East Central Regional Water Reclamation Facility, West Palm Beach, Florida: site sizing | Accretion Compute", "description": "What the plant&#x27;s digester gas could power, how much land it would take, and what it could earn each year.", "out": "sizings/west-palm-ecr.html", "noindex": true}-->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="assets/sizer/sizer.css?v={{version}}">
 <style>
@@ -46,19 +46,20 @@
 .szp-btn:hover{background:transparent;color:var(--fg-strong)}
 @media (max-width:760px){.szp-kpis{grid-template-columns:1fr 1fr}.szp-kpis>div:nth-child(2){border-right:0}.szp-kpis>div:nth-child(-n+2){border-bottom:1px solid var(--line-soft)}
  .szp-earn{grid-template-columns:1fr 1fr}.szp-earn .tot{grid-column:1/-1}.szp-cols{grid-template-columns:minmax(0,1fr)!important}.szp td.r{white-space:normal}}
+@media (max-width:600px){.szp-root .hero-stats .k{letter-spacing:.02em}}
 </style>
 <div class="sizer szp-root">
 <div class="sz-hero">
- <div class="stage"><iframe id="szp-frame" src="site-model?src=lfg&amp;flow=300&amp;ch4=60&amp;eng=4x250&amp;embed=1&amp;copy=1" title="Live 3D model of East Central Regional Water Reclamation Facility, West Palm Beach, FL" allow="fullscreen"></iframe>
-  <div class="szp-dock"><div class="mini-cap">Live model &middot; East Central Regional Water Reclamation Facility, West Palm Beach, FL</div><button type="button" class="mini-x" id="szp-dock-x" aria-label="Hide the docked model">&times;</button><button type="button" class="mini-up" id="szp-dock-up">Full view &uarr;</button></div></div>
+ <div class="stage"><iframe id="szp-frame" src="site-model?src=biogas&amp;flow=300&amp;ch4=60&amp;rules=2&amp;kw=994&amp;eng=4x250&amp;embed=1&amp;copy=1" title="Live 3D model of East Central Regional Water Reclamation Facility, West Palm Beach, Florida" allow="fullscreen"></iframe>
+  <div class="szp-dock"><div class="mini-cap">Live model &middot; East Central Regional Water Reclamation Facility, West Palm Beach, Florida</div><button type="button" class="mini-x" id="szp-dock-x" aria-label="Hide the docked model">&times;</button><button type="button" class="mini-up" id="szp-dock-up">Full view &uarr;</button></div></div>
  <div class="scrim" aria-hidden="true"></div>
  <div class="copy">
-  <p class="crumbs">Site sizing &middot; November 2026</p>
-  <div class="eyebrow">Landfill gas</div>
-  <h1>East Central Regional Water Reclamation Facility, West Palm Beach, FL</h1>
-  <p class="lede">What the gas the site now flares could power, how much land it would take, and what it could earn each year.</p>
-  <div class="hero-stats"><div><div class="num">1.0</div><div class="k">MW on site</div></div><div><div class="num">1</div><div class="k">Compute module</div></div><div><div class="num">$188–285k</div><div class="k">To the owner, per year</div></div></div>
-  <p class="szp-links"><a href="sizings/west-palm-ecr.pdf" download>Download the PDF</a><a id="szp-full" href="site-model?src=lfg&amp;flow=300&amp;ch4=60&amp;eng=4x250">Open the full model &rarr;</a></p>
+  <p class="crumbs">Site sizing &middot; updated December 2026</p>
+  <div class="eyebrow">Wastewater biogas</div>
+  <h1>East Central Regional Water Reclamation Facility, West Palm Beach, Florida</h1>
+  <p class="lede">What the plant&#x27;s digester gas could power, how much land it would take, and what it could earn each year.</p>
+  <div class="hero-stats"><div><div class="num">1.0</div><div class="k">MW on site</div></div><div><div class="num">1</div><div class="k">Compute module</div></div><div><div class="num">$161–244k</div><div class="k">To the owner, per year</div></div></div>
+  <p class="szp-links"><a href="sizings/west-palm-ecr.pdf" download>Download the PDF</a></p>
  </div>
 </div>
 <div class="wrap szp">
@@ -66,22 +67,22 @@
   <div><div class="v">1.0 MW</div><div class="k">Power from the gas</div></div>
   <div><div class="v">1</div><div class="k">Compute module</div></div>
   <div><div class="v">6 acres</div><div class="k">Land needed</div></div>
-  <div><div class="v">91k</div><div class="k">MMBtu bought a year</div></div>
+  <div><div class="v">77k</div><div class="k">MMBtu bought a year</div></div>
  </div>
  <div class="szp-earn">
-  <div><div class="k">Gas sale, per year</div><div class="v">$182k to $273k</div></div>
+  <div><div class="k">Gas sale, per year</div><div class="v">$155k to $232k</div></div>
   <div><div class="k">Land lease, per year</div><div class="v">$6k to $12k</div></div>
-  <div class="tot"><div class="k">Total to the owner, per year</div><div class="v">$188k to $285k</div></div>
+  <div class="tot"><div class="k">Total to the owner, per year</div><div class="v">$161k to $244k</div></div>
  </div>
 </div>
 <div class="wrap szp"><div class="szp-cols">
- <div><div class="eyebrow">The math</div><table><tr><td>Digester gas (estimate)</td><td class='r'>300 scfm</td></tr><tr><td>Methane (assumed)</td><td class='r'>60%</td></tr><tr><td>Energy in the gas</td><td class='r'>10.9 MMBtu per hour</td></tr><tr><td>Power at a heat rate of 11,000 Btu/kWh</td><td class='r'>about 1.0 MW</td></tr><tr><td>Compute (power less cooling and losses, /1.2)</td><td class='r'>about 0.8 MW</td></tr><tr><td>Compute modules (about 1 MW each)</td><td class='r'>1</td></tr><tr><td>Gas engines (running plus one spare)</td><td class='r'>5 at 0.25 MW</td></tr><tr><td>Land: 5 acres plus 1.2 acres per MW</td><td class='r'>about 6 acres</td></tr><tr><td>Gas bought per year (95% run time)</td><td class='r'>91k MMBtu</td></tr><tr><td>Gas payment at $2.00 to $3.00 per MMBtu (about 2-3¢ per kWh)</td><td class='r'>$182k to $273k</td></tr><tr><td>Land lease at $1,000 to $2,000 per acre per year</td><td class='r'>$6k to $12k</td></tr></table><p class="small" style="margin-top:10px">Biogas: methane at about 1,012 Btu per cubic foot. Prices in US dollars; the price band is the one shown on our Site model page.</p></div>
+ <div><div class="eyebrow">The math</div><table><tr><td>Digester gas (estimate)</td><td class='r'>300 scfm</td></tr><tr><td>Methane (assumed)</td><td class='r'>60%</td></tr><tr><td>Energy in the gas</td><td class='r'>10.9 MMBtu per hour</td></tr><tr><td>Power at a heat rate of 11,000 Btu/kWh</td><td class='r'>about 1.0 MW</td></tr><tr><td>Compute (after cooling and a margin for losses and service, 708 kW per 1,000 kW)</td><td class='r'>about 0.70 MW</td></tr><tr><td>Compute modules (up to about 1 MW each)</td><td class='r'>1</td></tr><tr><td>Gas engines (running plus one spare)</td><td class='r'>5 at 0.25 MW</td></tr><tr><td>Land: 5 acres plus 1.2 acres per MW</td><td class='r'>about 6 acres</td></tr><tr><td>Gas bought per year (computers at full load, 95% run time)</td><td class='r'>77k MMBtu</td></tr><tr><td>Gas payment at $2.00 to $3.00 per MMBtu (about 2-3¢ per kWh)</td><td class='r'>$155k to $232k</td></tr><tr><td>Land lease at $1,000 to $2,000 per acre per year</td><td class='r'>$6k to $12k</td></tr></table><p class="small" style="margin-top:10px">Biogas: methane at about 1,012 Btu per cubic foot. Prices in US dollars; the price band is the one shown on our Site model page.</p></div>
  <div><div class="eyebrow">What it would look like</div><ul><li>Our own gas engines on a fenced parcel near the gas, a battery to smooth the load, and factory-built compute modules leased to an AI company.</li><li>No grid connection and no export: all of the power is used on site.</li><li>We build and run the site. The owner puts in no capital.</li><li>Multi-year gas and land agreements, matched to the tenant&#x27;s lease, at a fixed price.</li></ul>
-  <div class='box'><div class='eyebrow'>Worth checking</div><ul class='small'><li>Flow is an estimate, not a measurement</li><li>Outcome of the 2025 digester gas study</li></ul></div>
+  <div class='box'><div class='eyebrow'>Worth checking</div><ul class='small'><li>Palm Beach County&#x27;s one-year pause covers only data centers of 50 MW and up on land outside the cities. This size is below that line (as of December 22, 2026).</li><li>Flow is an estimate, not a measurement</li><li>Outcome of the 2025 digester gas study</li></ul></div>
  </div>
 </div></div>
 <div class="wrap szp szp-end">
- <p class="small"><strong>Source:</strong> No gas figure published. Estimate: about 6.9 scfm per MGD (EPA CHP Partnership rule of thumb) at an assumed 45 MGD plus FOG = about 300 scfm. The ECR Board&#x27;s RFQ 24.25.406 DL sought uses for the excess digester gas. This is an estimate from public data, not an offer: no cost and no obligation. The real price and terms are set in the gas and land agreements after a site review.</p>
+ <p class="small"><strong>Source:</strong> No gas figure published. Estimate: about 6.9 scfm per MGD (EPA CHP Partnership rule of thumb) at an assumed 45 MGD = about 310 scfm; this sizing uses 300. The ECR Board&#x27;s RFQ 24.25.406 DL sought uses for the excess digester gas. Local rule: County staff report, Sep 16, 2026 (<a href="https://discover.pbc.gov/pzb/zoning/Hearings-Meetings-BCC/05-Large%20Scale%20Data%20Center%20Moratorium_SR%20BCC_2nd%20Reading.pdf" rel="noopener">discover.pbc.gov</a>), seen Dec 22, 2026. This is an estimate from public data, not an offer: no cost and no obligation. The real price and terms are set in the gas and land agreements after a site review.</p>
  <div class="actions">
   <a class="szp-btn" href="contact">Talk to us about your site &rarr;</a>
   <a class="szp-btn ghost" href="sizings/west-palm-ecr.pdf" download>Download the one-page PDF</a>

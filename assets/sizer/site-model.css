@@ -242,7 +242,7 @@ html.embed .stage > .sz-in .sz-back { display: none; }
 html.embed.docked .stage :is(.stage-top, .hint, .dock, .glnote, .labels, .sz-in) { display: none !important; }
 @media (max-width: 1019.98px) {
   html.embed .stage { overflow: hidden; }
-  html.embed .stage-top { top: 14px; bottom: auto; right: 16px; gap: 2px; }
+  html.embed .stage-top { top: 68px; bottom: auto; right: 16px; gap: 2px; }   /* below the zoom buttons, which covered it */
   html.embed .stage .dock { left: 10px; right: 10px; justify-content: center; }
   html.embed .stage > .sz-in { left: 8px; right: 8px; top: 8px; transform: none; width: auto; max-height: 52%; padding: 10px 12px; gap: 8px; }
   html.embed .stage > .sz-in :is(.h, .note, .tenant, li span) { display: none; }

@@ -46,42 +46,43 @@
 .szp-btn:hover{background:transparent;color:var(--fg-strong)}
 @media (max-width:760px){.szp-kpis{grid-template-columns:1fr 1fr}.szp-kpis>div:nth-child(2){border-right:0}.szp-kpis>div:nth-child(-n+2){border-bottom:1px solid var(--line-soft)}
  .szp-earn{grid-template-columns:1fr 1fr}.szp-earn .tot{grid-column:1/-1}.szp-cols{grid-template-columns:minmax(0,1fr)!important}.szp td.r{white-space:normal}}
+@media (max-width:600px){.szp-root .hero-stats .k{letter-spacing:.02em}}
 </style>
 <div class="sizer szp-root">
 <div class="sz-hero">
- <div class="stage"><iframe id="szp-frame" src="site-model?src=gas&amp;flow=5&amp;embed=1&amp;copy=1" title="Live 3D model of Example: West Virginia field gas at one delivery point" allow="fullscreen"></iframe>
+ <div class="stage"><iframe id="szp-frame" src="site-model?src=gas&amp;flow=5&amp;rules=2&amp;kw=24000&amp;eng=6x4500&amp;embed=1&amp;copy=1" title="Live 3D model of Example: West Virginia field gas at one delivery point" allow="fullscreen"></iframe>
   <div class="szp-dock"><div class="mini-cap">Live model &middot; Example: West Virginia field gas at one delivery point</div><button type="button" class="mini-x" id="szp-dock-x" aria-label="Hide the docked model">&times;</button><button type="button" class="mini-up" id="szp-dock-up">Full view &uarr;</button></div></div>
  <div class="scrim" aria-hidden="true"></div>
  <div class="copy">
-  <p class="crumbs">Site sizing &middot; November 2026</p>
+  <p class="crumbs">Site sizing &middot; updated December 2026</p>
   <div class="eyebrow">Field gas</div>
   <h1>Example: West Virginia field gas at one delivery point</h1>
   <p class="lede">What this gas could power, how much land it would take, and what it could earn each year.</p>
-  <div class="hero-stats"><div><div class="num">24.0</div><div class="k">MW on site</div></div><div><div class="num">21</div><div class="k">Compute modules</div></div><div><div class="num">$3.6–5.5M</div><div class="k">To the owner, per year</div></div></div>
-  <p class="szp-links"><a href="sizings/wv-field-gas-example.pdf" download>Download the PDF</a><a id="szp-full" href="site-model?src=gas&amp;flow=5">Open the full model &rarr;</a></p>
+  <div class="hero-stats"><div><div class="num">24.0</div><div class="k">MW on site</div></div><div><div class="num">17</div><div class="k">Compute modules</div></div><div><div class="num">$3.1–4.7M</div><div class="k">To the owner, per year</div></div></div>
+  <p class="szp-links"><a href="sizings/wv-field-gas-example.pdf" download>Download the PDF</a></p>
  </div>
 </div>
 <div class="wrap szp">
  <div class="szp-kpis">
   <div><div class="v">24.0 MW</div><div class="k">Power from the gas</div></div>
-  <div><div class="v">21</div><div class="k">Compute modules</div></div>
+  <div><div class="v">17</div><div class="k">Compute modules</div></div>
   <div><div class="v">34 acres</div><div class="k">Land needed</div></div>
-  <div><div class="v">1,798k</div><div class="k">MMBtu bought a year</div></div>
+  <div><div class="v">1,528k</div><div class="k">MMBtu bought a year</div></div>
  </div>
  <div class="szp-earn">
-  <div><div class="k">Gas sale, per year</div><div class="v">$3.59M to $5.39M</div></div>
+  <div><div class="k">Gas sale, per year</div><div class="v">$3.06M to $4.58M</div></div>
   <div><div class="k">Land lease, per year</div><div class="v">$34k to $68k</div></div>
-  <div class="tot"><div class="k">Total to the owner, per year</div><div class="v">$3.63M to $5.46M</div></div>
+  <div class="tot"><div class="k">Total to the owner, per year</div><div class="v">$3.09M to $4.65M</div></div>
  </div>
 </div>
 <div class="wrap szp"><div class="szp-cols">
- <div><div class="eyebrow">The math</div><table><tr><td>Gas delivered at one meter (example)</td><td class='r'>5 MMcf/d</td></tr><tr><td>Energy in the gas</td><td class='r'>216.0 MMBtu per hour</td></tr><tr><td>Power at a heat rate of 9,000 Btu/kWh</td><td class='r'>about 24.0 MW</td></tr><tr><td>Compute (power less cooling and losses, /1.2)</td><td class='r'>about 20.0 MW</td></tr><tr><td>Compute modules (about 1 MW each)</td><td class='r'>21</td></tr><tr><td>Gas engines (running plus one spare)</td><td class='r'>7 at 4.5 MW</td></tr><tr><td>Land: 5 acres plus 1.2 acres per MW</td><td class='r'>about 34 acres</td></tr><tr><td>Gas bought per year (95% run time)</td><td class='r'>1,798k MMBtu</td></tr><tr><td>Gas payment at $2.00 to $3.00 per MMBtu</td><td class='r'>$3.59M to $5.39M</td></tr><tr><td>Land lease at $1,000 to $2,000 per acre per year</td><td class='r'>$34k to $68k</td></tr></table><p class="small" style="margin-top:10px">Field gas at 1,037 Btu per cubic foot. Prices in US dollars; the gas price band is an example for gas bought at market in Appalachia, set in the gas agreement.</p></div>
+ <div><div class="eyebrow">The math</div><table><tr><td>Gas delivered at one meter (example)</td><td class='r'>5 MMcf/d</td></tr><tr><td>Energy in the gas</td><td class='r'>216.0 MMBtu per hour</td></tr><tr><td>Power at a heat rate of 9,000 Btu/kWh</td><td class='r'>about 24.0 MW</td></tr><tr><td>Compute (after cooling and a margin for losses and service, 708 kW per 1,000 kW)</td><td class='r'>about 17.0 MW</td></tr><tr><td>Compute modules (up to about 1 MW each)</td><td class='r'>17</td></tr><tr><td>Gas engines (running plus one spare)</td><td class='r'>7 at 4.5 MW</td></tr><tr><td>Land: 5 acres plus 1.2 acres per MW</td><td class='r'>about 34 acres</td></tr><tr><td>Gas bought per year (computers at full load, 95% run time)</td><td class='r'>1,528k MMBtu</td></tr><tr><td>Gas payment at $2.00 to $3.00 per MMBtu</td><td class='r'>$3.06M to $4.58M</td></tr><tr><td>Land lease at $1,000 to $2,000 per acre per year</td><td class='r'>$34k to $68k</td></tr></table><p class="small" style="margin-top:10px">Field gas at 1,037 Btu per cubic foot. Prices in US dollars; the gas price band is an example for gas bought at market in Appalachia, set in the gas agreement.</p></div>
  <div><div class="eyebrow">What it would look like</div><ul><li>Our own gas engines on a fenced parcel near the gas, a battery to smooth the load, and factory-built compute modules leased to an AI company.</li><li>No grid connection and no export: all of the power is used on site.</li><li>We build and run the site. The owner puts in no capital.</li><li>Multi-year gas and land agreements, matched to the tenant&#x27;s lease, at a fixed price.</li></ul>
   <div class='box'><div class='eyebrow'>Worth checking</div><ul class='small'><li>Built in phases: about 1 MMcf/d (about 5 MW) first, then module by module up to the gas available</li><li>Gas bought at the meter on a long-term firm contract, fixed or index price</li><li>Permits: WVDEP air quality R13 permit for the engines, plus county floodplain and building permits</li><li>No grid connection needed: the engines power the site directly</li></ul></div>
  </div>
 </div></div>
 <div class="wrap szp szp-end">
- <p class="small"><strong>Source:</strong> Example sizing by Accretion Compute, November 2026, using the same math as the Site model on accretioncompute.com. Not tied to a specific meter; actual size follows the gas available. This is an example, not an offer: no cost and no obligation. The real price and terms are set in the gas and land agreements after a site review.</p>
+ <p class="small"><strong>Source:</strong> Example sizing by Accretion Compute, updated December 2026. Not tied to a specific meter; actual size follows the gas available. This is an example, not an offer: no cost and no obligation. The real price and terms are set in the gas and land agreements after a site review.</p>
  <div class="actions">
   <a class="szp-btn" href="contact">Talk to us about your site &rarr;</a>
   <a class="szp-btn ghost" href="sizings/wv-field-gas-example.pdf" download>Download the one-page PDF</a>

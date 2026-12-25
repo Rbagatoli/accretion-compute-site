@@ -1,4 +1,4 @@
-<!--{"title": "Chaveroo and Chaveroo NE fields, Chaves and Roosevelt counties, New Mexico: site sizing | Accretion Compute", "description": "What this gas could power, how much land it would take, and what it could earn each year.", "out": "sizings/pedevco-chaveroo-nm.html", "noindex": true}-->
+<!--{"title": "Chaveroo and Chaveroo NE fields, Chaves and Roosevelt counties, New Mexico: site sizing | Accretion Compute", "description": "What this gas could power, and how much land it would take.", "out": "sizings/pedevco-chaveroo-nm.html", "noindex": true}-->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="assets/sizer/sizer.css?v={{version}}">
 <style>
@@ -46,42 +46,43 @@
 .szp-btn:hover{background:transparent;color:var(--fg-strong)}
 @media (max-width:760px){.szp-kpis{grid-template-columns:1fr 1fr}.szp-kpis>div:nth-child(2){border-right:0}.szp-kpis>div:nth-child(-n+2){border-bottom:1px solid var(--line-soft)}
  .szp-earn{grid-template-columns:1fr 1fr}.szp-earn .tot{grid-column:1/-1}.szp-cols{grid-template-columns:minmax(0,1fr)!important}.szp td.r{white-space:normal}}
+@media (max-width:600px){.szp-root .hero-stats .k{letter-spacing:.02em}}
 </style>
 <div class="sizer szp-root">
 <div class="sz-hero">
- <div class="stage"><iframe id="szp-frame" src="site-model?src=gas&amp;flow=0.79&amp;embed=1&amp;copy=1" title="Live 3D model of Chaveroo and Chaveroo NE fields, Chaves and Roosevelt counties, New Mexico" allow="fullscreen"></iframe>
+ <div class="stage"><iframe id="szp-frame" src="site-model?src=gas&amp;flow=0.79&amp;rules=2&amp;kw=3793&amp;eng=5x800&amp;embed=1&amp;copy=1" title="Live 3D model of Chaveroo and Chaveroo NE fields, Chaves and Roosevelt counties, New Mexico" allow="fullscreen"></iframe>
   <div class="szp-dock"><div class="mini-cap">Live model &middot; Chaveroo and Chaveroo NE fields, Chaves and Roosevelt counties, New Mexico</div><button type="button" class="mini-x" id="szp-dock-x" aria-label="Hide the docked model">&times;</button><button type="button" class="mini-up" id="szp-dock-up">Full view &uarr;</button></div></div>
  <div class="scrim" aria-hidden="true"></div>
  <div class="copy">
-  <p class="crumbs">Site sizing &middot; November 2026</p>
+  <p class="crumbs">Site sizing &middot; updated December 2026</p>
   <div class="eyebrow">Field gas</div>
   <h1>Chaveroo and Chaveroo NE fields, Chaves and Roosevelt counties, New Mexico</h1>
-  <p class="lede">What this gas could power, how much land it would take, and what it could earn each year.</p>
-  <div class="hero-stats"><div><div class="num">3.8</div><div class="k">MW on site</div></div><div><div class="num">4</div><div class="k">Compute modules</div></div><div><div class="num">$577–870k</div><div class="k">To the owner, per year</div></div></div>
-  <p class="szp-links"><a href="sizings/pedevco-chaveroo-nm.pdf" download>Download the PDF</a><a id="szp-full" href="site-model?src=gas&amp;flow=0.79">Open the full model &rarr;</a></p>
+  <p class="lede">What this gas could power, and how much land it would take.</p>
+  <div class="hero-stats"><div><div class="num">3.8</div><div class="k">MW on site</div></div><div><div class="num">3</div><div class="k">Compute modules</div></div><div><div class="num">10</div><div class="k">Acres of land</div></div></div>
+  <p class="szp-links"><a href="sizings/pedevco-chaveroo-nm.pdf" download>Download the PDF</a></p>
  </div>
 </div>
 <div class="wrap szp">
  <div class="szp-kpis">
   <div><div class="v">3.8 MW</div><div class="k">Power from the gas</div></div>
-  <div><div class="v">4</div><div class="k">Compute modules</div></div>
+  <div><div class="v">3</div><div class="k">Compute modules</div></div>
   <div><div class="v">10 acres</div><div class="k">Land needed</div></div>
-  <div><div class="v">284k</div><div class="k">MMBtu bought a year</div></div>
+  <div><div class="v">241k</div><div class="k">MMBtu bought a year</div></div>
  </div>
  <div class="szp-earn">
-  <div><div class="k">Gas sale, per year</div><div class="v">$567k to $851k</div></div>
-  <div><div class="k">Land lease, per year</div><div class="v">$10k to $19k</div></div>
-  <div class="tot"><div class="k">Total to the owner, per year</div><div class="v">$577k to $870k</div></div>
+  <div><div class="k">Gas sale</div><div class="v">Set in the gas agreement</div></div>
+  <div><div class="k">Land lease</div><div class="v">About 10 acres</div></div>
+  <div class="tot"><div class="k">Capital from the owner</div><div class="v">None</div></div>
  </div>
 </div>
 <div class="wrap szp"><div class="szp-cols">
- <div><div class="eyebrow">The math</div><table><tr><td>Methane in 1.15 MMcf/d flared (low case)</td><td class='r'>0.79 MMcf/d</td></tr><tr><td>Energy in the gas</td><td class='r'>34.1 MMBtu per hour</td></tr><tr><td>Power at a heat rate of 9,000 Btu/kWh</td><td class='r'>about 3.8 MW</td></tr><tr><td>Compute (power less cooling and losses, /1.2)</td><td class='r'>about 3.2 MW</td></tr><tr><td>Compute modules (about 1 MW each)</td><td class='r'>4</td></tr><tr><td>Gas engines (running plus one spare)</td><td class='r'>6 at 0.8 MW</td></tr><tr><td>Land: 5 acres plus 1.2 acres per MW</td><td class='r'>about 10 acres</td></tr><tr><td>Gas bought per year (95% run time)</td><td class='r'>284k MMBtu</td></tr><tr><td>Gas payment at $2.00 to $3.00 per MMBtu (about 2-3¢ per kWh)</td><td class='r'>$567k to $851k</td></tr><tr><td>Land lease at $1,000 to $2,000 per acre per year</td><td class='r'>$10k to $19k</td></tr></table><p class="small" style="margin-top:10px">Methane only: 1.15 MMcf/d of flared gas at an assumed 70% methane, shown as 0.79 MMcf/d of pipeline-quality gas. Heavier gases are not counted. Prices in US dollars.</p></div>
+ <div><div class="eyebrow">The math</div><table><tr><td>Flared gas counted: 1.15 MMcf/d at 70% methane, restated as pipeline-quality gas</td><td class='r'>0.79 MMcf/d</td></tr><tr><td>Energy in the gas</td><td class='r'>34.1 MMBtu per hour</td></tr><tr><td>Power at a heat rate of 9,000 Btu/kWh</td><td class='r'>about 3.8 MW</td></tr><tr><td>Compute (after cooling and a margin for losses and service, 708 kW per 1,000 kW)</td><td class='r'>about 2.7 MW</td></tr><tr><td>Compute modules (up to about 1 MW each)</td><td class='r'>3</td></tr><tr><td>Gas engines (running plus one spare)</td><td class='r'>6 at 0.8 MW</td></tr><tr><td>Land: 5 acres plus 1.2 acres per MW</td><td class='r'>about 10 acres</td></tr><tr><td>Gas bought per year (computers at full load, 95% run time)</td><td class='r'>241k MMBtu</td></tr></table><p class="small" style="margin-top:10px">Methane only: 1.15 MMcf/d of flared gas at an assumed 70% methane, shown as 0.79 MMcf/d of pipeline-quality gas. Heavier gases are not counted. The gas price and the land lease are set in the agreements.</p></div>
  <div><div class="eyebrow">What it would look like</div><ul><li>Our own gas engines on a fenced parcel near the gas, a battery to smooth the load, and factory-built compute modules leased to an AI company.</li><li>No grid connection and no export: all of the power is used on site.</li><li>We build and run the site. The owner puts in no capital.</li><li>Multi-year gas and land agreements, matched to the tenant&#x27;s lease, at a fixed price.</li></ul>
-  <div class='box'><div class='eyebrow'>Worth checking</div><ul class='small'><li>Which battery flares the most, and its gas analysis</li><li>The plan for the 98% capture rule at year end</li><li>A fenced parcel near that battery</li></ul></div>
+  <div class='box'><div class='eyebrow'>Worth checking</div><ul class='small'><li>Which battery flares the most, and its gas analysis</li><li>How this gas fits the State&#x27;s 98% gas capture rule, which applies from the end of 2026</li><li>A fenced parcel near that battery, and who owns the land there (private, state or federal)</li></ul></div>
  </div>
 </div></div>
 <div class="wrap szp szp-end">
- <p class="small"><strong>Source:</strong> New Mexico OCD flaring data (C-115, 2026-11-06): 1.16 to 1.36 MMcf/d flared each month Jan-Aug 2026. Sized on 1.15 MMcf/d at an assumed 70% methane, counting the methane only. This is an estimate from public data, not an offer: no cost and no obligation. The real price and terms are set in the gas and land agreements after a site review.</p>
+ <p class="small"><strong>Source:</strong> New Mexico OCD flaring reports (C-115B, read December 22, 2026): 1.14 to 1.35 MMcf/d flared in each month posted for January to September 2026 (March is not posted). Sized on 1.15 MMcf/d at an assumed 70% methane, counting the methane only. This is an estimate from public data, not an offer: no cost and no obligation. The real price and terms are set in the gas and land agreements after a site review.</p>
  <div class="actions">
   <a class="szp-btn" href="contact">Talk to us about your site &rarr;</a>
   <a class="szp-btn ghost" href="sizings/pedevco-chaveroo-nm.pdf" download>Download the one-page PDF</a>
