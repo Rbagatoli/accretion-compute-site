@@ -147,3 +147,14 @@ for (const g of hub.split('<h2 class="guide-group">').slice(1)) {
 }
 writeFileSync(join(root, 'llms.txt'), llms);
 console.log('llms.txt written');
+
+// The second address, accreoncompute.com, is built from this site (tools/accreon). Refresh its own files (the logo on new
+// sizing PDFs and share images) and try its build, so both sites go out with the same push. Leave it out with --one-site.
+if (!process.argv.includes('--one-site') && existsSync(join(root, 'tools/accreon/build.mjs'))) {
+  try {
+    execFileSync('python', ['tools/accreon/copies.py'], { cwd: root, stdio: 'inherit' });
+    execFileSync(process.execPath, ['tools/accreon/build.mjs'], { cwd: root, stdio: 'inherit' });
+  } catch {
+    console.error('\nThis site is built. The accreoncompute.com version is NOT: fix what is named above before you push, or that address keeps its last version.');
+  }
+}

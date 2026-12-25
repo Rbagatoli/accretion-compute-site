@@ -1,0 +1,15 @@
+# Cloudflare Pages settings of the second project, accreon-compute-site (accreoncompute.com).
+# Same repo and branch as the main site; root directory tools/accreon, build command: node build.mjs
+name = "accreon-compute-site"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-10-28"
+
+# The same message store as the main site, so messages from both sites arrive in one place (functions/api/intake.js).
+[[kv_namespaces]]
+binding = "LEADS"
+id = "f9168552f40144d58bfbc8bb425b304e"
+
+# Email notice for each message: turn on here and in the main wrangler.toml on the same day.
+# [[services]]
+# binding = "MAILER"
+# service = "accretion-intake-mail"
