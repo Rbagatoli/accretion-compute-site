@@ -84,6 +84,23 @@
 .cx-tools { position: absolute; z-index: 5; right: var(--gutter); }
 .cx-reset { appearance: none; cursor: pointer; padding: 10px 14px; border: 1px solid var(--cx-line-2); border-radius: 3px; background: var(--cx-plate); color: var(--fg-strong); font: 400 15px/1.2 var(--body); opacity: 0; visibility: hidden; transition: opacity .3s ease; }
 .cx-reset.on { opacity: 1; visibility: visible; }
+/* + and - : where fingers do the work */
+.cx-zoom { display: none; }
+.cx-zoom button { appearance: none; position: relative; display: block; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--fg-strong); cursor: pointer; touch-action: manipulation; }
+.cx-zoom button + button { border-top: 1px solid var(--cx-line); }
+.cx-zoom button::before, .cx-zoom button:first-child::after { content: ""; position: absolute; left: 15px; right: 15px; top: 50%; height: 1px; margin-top: -.5px; background: currentColor; }
+.cx-zoom button:first-child::after { transform: rotate(90deg); }
+.cx-zoom button:active { background: var(--cx-line); }
+.cx-zoom button:focus-visible { outline: 1px solid var(--fg-strong); outline-offset: -3px; }
+@media (max-width: 899.98px), (pointer: coarse) {
+  .cx.is-gl .cx-zoom { display: block; border: 1px solid var(--cx-line-2); border-radius: 3px; background: var(--cx-plate); overflow: hidden; }
+  .cx-tools { display: flex; align-items: flex-start; gap: 8px; pointer-events: none; }
+  .cx-tools .cx-zoom, .cx-tools .cx-reset.on { pointer-events: auto; }
+  .cx-reset { height: 44px; padding: 0 14px; touch-action: manipulation; }
+  .cx-mark { pointer-events: none; }
+  .cx-gl, .cx-lab { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  .cx.is-near :is(.cx-gl, .cx-lab) { touch-action: none; }      /* zoomed in, a finger on the picture moves the picture; the page scrolls from anywhere else */
+}
 
 /* ---------- panel ---------- */
 /* both switches are the site's own segmented switch (kit.css .v3-seg); here only the solid backing over the scene and the fill that slides */
