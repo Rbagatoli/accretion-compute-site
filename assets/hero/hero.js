@@ -4,7 +4,7 @@
   var box = document.querySelector('[data-vh]'); if (!box) return;
   var film = box.querySelector('.vh-film'), v = film.querySelector('video'), btn = box.querySelector('.vh-pause'), root = document.documentElement;
   var tall = matchMedia('(max-width: 759.98px), (max-aspect-ratio: 1/1)'), calm = matchMedia('(prefers-reduced-motion: reduce)');
-  var held = false, seen = true, shown = false, filling = false, timer = 0;
+  var held = false, seen = true, shown = false, filling = false, timer = 0, refused = false, again = 0;
   var save = navigator.connection && navigator.connection.saveData;
 
   function label() { btn.setAttribute('aria-pressed', String(held)); btn.setAttribute('aria-label', held ? 'Play background video' : 'Pause background video'); }
@@ -13,8 +13,16 @@
   function go() {
     if (held || !seen || filling) return;
     var p = v.play();
-    // iPhone in Low Power Mode refuses to start films by itself: show the still, the button then starts it
-    if (p && p.catch) p.catch(function (e) { if (e && e.name === 'NotAllowedError') hold(); });
+    // iPhone in Low Power Mode refuses to start films by itself: show the still, the first touch anywhere then starts it. A start that was only broken off is tried again
+    if (p && p.then) p.then(function () { again = 0; }, function (e) {
+      if (e && e.name === 'NotAllowedError') { if (!held) { hold(); refused = true; } }
+      else if (e && e.name === 'AbortError' && again++ < 5) setTimeout(go, 400);
+    });
+  }
+  // refused by the browser, not paused by the visitor: ask again inside a touch, or when the page comes back
+  function retry(e) {
+    if (!refused || !seen || document.hidden || (e && e.target && e.target.nodeType === 1 && btn.contains(e.target))) return;
+    refused = false; held = false; label(); if (shown) go(); else start();
   }
   // show the film only once a picture of it has really been drawn
   function live() { shown = true; clearTimeout(timer); still(false); film.classList.add('on'); btn.style.visibility = ''; }
@@ -48,12 +56,15 @@
   [].slice.call(v.querySelectorAll('source')).forEach(function (s, i, all) { if (i === all.length - 1) s.addEventListener('error', none); });
 
   btn.addEventListener('click', function () {
-    held = !held; label();
+    refused = false; held = !held; label();
     if (held) { v.pause(); return; }
     if (calm.matches || save) { [].slice.call(v.querySelectorAll('source')).forEach(function (s) { s.media = s.media.split(' and (prefers-reduced-motion: no-preference)').join('').replace('(prefers-reduced-motion: no-preference)', 'all'); }); if (!shown) v.load(); }
     go();
   });
   if (calm.matches || save) rest(); else { label(); start(); if (v.networkState === 3) none(); }   // 3: every source had failed before this file ran
+
+  ['touchend', 'click', 'keydown'].forEach(function (n) { document.addEventListener(n, retry, { capture: true, passive: true }); });
+  addEventListener('pageshow', retry); document.addEventListener('visibilitychange', retry);
 
   if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { seen = en[en.length - 1].isIntersecting; if (seen) go(); else v.pause(); }).observe(film);
   var turn = function () { film.classList.remove('on'); if (v.src) v.removeAttribute('src'); v.load(); if (!held) start(); };
