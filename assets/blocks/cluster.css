@@ -3,7 +3,7 @@
 
 .cx {
   --cx-plate: #0b0c0e;                 /* solid, so no map line ever runs through a letter */
-  --cx-line: rgba(255, 255, 255, .16);
+  --cx-line: rgba(255, 255, 255, .16); --cx-hud-grid: rgba(255, 255, 255, .03); --cx-tag: rgba(8, 9, 11, .28);
   --cx-line-2: rgba(255, 255, 255, .34);
   --cx-veil: rgba(5, 5, 6, .94);
   --cx-veil-soft: rgba(5, 5, 6, .6);
@@ -14,7 +14,7 @@
 }
 [data-theme="light"] .cx {
   --cx-plate: #ffffff;
-  --cx-line: rgba(11, 12, 14, .16);
+  --cx-line: rgba(11, 12, 14, .16); --cx-hud-grid: rgba(11, 12, 14, .028); --cx-tag: rgba(255, 255, 255, .34);
   --cx-line-2: rgba(11, 12, 14, .36);
   --cx-veil: rgba(255, 255, 255, .95);
   --cx-veil-soft: rgba(255, 255, 255, .64);
@@ -34,16 +34,18 @@
 .cx.is-gl .cx-still, .cx.is-still [data-cx-roof] { display: none; }
 .cx-veil { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
 
-/* ---------- labels: the live map's light type (name, thin number under it), larger and brighter; the map itself grows quiet behind the words
-   (map.js), so there is no box. Placed by cluster.js so none touch ---------- */
+/* ---------- labels: the boxed callouts of the hero film (thin frame, bright corners, faint grid; small wide capitals, thin number), tied to their
+   points by an angled line. Placed by cluster.js so none touch ---------- */
 .cx-leads { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; overflow: visible; contain: strict; }
-.cx-leads line { stroke: var(--fg-strong); stroke-width: 1; opacity: 0; }
+.cx-leads :is(line, polyline) { fill: none; stroke: var(--fg-strong); stroke-width: 1; opacity: 0; }
 .cx-labels { position: absolute; inset: 0; z-index: 3; pointer-events: none; contain: strict; }
 .cx-lab { position: absolute; left: 0; top: 0; margin: 0; white-space: nowrap; pointer-events: auto; appearance: none; cursor: pointer; touch-action: pan-y; border: 0; background: none; color: var(--fg-strong); }
 .cx-lab::after { content: ""; position: absolute; inset: -8px; }          /* a larger touch area than the words */
-.cx-site { display: grid; justify-items: center; gap: 5px; padding: 6px 9px; font: 400 18px/1.15 var(--body); letter-spacing: .02em; text-align: center; text-shadow: 0 0 3px var(--bg), 0 0 10px var(--bg), 0 0 18px var(--bg); }
-.cx-site b { font: 300 24px/1 var(--display); font-stretch: 125%; letter-spacing: .01em; white-space: nowrap; }
-.cx-site b small { font: 400 16px/1 var(--body); letter-spacing: .08em; }
+.cx-site { display: grid; justify-items: start; gap: 6px; padding: 5px 10px; font: 500 13px/1.1 var(--display); font-stretch: 125%; letter-spacing: .12em; text-transform: uppercase; text-align: left; text-shadow: 0 0 3px var(--bg), 0 0 10px var(--bg), 0 0 18px var(--bg); }   /* the callouts of the hero film */
+.cx-site b { font: 300 22px/1 var(--display); font-stretch: 125%; letter-spacing: .02em; white-space: nowrap; }
+.cx-site b small { font: 500 12px/1 var(--display); font-stretch: 125%; letter-spacing: .12em; }
+.cx-site { padding: 10px 14px 11px; text-shadow: 0 0 2px var(--bg), 0 0 5px var(--bg), 0 0 9px var(--bg); box-shadow: inset 0 0 0 1px var(--cx-line-2);
+  background: linear-gradient(var(--fg-strong), var(--fg-strong)) 0 0 / 9px 2px, linear-gradient(var(--fg-strong), var(--fg-strong)) 0 0 / 2px 9px, linear-gradient(var(--fg-strong), var(--fg-strong)) 100% 0 / 9px 2px, linear-gradient(var(--fg-strong), var(--fg-strong)) 100% 0 / 2px 9px, linear-gradient(var(--fg-strong), var(--fg-strong)) 0 100% / 9px 2px, linear-gradient(var(--fg-strong), var(--fg-strong)) 0 100% / 2px 9px, linear-gradient(var(--fg-strong), var(--fg-strong)) 100% 100% / 9px 2px, linear-gradient(var(--fg-strong), var(--fg-strong)) 100% 100% / 2px 9px, repeating-linear-gradient(90deg, transparent 0 9px, var(--cx-hud-grid) 9px 10px), repeating-linear-gradient(transparent 0 9px, var(--cx-hud-grid) 9px 10px), var(--cx-tag); background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat, repeat, repeat; }
 .cx-site:focus-visible { outline: 1px solid var(--fg-strong); outline-offset: 2px; border-radius: 3px; }
 .cx-labels.off .cx-site { display: none; }
 .cx-why-b { display: inline-flex; align-items: center; gap: 8px; padding: 9px 12px; border: 1px solid var(--cx-line-2); border-radius: 3px; background: var(--cx-plate); font: 400 16px/1.15 var(--body); letter-spacing: .01em; }
@@ -241,9 +243,11 @@
   .cx-build { margin-top: 10px; justify-content: space-between; gap: 10px; }
   .cx-seg2.v3-seg button { padding: 12px 13px 11px; letter-spacing: .16em; }
   .cx-more { letter-spacing: .14em; }
-  .cx-site { font-size: 16px; gap: 3px; padding: 4px 6px; }
-  .cx-site b { font-size: 20px; }
-  .cx-site b small, .cx-why-b { font-size: 15px; }
+  .cx-site { font-size: 11px; letter-spacing: .08em; gap: 4px; padding: 3px 6px; }
+  .cx-site { padding: 5px 7px 6px; gap: 3px; }
+  .cx-site b { font-size: 18px; }
+  .cx-site b small { font-size: 11px; }
+  .cx-why-b { font-size: 15px; }
   .cx-why-b { padding: 6px 8px; gap: 6px; }
   .cx-mark { left: 50%; transform: translateX(-50%); bottom: 8px; width: max-content; max-width: calc(100% - 24px); padding: 7px 8px; font-size: 15px; letter-spacing: .03em; }
   .cx-tools { top: 12px; right: 12px; }

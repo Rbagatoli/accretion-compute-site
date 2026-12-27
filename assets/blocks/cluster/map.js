@@ -19,7 +19,7 @@
 
   const QUIET = `
 uniform vec4 uLab[7]; uniform float uLabK[7];
-float quiet(){ float a = 1.; for (int i = 0; i < 7; i++) { if (uLabK[i] > 0.) { vec2 d = max(abs(gl_FragCoord.xy - uLab[i].xy) - uLab[i].zw, 0.); a *= 1. - uLabK[i] * (1. - smoothstep(0., 20. * uPx, length(d))); } } return a; }
+float quiet(float s){ float a = 1.; /* s: how much a tag (the first six) dims what lies behind it; the land shows through more than the bright links */ for (int i = 0; i < 7; i++) { if (uLabK[i] > 0.) { float tag = i < 6 ? 1. : 0.; vec2 d = max(abs(gl_FragCoord.xy - uLab[i].xy) - uLab[i].zw, 0.); a *= 1. - uLabK[i] * mix(1., s, tag) * (1. - smoothstep(0., mix(20., 5., tag) * uPx, length(d))); } } return a; }
 `;
   const TV = `#version 300 es
 precision highp float; layout(location=0) in vec3 aP; layout(location=1) in vec4 aN; uniform mat4 uVP; uniform vec3 uCam; uniform float uBias; /* metres nearer to the eye, in depth only: over the site's own ground */ out vec3 vP; out vec3 vN; void main(){ vP = aP; vN = aN.xyz; gl_Position = uVP * vec4(aP, 1.); if (uBias > 0.) { vec4 b = uVP * vec4(aP + normalize(uCam - aP) * uBias, 1.); if (b.w > 1.) gl_Position.z = b.z / b.w * gl_Position.w; } }`;
@@ -40,7 +40,7 @@ void main(){
   vec3 nn = normalize(vN); float sh = clamp(dot(nn, normalize(vec3(-.55, .78, .30))), 0., 1.);
   float a = (max(minor * .24, fine * .15) + major * .5 + grid * .075) * uLine; a *= .6 + .6 * sh; a = a * (1. + pool * 1.6) + pool * uFill;
   float fog = 1. - smoothstep(uFar * .42, uFar, length(vP - uCam)), edge = 1. - smoothstep(uEdge.x, uEdge.y, length(vP.xz)), tone = (sh - .62) * uRelief;
-  float k = clamp(a + tone, 0., 1.) * fog * edge * quiet();
+  float k = clamp(a + tone, 0., 1.) * fog * edge * quiet(.05);
   oc = vec4(mix(uBg, uInk, k), uMode == 0 ? 1. : cover);
 }`;
   // ribbons on the land: the links and the lease ring
@@ -59,7 +59,7 @@ float comet(float t, float head){ float dt = head - t, k = dt >= 0. && dt < uHd.
 void main(){
   float e = uSoft > .5 ? exp(-vS * vS * 3.2) : 1. - smoothstep(.45, 1., abs(vS)), a = uA + uComet * (comet(vT, uHd.x) + comet(1. - vT, uHd.y));
   if (uFall.z > 0.) { float q = length(vX - uFall.xy) - uFall.z; a = a * smoothstep(-20., 260., q) + uFall.w * exp(-pow((q - 150.) / 110., 2.)); }
-  oc = vec4(uInk, clamp(a, 0., 1.) * e * quiet());
+  oc = vec4(uInk, clamp(a, 0., 1.) * e * quiet(.66));
 }`;
   const SV = `#version 300 es
 precision highp float; layout(location=0) in vec2 aC; layout(location=1) in vec4 aP; layout(location=2) in vec4 aK; /* phase, brightness, size x, ring x */ uniform mat4 uVP; uniform vec2 uRes; uniform float uFocal; uniform vec2 uLim; out vec2 vO; flat out vec4 vK;
