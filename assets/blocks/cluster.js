@@ -302,11 +302,11 @@
     function wake() { if (!raf && !dead) raf = requestAnimationFrame(tick); } function fail() { dead = true; G = null; root.classList.remove("is-gl"); labBox.innerHTML = ""; leads.innerHTML = ""; showStill(); }
     cv.addEventListener("webglcontextlost", (e) => { e.preventDefault(); fail(); });
     new IntersectionObserver((es) => { near = es[0].isIntersecting; if (near) { t0 = 0; wake(); } }, { rootMargin: "60px 0px" }).observe(stage); let rz = 0; new ResizeObserver(() => { cancelAnimationFrame(rz); rz = requestAnimationFrame(size); }).observe(stage); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { sizeOK = false; size(); });
-    // ---- hands. Mouse: drag turns, Ctrl + wheel zooms. Fingers: one finger sideways turns, and the page keeps its own scroll up and down; two fingers zoom,
+    // ---- hands. Mouse: drag turns, Ctrl + wheel zooms. Fingers: one finger turns and tilts, and only a swipe close to straight up or down is the page's scroll; two fingers zoom,
     //      move and twist at the place they hold; zoomed in, one finger moves the map (cluster) or turns and tilts the site (standalone). What a finger set stays.
-    const pts = new Map(); let moved = 0, movedAt = 0, sx0 = 0, sy0 = 0, g2 = null, own = false /* this touch is ours, not the page's scroll */, side = 1, grab = null;
+    const pts = new Map(); let moved = 0, movedAt = 0, sx0 = 0, sy0 = 0, g2 = null, own = false /* this touch is ours, not the page's scroll */, side = 1, grab = null, rest = 0 /* a finger that rests on the picture for a moment has taken hold of it */;
     const ZIN = () => phone() || mine ? st.view === "cluster" ? -1.3 : -.95 : -.65, close2 = () => off.zoom < -.04;
-    function mark() { root.classList.toggle("is-near", mine && close2()); const on = Math.abs(off.zoom) > .04 || mine && (st.view === "solo" && Math.abs(off.yaw) + Math.abs(off.pitch) > .1 || Math.hypot(off.x, off.z) > (st.view === "solo" ? 4 : 60)); if (resetB.classList.contains("on") !== on) { resetB.classList.toggle("on", on); sizeOK = false; } }
+    function mark() { root.classList.toggle("is-near", mine && close2()); const on = Math.abs(off.zoom) > .04 || mine && (st.view === "solo" && Math.abs(off.yaw) + Math.abs(off.pitch) > .1 || st.view === "cluster" && Math.abs(off.pitch) > .12 || Math.hypot(off.x, off.z) > (st.view === "solo" ? 4 : 60)); if (resetB.classList.contains("on") !== on) { resetB.classList.toggle("on", on); sizeOK = false; } }
     function keepIn() { const m = st.view === "cluster" ? 2500 * (1 - Math.exp(Math.min(0, off.zoom))) : 60 + 110 * (1 - Math.exp(Math.min(0, off.zoom))), r = Math.hypot(off.x, off.z); if (r <= m) return false; off.x *= m / r; off.z *= m / r; return true; }
     /* the point of the map's plane under a place on the screen */
     function ground(x, y) { const yaw = C[3] + off.yaw, d = Math.exp(C[5] + off.zoom), p = clamp(C[4] + off.pitch, .12, 1.25), t = Math.tan(C[6] / 2), nx = (2 * x * dpr / W - 1 - C[7]) * t * W / H, ny = (1 - 2 * y * dpr / H - C[8]) * t, sy = Math.sin(yaw), cy = Math.cos(yaw), sp = Math.sin(p), cp = Math.cos(p), dy = -sp + cp * ny; if (dy > -.12) return null; const k = d * sp / -dy; return [C[0] + off.x + d * sy * cp + (-sy * cp + cy * nx - sy * sp * ny) * k, C[2] + off.z + d * cy * cp + (-cy * cp - sy * nx - cy * sp * ny) * k]; }
@@ -316,8 +316,9 @@
     const pair = () => { const [a, b] = [...pts.values()]; return { q: at2((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), d: Math.max(24, Math.hypot(a[0] - b[0], a[1] - b[1])), a: Math.atan2(b[1] - a[1], b[0] - a[0]) }; };
     function fresh() { g2 = null; grab = null; off.vx = off.vz = off.vy = 0; if (pts.size === 2) { g2 = pair(); g2.w = ground(g2.q[0], g2.q[1]); own = true; } }
     const down = (e) => {
-      const touch = e.pointerType !== "mouse"; if (touch && fl) return; if (pts.size > 1) return; if (!pts.size) { moved = 0; own = touch && mine && close2(); sx0 = e.clientX; sy0 = e.clientY; const r = stage.getBoundingClientRect(); side = st.view === "cluster" && e.clientY - r.top < r.height * .42 ? -1 : 1; } pts.set(e.pointerId, [e.clientX, e.clientY]);
+      const touch = e.pointerType !== "mouse"; if (touch && fl) return; if (pts.size > 1) return; if (!pts.size) { moved = 0; own = touch && mine && close2(); sx0 = e.clientX; sy0 = e.clientY; const r = stage.getBoundingClientRect(); side = st.view === "cluster" && e.clientY - r.top < r.height * .46 ? -1 : 1; } pts.set(e.pointerId, [e.clientX, e.clientY]);
       if (!touch) cv.setPointerCapture(e.pointerId); held = true; orbit = 0; off.vy = 0; if (touch) { zt = null; home = false; fresh(); } root.classList.add("is-drag"); if (!popPin) closePop();
+      clearTimeout(rest); if (touch && !own) rest = setTimeout(() => { if (pts.size === 1 && moved < 6 && !fl) own = true; }, 240);
     };
     const move = (e) => {
       const p = pts.get(e.pointerId); if (!p) return; const dx = e.clientX - p[0], dy = e.clientY - p[1]; p[0] = e.clientX; p[1] = e.clientY; moved += Math.abs(dx) + Math.abs(dy); movedAt = e.timeStamp; if (fl) return;
@@ -326,13 +327,13 @@
         const n = pair(); let t = n.a - g2.a; t = Math.atan2(Math.sin(t), Math.cos(t)); mine = true; off.zoom = clamp(off.zoom + Math.log(g2.d / n.d), ZIN(), .45); if (st.view === "cluster") C[3] += t; else off.yaw += t;
         const cut = slide(n.q, n.q[0] - g2.q[0], n.q[1] - g2.q[1], g2.w); g2 = { q: n.q, d: n.d, a: n.a, w: cut || !g2.w ? ground(n.q[0], n.q[1]) : g2.w }; off.vx = off.vz = 0; mark(); wake(); return;
       }
-      if (!own) { const X = Math.abs(e.clientX - sx0), Y = Math.abs(e.clientY - sy0); if (X < 5 || X < Y) return; own = true; }
-      if (st.view === "cluster") { if (mine && close2()) { const q = at2(p[0], p[1]); if (!grab) { grab = ground(q[0] - dx, q[1] - dy); } if (slide(q, dx, dy, grab)) grab = ground(q[0], q[1]); } else { const a = -dx * .0056 * side; C[3] += a; off.vy = off.vy * .6 + a * 24; } }
+      if (!own) { const X = Math.abs(e.clientX - sx0), Y = Math.abs(e.clientY - sy0); if (X < 4 || X < Y * .5) return; own = true; }
+      if (st.view === "cluster") { if (mine && close2()) { const q = at2(p[0], p[1]); if (!grab) { grab = ground(q[0] - dx, q[1] - dy); } if (slide(q, dx, dy, grab)) grab = ground(q[0], q[1]); } else { const a = -dx * .0056 * side; C[3] += a; off.vy = off.vy * .6 + a * 24; mine = true; off.pitch = clamp(off.pitch + dy * .0032, -.3, .4); } }
       else { mine = true; const a = -dx * .0062; off.yaw += a; off.vy = off.vy * .6 + a * 24; off.pitch = clamp(off.pitch + dy * .0034, -.3, .7); }
       mark(); wake();
     };
     let dragged = 0;
-    const up = (e) => { if (!pts.delete(e.pointerId)) return; const touch = e.pointerType !== "mouse"; if (moved >= 9) dragged = e.timeStamp; if (pts.size) { moved = 99; if (touch) fresh(); return; } held = false; idle = 0; g2 = grab = null; if (e.timeStamp - movedAt > 90) off.vy = off.vx = off.vz = 0; root.classList.remove("is-drag"); if (e.type === "pointerup" && moved < 9 && e.currentTarget === cv) tap(e); };
+    const up = (e) => { if (!pts.delete(e.pointerId)) return; clearTimeout(rest); const touch = e.pointerType !== "mouse"; if (moved >= 9) dragged = e.timeStamp; if (pts.size) { moved = 99; if (touch) fresh(); return; } held = false; idle = 0; g2 = grab = null; if (e.timeStamp - movedAt > 90) off.vy = off.vx = off.vz = 0; root.classList.remove("is-drag"); if (e.type === "pointerup" && moved < 9 && e.currentTarget === cv) tap(e); };
     [cv, labBox].forEach((n) => { const t = (f) => n === cv ? f : (e) => { if (e.pointerType !== "mouse") f(e); }; n.addEventListener("pointerdown", t(down)); n.addEventListener("pointermove", t(move)); n.addEventListener("pointerup", t(up)); n.addEventListener("pointercancel", t(up)); });
     labBox.addEventListener("click", (e) => { if (dragged && e.timeStamp - dragged < 400) { e.stopPropagation(); e.preventDefault(); } }, true);   // a drag that began on a name is not a tap on it
     /* two fingers, or a drag that is already ours, never scroll or zoom the page */
