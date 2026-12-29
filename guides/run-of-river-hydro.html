@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <script>/* the old github.io copy forwards to the same page on the real domain */(function(){var l=location;if(/\.github\.io$/.test(l.hostname)){var p=l.pathname.replace(/^\/accretion-compute-site\/?/,"").replace(/\.html$/,"").replace(/^index$/,"");l.replace("https://accretioncompute.com/"+p+l.search+l.hash)}})()</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Run of River Hydro: How It Works, Month by Month | Accretion</title>
+  <meta name="description" content="Run of river hydro makes power from the river as it arrives. See output by month at 340 US plants, what backup a steady load needs, and FERC license terms.">
+  <link rel="canonical" href="https://accretioncompute.com/guides/run-of-river-hydro">
+  <meta name="theme-color" content="#050506">
+  
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Accretion Compute">
+  <meta property="og:title" content="What Is Run of River Hydro, and How Steady Is Its Power?">
+  <meta property="og:description" content="Run of river hydro makes power from the river as it arrives. See output by month at 340 US plants, what backup a steady load needs, and FERC license terms.">
+  <meta property="og:url" content="https://accretioncompute.com/guides/run-of-river-hydro">
+  <meta property="og:image" content="https://accretioncompute.com/assets/og/run-of-river-hydro.png?v=7e61a7b2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Michroma&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@125,100..300&display=block">
+  <script>(function(){var t;try{t=localStorage.getItem("ac-theme")}catch(e){}t=t==="light"?"light":"dark";var d=document.documentElement;d.setAttribute("data-theme",t);d.classList.add("js");var m=document.querySelector("meta[name=theme-color]");if(m)m.content=t==="dark"?"#050506":"#ffffff"})()</script>
+  <link rel="stylesheet" href="../styles.css?v=afd1eea9">
+  <script src="../site.js?v=afd1eea9" defer></script>
+</head>
+<body class="page-run-of-river-hydro">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="bar" data-bar>
+    <div class="bar-in">
+      <a class="bar-mark" href="../" aria-label="Accretion Compute home">
+        <img class="for-light" src="../assets/logos/accretion-compute-wordmark-black.svg" alt="" width="1320" height="122">
+        <img class="for-dark" src="../assets/logos/accretion-compute-wordmark-white.svg" alt="" width="1320" height="122">
+      </a>
+      <div class="mode" role="group" aria-label="Color theme">
+        <button type="button" data-theme-set="light" aria-label="White theme" aria-pressed="false"><i></i></button>
+        <button type="button" data-theme-set="dark" aria-label="Black theme" aria-pressed="true"><i></i></button>
+      </div>
+      <button class="bar-toggle" type="button" aria-expanded="false" aria-controls="nav" data-nav-toggle>
+        <span class="sr">Menu</span><i></i><i></i>
+      </button>
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="../how-it-works">How it works</a>
+        <a href="../capacity">Capacity</a>
+        <a href="../energy">Energy</a>
+        <a href="../sites">Site selection</a>
+        <a href="../partners">Partners</a>
+        <a href="../site-model">Site model</a>
+        <a href="../about">About</a>
+        <a class="nav-cta" href="../contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+<section class="pagehead guidehead dark">
+  <div class="pagehead-disk"><svg viewBox="-500 -500 1000 1000" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="dk-glow">
+      <stop offset="0" stop-color="currentColor" stop-opacity="0.22"/>
+      <stop offset="0.18" stop-color="currentColor" stop-opacity="0.08"/>
+      <stop offset="0.5" stop-color="currentColor" stop-opacity="0.025"/>
+      <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="dk-h" x1="0" x2="1">
+      <stop offset="0" stop-color="currentColor" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="currentColor"/>
+      <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="dk-v" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="currentColor" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="currentColor"/>
+      <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <circle r="500" fill="url(#dk-glow)"/>
+  <g transform="rotate(-8) scale(1 0.26)" fill="none" stroke="currentColor">
+    <circle class="spin" r="470" stroke-opacity="0.07" stroke-width="3" stroke-dasharray="2 22"/>
+    <circle class="spin rev" r="400" stroke-opacity="0.12" stroke-width="2" stroke-dasharray="120 60 8 60"/>
+    <circle class="spin fast" r="330" stroke-opacity="0.16" stroke-width="2.5" stroke-dasharray="3 14"/>
+    <circle class="spin" r="265" stroke-opacity="0.22" stroke-width="2" stroke-dasharray="180 40 20 40"/>
+    <circle class="spin rev fast" r="205" stroke-opacity="0.3" stroke-width="3" stroke-dasharray="2 9"/>
+    <circle class="spin fast" r="150" stroke-opacity="0.38" stroke-width="2" stroke-dasharray="90 30"/>
+    <circle r="470" stroke-opacity="0.05"/>
+    <circle r="330" stroke-opacity="0.07"/>
+    <circle r="205" stroke-opacity="0.1"/>
+  </g>
+  <g class="pulse">
+    <rect x="-150" y="-0.8" width="300" height="1.6" fill="url(#dk-h)" opacity="0.9"/>
+    <rect x="-0.8" y="-46" width="1.6" height="92" fill="url(#dk-v)" opacity="0.8"/>
+    <circle r="9" fill="currentColor" opacity="0.2"/>
+    <circle r="3.2" fill="currentColor"/>
+  </g>
+</svg></div>
+  <div class="wrap">
+    <p class="crumbs"><a href="../">Home</a> / <a href="../guides">Guides</a> / Run-of-river hydro</p>
+    <p class="eyebrow">Power</p>
+    <h1>What Is Run of River Hydro, and How Steady Is Its Power?</h1>
+    <p class="lede">For owners of existing run-of-river plants, and for anyone asking whether that power can carry a load that never switches off.</p>
+    <p class="meta-row">Updated <time datetime="2026-12-28">December 28, 2026</time> · By <a href="/about">Accretion Compute team</a> · 7 min read</p>
+  </div>
+</section>
+
+<section class="band tight guide-band">
+  <div class="wrap">
+<article class="seo-guide" data-page-type="guide">
+
+
+<section class="quick-answer" id="quick-answer"><p class="label">Quick answer</p><p>Run of river hydro makes electricity from a river's flow as it arrives, with little or no water stored behind a dam. Output rises and falls with the river. At 340 US plants we checked, 2023 and 2024 output averaged 55.6% of capacity in April and 26.4% in October, so a constant load needs backup.</p></section>
+<nav class="toc" aria-label="On this page"><p class="label">On this page</p><ol><li><a href="#what-run-of-river-means">What it means</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#run-of-river-vs-dam">Run of river vs dam</a></li><li><a href="#output-by-month">Output by month</a></li><li><a href="#constant-load">Serving a constant load</a></li><li><a href="#ferc-license">FERC license and power sales</a></li><li><a href="#costs-and-earnings">Costs and earnings</a></li><li><a href="#canada">Run of river in Canada</a></li><li><a href="#product-fit">Where Accretion fits</a></li><li><a href="#faq">FAQ</a></li></ol></nav>
+<p>If you own a run-of-river plant, you know its habits: full in spring, thin by September. It is harder to find out how it compares with others, and what a buyer who needs power every hour would ask you to add.</p>
+<p>We worked from public federal data, mainly two Oak Ridge National Laboratory (ORNL) files: its 2026 hydropower plant database and its monthly generation record. Our guide to <a href="/guides/hydroelectric-data-centers">hydroelectric data centers</a> covers hydro and AI campuses more widely.</p>
+<h2 id="what-run-of-river-means">What does run of river mean?</h2>
+<p>Run of river means the plant passes water downstream at about the rate it comes in. The U.S. Energy Information Administration (EIA) defines a run-of-river plant as a low-head plant "using the flow of a stream as it occurs and having little or no reservoir capacity for storage."</p>
+<p>FERC, which licenses non-federal hydro, uses the term as an operating rule. In a 2019 staff review of a Massachusetts plant it means that, at any point in time, outflow approximates inflow. The pool stays level, so the owner can't save water for a better price.</p>
+<p>The Department of Energy also uses the term for a layout: a diversion plant, where a canal or pipe carries part of the river to the turbines. Your license says which meaning binds you.</p>
+<p>The type is common. ORNL's 2026 database lists over 700 US plants as run-of-river, with about 19,000 MW between them. Over 660 of those are under 50 MW, and the median plant is 2.3 MW. More than half of the plants with a known start year began running before 1960. Over 750 more plants have no mode on file, so the true count is probably higher.</p>
+<h2 id="how-it-works">How does run of river hydro work?</h2>
+<p>The river falls through a turbine, and the turbine spins a generator. Power depends on the flow and the height of the fall, called the head.</p>
+<ol><li>A weir, low dam or intake directs part of the river toward the plant.</li><li>A canal or a closed pipe called a penstock carries the water to the powerhouse.</li><li>The turbines run while the flow sits between their lowest and highest workable rates.</li><li>The water returns to the river below the plant. Some flow often has to stay in the natural channel for fish.</li></ol>
+<p>At the Massachusetts plant, FERC staff found the turbine could use flows from 90 to about 190 cubic feet per second. Average monthly river flow ran from about 140 in August to over 500 in March. Water outside that range spills over the dam and earns nothing.</p>
+<h2 id="run-of-river-vs-dam">Run of river vs dam: what is the difference?</h2>
+<p>The difference is stored water. Many run-of-river plants do have a dam, but it only raises the water level to create head. A storage dam also holds back water for later use.</p>
+<p>Between the two sits run of river with pondage. Pondage is the water backed up behind the dam. The Bonneville Power Administration says those pools on the Columbia system vary only three to five feet in normal operation. That can move some output from night to afternoon, but not from April to October.</p>
+<p>More storage doesn't mean a higher average. In ORNL's 2026 database the median run-of-river plant has a long-run capacity factor of 43.9%, against 37.1% for plants run for peak hours. The gap in averages has narrowed since 2018.</p>
+<div class="table-wrap"><table class="compare-table"><caption>Run of river, run of river with pondage and a storage reservoir, feature by feature</caption><thead><tr><th scope="col">Feature</th><th scope="col">Run of river</th><th scope="col">Run of river with pondage</th><th scope="col">Storage reservoir</th></tr></thead><tbody><tr><th scope="row">Water held back</th><td>Little or none</td><td>A shallow pool, often a few feet of range</td><td>A deep pool that can hold weeks or months of flow</td></tr><tr><th scope="row">What sets the output</th><td>The river at that hour</td><td>The river that day, shaped a little</td><td>The operator's release schedule</td></tr><tr><th scope="row">Power it can shift</th><td>None</td><td>Some, between hours of the day</td><td>From wet months to dry months</td></tr><tr><th scope="row">What happens in a dry month</th><td>Output drops and can stop</td><td>Output drops, but can be bunched into fewer hours</td><td>The pool is drawn down to keep running</td></tr><tr><th scope="row">Water rule to expect</th><td>Outflow tracks inflow</td><td>Limits on pool swing</td><td>Release and refill targets</td></tr></tbody></table></div>
+<h2 id="output-by-month">How steady is run of river hydro through the year?</h2>
+<p>Not very: across our sample, April output was about twice October output. The sample is the 340 non-federal US plants that ORNL lists as run-of-river, from 1 MW up to 50 MW, with complete monthly records for 2023 and 2024. Capacity factor is output as a share of what the plants could make at full power.</p>
+<div class="table-wrap"><table class="compare-table"><thead><tr><th scope="col">Month</th><th scope="col">Average capacity factor, 2023 and 2024</th></tr></thead><tbody><tr><th scope="row">January</th><td>51.2%</td></tr><tr><th scope="row">February</th><td>48.9%</td></tr><tr><th scope="row">March</th><td>50.5%</td></tr><tr><th scope="row">April</th><td>55.6%</td></tr><tr><th scope="row">May</th><td>53.3%</td></tr><tr><th scope="row">June</th><td>39.7%</td></tr><tr><th scope="row">July</th><td>38.5%</td></tr><tr><th scope="row">August</th><td>34.5%</td></tr><tr><th scope="row">September</th><td>26.9%</td></tr><tr><th scope="row">October</th><td>26.4%</td></tr><tr><th scope="row">November</th><td>32.9%</td></tr><tr><th scope="row">December</th><td>42.9%</td></tr></tbody></table></div>
+<p>The two years together averaged 41.8%. ORNL's July 2026 update adds 2025, still preliminary: 336 of these plants averaged 37.5%, from 55.0% in April to 20.8% in September.</p>
+<p>A group average hides the hard part. About 4 in 10 of these plants had at least one month with no net output. The data doesn't say why. Among the plants that ran every month, the median plant's worst month came in at 15.8% of capacity, against a typical average near 49%.</p>
+<p>The season also depends on the river. In Washington, Oregon and Idaho the high month was May at 68.7% and the low was September at 24.3%. In New England the high was April at 70.6% and the low was October at 34.0%.</p>
+<aside class="callout"><p>Our method: the group's monthly net generation divided by its total capacity and the hours in the month. We left out nine plants with no net output over the two years, and earlier years because most of these plants share identical monthly patterns there, which points to estimates. Two years is a short record, so use at least ten of your own.</p></aside>
+<h2 id="constant-load">What does a run-of-river plant need to serve a round-the-clock load?</h2>
+<p>It needs a load sized to the low season and a second source that can carry the whole load when the river can't. Take a 10 MW plant that follows the monthly averages above, about 2.6 MW in October. The arithmetic is ours.</p>
+<ul><li><strong>A constant 3 MW load</strong> falls short only in September and October. Backup supplies about 490 MWh a year, or 1.9% of the energy.</li><li><strong>A constant 4 MW load</strong> falls short from June through November. Backup supplies about 3,000 MWh, or 8.6%.</li></ul>
+<p>Treat those figures as a minimum. At the 2025 averages, the 3 MW load would need backup for 5.7% of its energy, not 1.9%. Monthly averages also hide dry weeks, and one plant is rougher than 340 together. Three sources can fill the gap:</p>
+<ul><li><strong>Batteries</strong> cover hours. They can't cover a season: a 3 MW load uses about 2,200 MWh in an average month.</li><li><strong>A grid connection</strong> covers the dry months at grid prices, if the utility will commit to standby service.</li><li><strong>On-site gas generation</strong> covers the same months without the grid, as in <a href="/guides/gas-powered-data-centers">gas-powered data centers</a>.</li></ul>
+<p>An AI company should ask what runs in the worst month. A site that takes river power <a href="/guides/behind-the-meter-data-centers">behind the meter</a> should show the flow record and the backup plan together.</p>
+<h2 id="ferc-license">What does a FERC license say about who buys the power?</h2>
+<p>A license mostly governs the water, the works and the land, but three federal rules matter when you change buyers.</p>
+<ul><li><strong>A sale that outlasts the license needs approval.</strong> Under 16 U.S.C. 815, a contract to sell power beyond the license's end date needs joint approval from FERC and the state utility commission, if the state has one. A new licensee then has to honor it.</li><li><strong>Physical changes can need an amendment.</strong> 18 CFR 4.200 covers changes to a project's physical features, boundary or plans.</li><li><strong>Direct sales are mostly a state matter.</strong> The Federal Power Act covers interstate transmission and wholesale sales and, with listed exceptions, no other sale (16 U.S.C. 824). Selling straight to a neighbor may count as a retail sale, so check your state's rules first. If the buyer also uses the grid, FERC rules can apply too.</li></ul>
+<p>You must tell FERC whether you will seek a new license five to five and a half years before the old one expires, and file the application at least 24 months before. FERC has used a 40-year default term since October 2017. If the new license is late, the law has FERC issue annual licenses on the old terms.</p>
+<p>ORNL's database shows over 190 run-of-river plants under 50 MW, about 1,100 MW in all, with FERC licenses expiring between now and the end of 2036.</p>
+<p>Some plants of 10 MW or less hold an exemption instead. Exemptions don't expire, though FERC can require changes or revoke one. This is not legal or tax advice.</p>
+<h2 id="costs-and-earnings">What does a run-of-river plant cost to run, and what does it earn?</h2>
+<p>Plants of 10 MW or less cost more per kWh to run. ORNL's 2026 market report puts utility-owned plants of that size at about 5 to 7 cents per kWh from 2010 to 2024, in 2024 dollars. Bigger plants ran from 0.8 to 2 cents.</p>
+<p>Earnings vary more. ORNL's 2023 edition tracked 12 plants in four organized markets, most of them run-of-river. Average yearly revenue from 2018 to 2022 ranged from $69 to $313 per kW of capacity, in 2022 dollars.</p>
+<p>EIA reported in February 2026 that average 2025 wholesale prices rose by $29 per MWh in New England and fell by $14 at the main Northwest hub. Before a contract ends, compare your cost per kWh with that price and with what a buyer next door would pay.</p>
+<h2 id="canada">Where is run-of-river hydro used in Canada?</h2>
+<p>British Columbia buys power from many run-of-river plants. The Canada Energy Regulator says hydro made 87% of the province's electricity in 2023. Part of it came through 119 purchase agreements with independent producers, which mostly operate run-of-river projects.</p>
+<p>Ontario is re-contracting existing hydro plants of every type. Its grid operator, IESO, offers plants up to 10 MW contracts that run through April 30, 2043, with no application deadline. A second program, with rules dated April 23, 2026, covers eligible plants above 10 MW. Those plants must feed the grid directly and generally can't sit behind a meter or have a contract with another buyer.</p>
+<section class="product-fit" id="product-fit"><h2>When does run-of-river hydro fit an Accretion Compute site?</h2>
+<p>Accretion Compute builds AI data center capacity at the source of energy and leases it to AI companies on multi-year terms. Hydro is one of the firm energy sources we build on, when the water record and the backup hold up for the whole lease. Compute goes in as factory-built modules of about 1 MW each, or in larger halls on big sites. You keep the environmental credits you hold today. You earn revenue on output that earns little or nothing now. You get a land lease and put no capital into the data center. Plan on about 5 acres plus 1.2 acres per MW, and less where there is no gas yard and no engines, as our <a href="/site-model">site model</a> shows. Send your plant's location and monthly output through <a href="/submit-a-site">Submit a site</a> for a free site sizing by email: power, land and what they could earn each year, with the math shown. It is an estimate, not an offer, at no cost.</p>
+<p class="fit-head">Good fit if</p><ul class="fits"><li>Your low-season output, with backup, supports about 1 MW or more for the whole lease term</li><li>You have output that is free to sell now, or a power contract that is about to end</li><li>There is buildable land near the plant, outside the project boundary, with fiber within reach and room for backup generation</li></ul>
+<p class="fit-head">Probably not a fit if</p><ul class="not-a-fit"><li>Your output is committed for years ahead, or the supply is free for only about two years or less</li><li>The plant stops for long dry spells and the site has no room or fuel for backup</li><li>You need someone to pay for dam repairs, new turbines or relicensing; we do not fund the owner's own works</li></ul>
+<p class="cta-row"><a class="cta-button" href="/submit-a-site?utm_source=seo&amp;utm_medium=organic&amp;utm_campaign=run-of-river-hydro&amp;utm_content=product_section">Get a free site sizing</a></p></section>
+<section class="faq" id="faq"><h2>Frequently asked questions</h2>
+<h3>Does run of river hydro need a dam?</h3><p>Not always. The Department of Energy notes that a diversion plant, which it also calls run-of-river, may not require a dam at all. It sends part of the river through a canal or pipe and returns it lower down. Many run-of-river plants do have a low dam or weir, which raises the water to create head.</p>
+<h3>What is the capacity factor of run of river hydro?</h3><p>The median US run-of-river plant has a long-run capacity factor of 43.9%, based on 649 plants in Oak Ridge National Laboratory's 2026 database. The month matters more than the average. At 340 plants under 50 MW, the 2023 and 2024 figures ran from 26.4% in October to 55.6% in April. Your river can sit well outside that range, so use your own meter data.</p>
+<h3>What are the disadvantages of run of river hydro?</h3><p>The main one is that you can't choose when the power comes. Output can stop in a dry season. Water above the turbine's limit spills unused. Plants of 10 MW or less also cost more per kWh to run than bigger ones.</p>
+<h3>Is run of river hydro reliable enough for baseload power?</h3><p>It can supply part of a constant load, up to what the river gives in the low season. In our example, a 10 MW plant following the 2023 and 2024 monthly averages could carry a constant 2.5 MW without a short month. At the 2025 averages, the same load would have run short in September and October. Plan for something else to run in dry months and outages.</p>
+<h3>How long does a FERC license last for a run of river plant?</h3><p>FERC's default is 40 years for original and new licenses at non-federal dams, under a policy in force since October 26, 2017. It can set a shorter or longer term. Older licenses may carry other terms. Plants that hold an exemption in place of a license have no expiry date.</p>
+</section>
+<section class="sources"><h2>Sources</h2><ul><li><a href="https://hydrosource.ornl.gov/data/datasets/eha-plant-2026/" rel="noopener" target="_blank">Oak Ridge National Laboratory, Existing Hydropower Assets (EHA) Plant Database, 2026 (dataset, published July 6, 2026) (checked 2026-12-21)</a></li><li><a href="https://www.osti.gov/biblio/2583767" rel="noopener" target="_blank">Oak Ridge National Laboratory, Existing Hydropower Assets (EHA) Monthly Net Generation Plant Database, 2003-2024 (dataset, August 2025) (checked 2026-12-21)</a></li><li><a href="https://hydrosource.ornl.gov/data/datasets/eha-net-generation-plant-database-2003-2025/" rel="noopener" target="_blank">Oak Ridge National Laboratory, Existing Hydropower Assets (EHA) Net Generation Plant Database, 2003-2025, monthly file (dataset, July 2026) (checked 2026-12-21)</a></li><li><a href="https://www.eia.gov/tools/glossary/index.php?id=R" rel="noopener" target="_blank">U.S. Energy Information Administration, Glossary, run-of-river hydroelectric plant (checked 2026-12-21)</a></li><li><a href="https://www.ferc.gov/sites/default/files/2020-06/P-9100-040-EA.pdf" rel="noopener" target="_blank">Federal Energy Regulatory Commission, Environmental Assessment for Hydropower License, Project No. 9100-040, Massachusetts (December 2019) (checked 2026-12-21)</a></li><li><a href="https://www.energy.gov/cmei/water/types-hydropower-plants" rel="noopener" target="_blank">U.S. Department of Energy, Types of Hydropower Plants (last updated March 5, 2026) (checked 2026-12-21)</a></li><li><a href="https://www.bpa.gov/-/media/Aep/power/hydropower-data-studies/columbia_river_inside_story.pdf" rel="noopener" target="_blank">Bonneville Power Administration, U.S. Army Corps of Engineers and Bureau of Reclamation, The Columbia River System Inside Story, second edition (April 2001) (checked 2026-12-21)</a></li><li><a href="https://www.hydropower.org/iha/discover-types-of-hydropower" rel="noopener" target="_blank">International Hydropower Association, Types of hydropower (checked 2026-12-21)</a></li><li><a href="https://www.energy.gov/sites/default/files/2023-09/U.S.%20Hydropower%20Market%20Report%202023%20Edition.pdf" rel="noopener" target="_blank">U.S. Department of Energy and Oak Ridge National Laboratory, U.S. Hydropower Market Report, 2023 Edition (checked 2026-12-21)</a></li><li><a href="https://hydrosource.ornl.gov/publications/u-s-hydropower-market-report-2026-update-publication/" rel="noopener" target="_blank">Oak Ridge National Laboratory, U.S. Hydropower Market Report, 2026 Edition, ORNL/TM-2026/4807 (September 2026) (checked 2026-12-21)</a></li><li><a href="https://www.eia.gov/todayinenergy/detail.php?id=67106" rel="noopener" target="_blank">U.S. Energy Information Administration, Today in Energy: U.S. wholesale day-ahead electricity prices rose in 2025 (February 2, 2026) (checked 2026-12-21)</a></li><li><a href="https://uscode.house.gov/us/usc/t16/s815/" rel="noopener" target="_blank">16 U.S.C. 815, contracts to furnish power extending beyond the license period (Office of the Law Revision Counsel) (checked 2026-12-21)</a></li><li><a href="https://uscode.house.gov/us/usc/t16/s808/" rel="noopener" target="_blank">16 U.S.C. 808, new licenses and renewals (Office of the Law Revision Counsel) (checked 2026-12-21)</a></li><li><a href="https://uscode.house.gov/us/usc/t16/s824/" rel="noopener" target="_blank">16 U.S.C. 824, federal regulation of wholesale electric energy sales (Office of the Law Revision Counsel) (checked 2026-12-21)</a></li><li><a href="https://www.ecfr.gov/current/title-18/chapter-I/subchapter-B/part-16" rel="noopener" target="_blank">18 CFR 16.6 and 16.9, relicensing notice and application deadlines (eCFR, current as of December 17, 2026) (checked 2026-12-21)</a></li><li><a href="https://www.ecfr.gov/current/title-18/chapter-I/subchapter-B/part-4" rel="noopener" target="_blank">18 CFR 4.30, 4.106 and 4.200, exemptions and license amendments (eCFR, current as of December 17, 2026) (checked 2026-12-21)</a></li><li><a href="https://www.federalregister.gov/documents/2017/10/26/2017-23286/policy-statement-on-establishing-license-terms-for-hydroelectric-projects" rel="noopener" target="_blank">Federal Energy Regulatory Commission, Policy Statement on Establishing License Terms for Hydroelectric Projects (Federal Register, October 26, 2017) (checked 2026-12-21)</a></li><li><a href="https://www.cer-rec.gc.ca/en/data-analysis/energy-markets/renewable-energy-canada/provinces/renewable-power-canada-british-columbia.html" rel="noopener" target="_blank">Canada Energy Regulator, Renewable Power in Canada: British Columbia (modified March 25, 2026) (checked 2026-12-21)</a></li><li><a href="https://www.ieso.ca/Sector-Participants/Resource-Acquisition-and-Contracts/Small-Hydro-Program" rel="noopener" target="_blank">Independent Electricity System Operator (Ontario), Small Hydro Program (checked 2026-12-21)</a></li><li><a href="https://ieso.ca/-/media/Files/IESO/Document-Library/nhp/NHP-Rules-Version-1-0.pdf" rel="noopener" target="_blank">Independent Electricity System Operator (Ontario), Northern Hydro Program and Program Rules Version 1 (April 23, 2026) (checked 2026-12-21)</a></li><li><a href="/site-model" rel="noopener" target="_blank">Accretion Compute site model (checked 2026-12-21)</a></li></ul></section>
+<nav class="keep-reading" aria-label="Keep reading"><h2>Keep reading</h2><ul><li><a href="/submit-a-site">Submit a site for a free sizing</a></li><li><a href="/guides/hydroelectric-data-centers">Hydroelectric data centers: which kinds of hydro can run AI</a></li><li><a href="/guides/behind-the-meter-data-centers">Behind-the-meter data centers explained</a></li><li><a href="/guides/data-center-power-companies">Who sells power to AI campuses</a></li></ul></nav>
+</article>
+  </div>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://accretioncompute.com/guides/run-of-river-hydro#article", "image": "https://accretioncompute.com/assets/og/run-of-river-hydro.png", "headline": "What Is Run of River Hydro, and How Steady Is Its Power?", "description": "Run of river hydro makes power from the river as it arrives. See output by month at 340 US plants, what backup a steady load needs, and FERC license terms.", "datePublished": "2026-12-21", "dateModified": "2026-12-28", "author": {"@type": "Organization", "name": "Accretion Compute team", "url": "https://accretioncompute.com/about"}, "publisher": {"@type": "Organization", "name": "Accretion Compute", "url": "https://accretioncompute.com/", "logo": {"@type": "ImageObject", "url": "https://accretioncompute.com/icon-512.png"}}, "mainEntityOfPage": "https://accretioncompute.com/guides/run-of-river-hydro"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://accretioncompute.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://accretioncompute.com/guides"}, {"@type": "ListItem", "position": 3, "name": "What Is Run of River Hydro, and How Steady Is Its Power?", "item": "https://accretioncompute.com/guides/run-of-river-hydro"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does run of river hydro need a dam?", "acceptedAnswer": {"@type": "Answer", "text": "Not always. The Department of Energy notes that a diversion plant, which it also calls run-of-river, may not require a dam at all. It sends part of the river through a canal or pipe and returns it lower down. Many run-of-river plants do have a low dam or weir, which raises the water to create head."}}, {"@type": "Question", "name": "What is the capacity factor of run of river hydro?", "acceptedAnswer": {"@type": "Answer", "text": "The median US run-of-river plant has a long-run capacity factor of 43.9%, based on 649 plants in Oak Ridge National Laboratory's 2026 database. The month matters more than the average. At 340 plants under 50 MW, the 2023 and 2024 figures ran from 26.4% in October to 55.6% in April. Your river can sit well outside that range, so use your own meter data."}}, {"@type": "Question", "name": "What are the disadvantages of run of river hydro?", "acceptedAnswer": {"@type": "Answer", "text": "The main one is that you can't choose when the power comes. Output can stop in a dry season. Water above the turbine's limit spills unused. Plants of 10 MW or less also cost more per kWh to run than bigger ones."}}, {"@type": "Question", "name": "Is run of river hydro reliable enough for baseload power?", "acceptedAnswer": {"@type": "Answer", "text": "It can supply part of a constant load, up to what the river gives in the low season. In our example, a 10 MW plant following the 2023 and 2024 monthly averages could carry a constant 2.5 MW without a short month. At the 2025 averages, the same load would have run short in September and October. Plan for something else to run in dry months and outages."}}, {"@type": "Question", "name": "How long does a FERC license last for a run of river plant?", "acceptedAnswer": {"@type": "Answer", "text": "FERC's default is 40 years for original and new licenses at non-federal dams, under a policy in force since October 26, 2017. It can set a shorter or longer term. Older licenses may carry other terms. Plants that hold an exemption in place of a license have no expiry date."}}]}]}</script>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-in">
+      <div class="foot-brand">
+        <img class="for-light" src="../assets/logos/accretion-compute-horizontal-black.svg" alt="Accretion Compute" width="1430" height="300">
+        <img class="for-dark" src="../assets/logos/accretion-compute-horizontal-white.svg" alt="Accretion Compute" width="1430" height="300">
+        <p>AI compute, built at the source of energy.</p>
+      </div>
+      <nav class="foot-nav" aria-label="Footer">
+        <div>
+          <h2>Company</h2>
+          <a href="../about">About</a>
+          <a href="../partners">Partners</a>
+          <a href="../contact">Contact</a>
+          <a href="https://www.linkedin.com/company/accretion-compute" rel="noopener">LinkedIn</a>
+          <a href="https://www.crunchbase.com/organization/accretion-compute" rel="noopener">Crunchbase</a>
+        </div>
+        <div>
+          <h2>Platform</h2>
+          <a href="../how-it-works">How it works</a>
+          <a href="../capacity">Capacity</a>
+          <a href="../energy">Energy</a>
+          <a href="../sites">Site selection</a>
+          <a href="../guides">Guides</a>
+        </div>
+        <div>
+          <h2>More</h2>
+          <a href="https://protonminingco.com/" rel="noopener">Proton Mining</a>
+          <a href="../privacy">Privacy</a>
+        </div>
+      </nav>
+    </div>
+    <p class="foot-legal">&copy; 2026 Accretion Compute LLC.</p>
+  </footer>
+</body>
+</html>

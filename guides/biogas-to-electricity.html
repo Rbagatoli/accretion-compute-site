@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <script>/* the old github.io copy forwards to the same page on the real domain */(function(){var l=location;if(/\.github\.io$/.test(l.hostname)){var p=l.pathname.replace(/^\/accretion-compute-site\/?/,"").replace(/\.html$/,"").replace(/^index$/,"");l.replace("https://accretioncompute.com/"+p+l.search+l.hash)}})()</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Biogas to Electricity: kWh, Engines and Size | Accretion</title>
+  <meta name="description" content="Biogas to electricity, with the math: kWh per 1,000 cubic feet, per cow and per ton of food waste, which generator fits, and at what size power pays.">
+  <link rel="canonical" href="https://accretioncompute.com/guides/biogas-to-electricity">
+  <meta name="theme-color" content="#050506">
+  
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Accretion Compute">
+  <meta property="og:title" content="Biogas to Electricity: How Much Power Your Digester Can Make">
+  <meta property="og:description" content="Biogas to electricity, with the math: kWh per 1,000 cubic feet, per cow and per ton of food waste, which generator fits, and at what size power pays.">
+  <meta property="og:url" content="https://accretioncompute.com/guides/biogas-to-electricity">
+  <meta property="og:image" content="https://accretioncompute.com/assets/og/biogas-to-electricity.png?v=fe659165">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Michroma&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@125,100..300&display=block">
+  <script>(function(){var t;try{t=localStorage.getItem("ac-theme")}catch(e){}t=t==="light"?"light":"dark";var d=document.documentElement;d.setAttribute("data-theme",t);d.classList.add("js");var m=document.querySelector("meta[name=theme-color]");if(m)m.content=t==="dark"?"#050506":"#ffffff"})()</script>
+  <link rel="stylesheet" href="../styles.css?v=afd1eea9">
+  <script src="../site.js?v=afd1eea9" defer></script>
+</head>
+<body class="page-biogas-to-electricity">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="bar" data-bar>
+    <div class="bar-in">
+      <a class="bar-mark" href="../" aria-label="Accretion Compute home">
+        <img class="for-light" src="../assets/logos/accretion-compute-wordmark-black.svg" alt="" width="1320" height="122">
+        <img class="for-dark" src="../assets/logos/accretion-compute-wordmark-white.svg" alt="" width="1320" height="122">
+      </a>
+      <div class="mode" role="group" aria-label="Color theme">
+        <button type="button" data-theme-set="light" aria-label="White theme" aria-pressed="false"><i></i></button>
+        <button type="button" data-theme-set="dark" aria-label="Black theme" aria-pressed="true"><i></i></button>
+      </div>
+      <button class="bar-toggle" type="button" aria-expanded="false" aria-controls="nav" data-nav-toggle>
+        <span class="sr">Menu</span><i></i><i></i>
+      </button>
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="../how-it-works">How it works</a>
+        <a href="../capacity">Capacity</a>
+        <a href="../energy">Energy</a>
+        <a href="../sites">Site selection</a>
+        <a href="../partners">Partners</a>
+        <a href="../site-model">Site model</a>
+        <a href="../about">About</a>
+        <a class="nav-cta" href="../contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+<section class="pagehead guidehead dark">
+  <div class="pagehead-disk"><svg viewBox="-500 -500 1000 1000" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="dk-glow">
+      <stop offset="0" stop-color="currentColor" stop-opacity="0.22"/>
+      <stop offset="0.18" stop-color="currentColor" stop-opacity="0.08"/>
+      <stop offset="0.5" stop-color="currentColor" stop-opacity="0.025"/>
+      <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="dk-h" x1="0" x2="1">
+      <stop offset="0" stop-color="currentColor" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="currentColor"/>
+      <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="dk-v" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="currentColor" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="currentColor"/>
+      <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <circle r="500" fill="url(#dk-glow)"/>
+  <g transform="rotate(-8) scale(1 0.26)" fill="none" stroke="currentColor">
+    <circle class="spin" r="470" stroke-opacity="0.07" stroke-width="3" stroke-dasharray="2 22"/>
+    <circle class="spin rev" r="400" stroke-opacity="0.12" stroke-width="2" stroke-dasharray="120 60 8 60"/>
+    <circle class="spin fast" r="330" stroke-opacity="0.16" stroke-width="2.5" stroke-dasharray="3 14"/>
+    <circle class="spin" r="265" stroke-opacity="0.22" stroke-width="2" stroke-dasharray="180 40 20 40"/>
+    <circle class="spin rev fast" r="205" stroke-opacity="0.3" stroke-width="3" stroke-dasharray="2 9"/>
+    <circle class="spin fast" r="150" stroke-opacity="0.38" stroke-width="2" stroke-dasharray="90 30"/>
+    <circle r="470" stroke-opacity="0.05"/>
+    <circle r="330" stroke-opacity="0.07"/>
+    <circle r="205" stroke-opacity="0.1"/>
+  </g>
+  <g class="pulse">
+    <rect x="-150" y="-0.8" width="300" height="1.6" fill="url(#dk-h)" opacity="0.9"/>
+    <rect x="-0.8" y="-46" width="1.6" height="92" fill="url(#dk-v)" opacity="0.8"/>
+    <circle r="9" fill="currentColor" opacity="0.2"/>
+    <circle r="3.2" fill="currentColor"/>
+  </g>
+</svg></div>
+  <div class="wrap">
+    <p class="crumbs"><a href="../">Home</a> / <a href="../guides">Guides</a> / Biogas to electricity</p>
+    <p class="eyebrow">Land and energy partners</p>
+    <h1>Biogas to Electricity: How Much Power Your Digester Can Make</h1>
+    <p class="lede">For farms, food plants and other digester owners: how to turn cubic feet into kilowatt-hours, which generator suits your flow, and when another use of the gas pays better.</p>
+    <p class="meta-row">Updated <time datetime="2026-12-28">December 28, 2026</time> · By <a href="/about">Accretion Compute team</a> · 7 min read</p>
+  </div>
+</section>
+
+<section class="band tight guide-band">
+  <div class="wrap">
+<article class="seo-guide" data-page-type="guide">
+
+
+<section class="quick-answer" id="quick-answer"><p class="label">Quick answer</p><p>Turning biogas to electricity means cleaning the gas and burning it in an engine-driven generator. At 60 percent methane and 35 percent engine efficiency, 1,000 cubic feet of biogas makes about 57 kWh. A steady 100,000 cubic feet a day runs about 237 kW. Most US farm digesters that make power average well under 1 MW.</p></section>
+<nav class="toc" aria-label="On this page"><p class="label">On this page</p><ol><li><a href="#how-biogas-becomes-electricity">How it works</a></li><li><a href="#how-much-electricity">The conversion formula</a></li><li><a href="#cows-hogs-food-waste">Cows, hogs and food waste</a></li><li><a href="#biogas-generator">Choosing a generator</a></li><li><a href="#gas-cleanup">Gas cleanup</a></li><li><a href="#us-farm-digesters">US farm digesters</a></li><li><a href="#when-power-pays">When power pays</a></li><li><a href="#earnings-and-credits">Earnings and credits</a></li><li><a href="#product-fit">A deal with Accretion</a></li><li><a href="#faq">FAQ</a></li></ol></nav>
+<p>Turning biogas to electricity is proven work. The open question is how many kilowatt-hours your gas will make, and whether that pays for an engine.</p>
+<p>This guide shows the conversion using figures from AgSTAR, the EPA's farm digester program, and says who should use the gas another way.</p>
+<h2 id="how-biogas-becomes-electricity">How is biogas turned into electricity?</h2>
+<p>Biogas is turned into electricity by burning it in an engine or turbine that drives a generator. Most projects follow five steps:</p>
+<ol><li>A sealed digester holds manure, food waste or wastewater without oxygen, and bacteria turn part of it into biogas.</li><li>The gas is piped out, with a flare on standby for when the engine is down.</li><li>Water is taken out, then most of the hydrogen sulfide.</li><li>The clean gas fuels an engine-generator, usually a natural gas engine modified for biogas.</li><li>The power runs the farm or plant, goes to a user next door, or is sold to the utility. Engine heat keeps the digester warm.</li></ol>
+<p>Raw biogas is a weaker fuel than pipeline gas. EPA's 2020 AgSTAR handbook puts it at 50 to 75 percent methane, or about 500 to 650 Btu per cubic foot. The rest is mostly carbon dioxide.</p>
+<h2 id="how-much-electricity">How much electricity can biogas produce?</h2>
+<p>At 60 percent methane, 1,000 cubic feet of biogas makes about 57 kWh in an engine that is 35 percent efficient:</p>
+<aside class="callout"><p>kWh per day = cubic feet of biogas per day × methane share × 923 Btu ÷ 3,412 Btu per kWh × engine efficiency. Divide by 24 for the average kW.</p></aside>
+<p>The 923 Btu is the lower heating value of methane in EPA's 2018 AgSTAR market report. Methane share comes from your gas analysis, and efficiency from the engine's data sheet.</p>
+<p><strong>Worked example.</strong> Take 100,000 cubic feet a day at 60 percent methane. That is 60,000 cubic feet of methane, or about 16,230 kWh of heat. At 35 percent efficiency, about 5,680 kWh a day comes out as electricity, or 237 kW while the engine runs.</p>
+<p>Engines also stop for service. At the 90 percent online time EPA assumes, the example averages about 5,110 kWh a day, or 213 kW over the year.</p>
+<div class="table-wrap"><table class="compare-table"><thead><tr><th scope="col">Methane in the biogas</th><th scope="col">Heat per cubic foot</th><th scope="col">Electricity per 1,000 cubic feet</th><th scope="col">Power from 100,000 cubic feet a day</th></tr></thead><tbody><tr><th scope="row">50 percent</th><td>462 Btu</td><td>47 kWh</td><td>197 kW</td></tr><tr><th scope="row">55 percent</th><td>508 Btu</td><td>52 kWh</td><td>217 kW</td></tr><tr><th scope="row">60 percent</th><td>554 Btu</td><td>57 kWh</td><td>237 kW</td></tr><tr><th scope="row">65 percent</th><td>600 Btu</td><td>62 kWh</td><td>256 kW</td></tr><tr><th scope="row">70 percent</th><td>646 Btu</td><td>66 kWh</td><td>276 kW</td></tr></tbody></table></div>
+<p>The table is our arithmetic, at 35 percent efficiency with the engine running. Real projects often do worse. In EPA's AgSTAR database (data through June 2024), the middle one of 70 farm digesters made about 44 kWh per 1,000 cubic feet, downtime included.</p>
+<h2 id="cows-hogs-food-waste">How much power comes from cows, hogs and food waste?</h2>
+<p>A milking cow's manure makes roughly 4 to 5.5 kWh a day, a hog's makes well under 1 kWh, and a ton of food waste makes about 250 kWh. The table below shows what it takes to average 1 MW, or 8.76 million kWh a year.</p>
+<p><strong>Dairy cows.</strong> EPA's 2018 example estimates a 500-cow California dairy could make over 1 million kWh a year, or about 2,000 kWh per cow. Across 70 dairy digesters in the database that take manure only, the middle one made about 1,500.</p>
+<p><strong>Hogs.</strong> Only 13 manure-only hog projects in the database report both head count and power. The middle one made about 104 kWh per hog a year, with a very wide spread. Test your own gas first.</p>
+<p><strong>Food waste.</strong> An EPA-funded 2008 bench test measured the gas and calculated about 250 kWh per wet ton, with a range of 190 to 320. Added to a manure digester, it lifts output and can bring tipping fees.</p>
+<p><strong>Plant wastewater.</strong> Food, ethanol and paper plants can estimate from chemical oxygen demand (COD), a measure of the organic load. EPA's reporting rule sets the ceiling at 0.25 pounds of methane per pound of COD, which makes about 0.5 kWh.</p>
+<p>Sewage plants have their own math in our guide to <a href="/guides/wastewater-biogas">wastewater biogas</a>. Landfills make a similar gas without a tank; see <a href="/guides/landfill-gas-to-energy">landfill gas to energy</a>.</p>
+<div class="table-wrap"><table class="compare-table"><caption>What it takes to average 1 MW from each biogas source (rules of thumb from EPA data, our arithmetic)</caption><thead><tr><th scope="col">Source of the biogas</th><th scope="col">Rule of thumb for power</th><th scope="col">What an average of 1 MW takes</th><th scope="col">Main catch</th></tr></thead><tbody><tr><th scope="row">Dairy manure</th><td>About 1,500 to 2,000 kWh per milking cow a year</td><td>About 4,300 to 5,700 milking cows</td><td>Far above EPA's 500-cow screening line</td></tr><tr><th scope="row">Hog manure</th><td>About 104 kWh per hog a year</td><td>About 84,000 hogs</td><td>Deep-pit barns must switch to weekly manure removal</td></tr><tr><th scope="row">Food waste</th><td>About 250 kWh per wet ton</td><td>About 96 wet tons a day</td><td>Needs haulers under contract and packaging taken out</td></tr><tr><th scope="row">Food, ethanol or paper plant wastewater</th><td>Up to about 0.5 kWh per pound of COD</td><td>At least 48,000 pounds of COD a day</td><td>Gas rises and falls with production</td></tr><tr><th scope="row">Sewage sludge</th><td>About 26 kW per million gallons a day of flow</td><td>A flow of about 40 million gallons a day</td><td>Siloxanes, and the digesters need heat</td></tr></tbody></table></div>
+<h2 id="biogas-generator">Which biogas generator fits your gas flow?</h2>
+<p>For most digesters the answer is a biogas engine. It usually turns more of the gas into power than a turbine does.</p>
+<div class="table-wrap"><table class="compare-table"><thead><tr><th scope="col">Generator</th><th scope="col">Typical unit size</th><th scope="col">Electric efficiency</th><th scope="col">Where it fits</th></tr></thead><tbody><tr><th scope="row">Biogas engine</th><td>Up to 9 MW</td><td>27 to 41 percent</td><td>Most farms, food plants and industrial digesters</td></tr><tr><th scope="row">Microturbine</th><td>30 to 350 kW</td><td>22 to 28 percent</td><td>Low flows with higher hydrogen sulfide</td></tr><tr><th scope="row">Gas turbine</th><td>500 kW to 40 MW</td><td>24 to 36 percent</td><td>Very large sites that need steam all year</td></tr><tr><th scope="row">Fuel cell</th><td>200 kW to 2.8 MW</td><td>30 to 63 percent</td><td>Rare on biogas: costly, and the gas must be very clean</td></tr></tbody></table></div>
+<p>Sizes are from the 2020 AgSTAR handbook. Efficiencies and fuel cell sizes are from EPA's 2017 catalog of combined heat and power (CHP) technologies, for natural gas. They use a different heat basis (higher heating value). Divide them by about 0.9 to compare with our formula's 35 percent.</p>
+<p>In that catalog a 100 kW engine turns 27.0 percent of its fuel into power and a 3,326 kW engine turns 40.4 percent. The cost to install each kW falls from $2,900 to $1,801, in 2013 dollars.</p>
+<h2 id="gas-cleanup">What cleanup does a biogas engine need?</h2>
+<p>A biogas engine needs dry gas with most of the hydrogen sulfide removed, because hydrogen sulfide corrodes metal. The AgSTAR handbook says levels can reach 15,000 parts per million and are more often 2,000 to 8,000. Many states also limit sulfur in engine exhaust.</p>
+<p>Siloxanes, which leave hard deposits in engines, are mostly a sewage and landfill problem. EPA's 2020 operator guide says a manure-only digester should not have them. Consumer-product waste can bring them in, so test again when the feed changes.</p>
+<p>Cleanup adds about $600 per kW for a 1,000 kW engine, by a 2007 estimate in EPA's catalog. The unit cost rises quickly below that size.</p>
+<h2 id="us-farm-digesters">How many US farms make electricity from biogas?</h2>
+<p>Just under half of US farm digesters made power in June 2024, EPA's latest count. Of 400 operating, 109 ran combined heat and power and 82 made electricity without it.</p>
+<p>New projects have gone the other way. By our count of the projects running in June 2024, only 7 of those started since 2020 make power, and 144 make vehicle fuel or pipeline gas.</p>
+<p>The database lists yearly anaerobic digester electricity for 165 farm projects, and the middle one averages about 320 kW. Only 12 average 1 MW or more, and half of those also take in other waste. The data are voluntary and not complete.</p>
+<h2 id="when-power-pays">At what size does biogas power pay?</h2>
+<p>EPA's 2018 screening line is at least 500 milking cows or 2,000 hogs (5,000 in deep-pit barns). A positive return is most likely above that, and unit costs fall with size.</p>
+<p>By our reading, the best use of the gas depends on size:</p>
+<ul><li><strong>Under about 100 kW:</strong> heat can win. A boiler needs little cleanup, and it suits a site that uses hot water all year.</li><li><strong>About 100 kW to 1 MW:</strong> an engine sized to your own load. Each kWh you use replaces one you would have bought.</li><li><strong>About 1 MW and up:</strong> your own CHP, renewable natural gas (RNG), or a power user on or next to your land.</li><li><strong>Any large flow near a pipeline:</strong> price RNG first. As vehicle fuel it can earn federal fuel credits, which power cannot.</li></ul>
+<p>A power user next door takes electricity <a href="/guides/behind-the-meter-data-centers">behind the meter</a>, so it does not cross the utility grid. That needs gas that is steady day and night, plus a backup supply.</p>
+<h2 id="earnings-and-credits">What does biogas power earn, and which credits exist in 2026?</h2>
+<p>Biogas power earns most when it replaces electricity you would otherwise buy. The US average industrial price was 9.16 cents per kWh in October 2026, in EIA's preliminary figures. At that price the worked example is worth over $170,000 a year if you use every kWh yourself, before costs.</p>
+<p>EPA's 2017 catalog puts upkeep at 1.6 to 2.5 cents per kWh, in 2013 dollars, for natural gas engines of about 100 kW to 3 MW. Biogas engines cost more. Utility prices for extra power vary widely by state.</p>
+<p>Credits, December 2026:</p>
+<ul><li><strong>Federal fuel credits (RINs): none for power.</strong> EPA's rule of April 1, 2026 removed renewable electricity from the Renewable Fuel Standard, effective June 15, 2026. RNG used as vehicle fuel still qualifies.</li><li><strong>State renewable energy credits: often.</strong> EPA said in 2018 that biogas power may qualify in 29 states and the District of Columbia. Check your state's current list.</li><li><strong>Federal clean electricity tax credit (section 45Y): possible, for new plants only.</strong> The plant must have started up after 2024, and an unrelated party must buy or meter the power. The 2026 amount is 3.1 cents per kWh for plants under 1 MW or those that meet wage and apprenticeship rules, and 0.6 cents for others. A plant that burns biogas must first show a lifecycle emissions rate of zero or less.</li></ul>
+<p>The July 2025 tax law ended this credit early for wind and solar. For biogas it steps down for plants that start construction after 2033. Ties to prohibited foreign entities can rule a plant out. This is not legal or tax advice.</p>
+<section class="product-fit" id="product-fit"><h2>When does an on-site power user like Accretion fit a digester?</h2>
+<p>Most single farms make well under 1 MW. For them an engine of their own, a boiler or an RNG project is the better answer. Accretion Compute builds AI data center capacity at the source of energy. We build on firm energy of any kind, biogas included. You keep the environmental credits you hold today, earn revenue on gas or energy that earns nothing today, get a land lease, and put no capital into the data center. We are evaluating sites in Canada and the United States. Send your gas flow and location through <a href="/submit-a-site">Submit a site</a> and we reply by email with a free site sizing. It covers power, land and what the gas and land could earn each year, with the math shown. It is an estimate, not an offer, with no cost and no obligation. The <a href="/site-check">site check</a> is a quick first screen.</p>
+<p class="fit-head">Good fit if</p><ul class="fits"><li>A very large farm, or one digester that takes manure or gas from several farms</li><li>A food, beverage, ethanol or paper plant with steady digester gas for about 1 MW or more</li><li>Gas that is flared or unsold today and will stay available for more than about two years, with a backup supply possible</li><li>Land beside the digester, about 5 acres plus 1.2 acres per MW (<a href="/site-model">site model</a>), with fiber within reach</li></ul>
+<p class="fit-head">Probably not a fit if</p><ul class="not-a-fit"><li>Your gas makes well under 1 MW; use it for your own power or heat</li><li>Your gas is promised to an RNG project, or will be within about two years</li><li>Your flow stops and starts, and no backup supply is within reach</li><li>You need someone to pay for the digester; we do not fund the owner's own infrastructure</li></ul>
+<p class="cta-row"><a class="cta-button" href="/submit-a-site?utm_source=seo&amp;utm_medium=organic&amp;utm_campaign=biogas-to-electricity&amp;utm_content=product_section">Get a free site sizing</a></p></section>
+<section class="faq" id="faq"><h2>Frequently asked questions</h2>
+<h3>How much electricity does 1 cubic meter of biogas produce?</h3><p>About 2 kWh. One cubic meter is 35.3 cubic feet. At 60 percent methane it holds about 5.7 kWh of heat, and an engine at 35 percent efficiency turns that into about 2.0 kWh of electricity. At 50 percent methane it is closer to 1.7 kWh, and at 70 percent about 2.3 kWh.</p>
+<h3>How efficient is a biogas generator?</h3><p>Plan on about 35 percent, the figure EPA's AgSTAR program used in 2018 to estimate farm power. Its 2020 operator guide says electrical efficiency approaches 40 percent. If you also use the engine's heat, the AgSTAR handbook puts total efficiency at 60 to 80 percent.</p>
+<h3>How many cows does it take to make 1 MW of electricity?</h3><p>About 4,300 milking cows on EPA's 2018 method, which gives about 2,000 kWh per cow a year. At the middle result in EPA's database, about 1,500 kWh per cow, it is closer to 5,700. Both are for a full-year average of 1 MW from manure alone. Mixing in food waste lowers the number.</p>
+<h3>Can you run a generator on raw biogas?</h3><p>Not for long. Raw biogas is wet and usually carries hydrogen sulfide, which is toxic and corrodes engine parts. EPA's 2020 handbook says most engines need some of it removed first. Microturbines tolerate more, but they turn less of the gas into power. At a minimum, plan on a water trap, a hydrogen sulfide filter and regular gas tests.</p>
+<h3>Is it better to use biogas for heat, electricity or RNG?</h3><p>It depends on your flow and what you buy today. Heat suits a modest flow and a site that needs hot water all year. Electricity suits a site with a big power bill, or a power user next door. RNG suits a large flow near a pipeline. As of June 2024, 191 US farm digesters made power and 191 made vehicle fuel or pipeline gas (11 did both).</p>
+</section>
+<section class="sources"><h2>Sources</h2><ul><li><a href="https://www.epa.gov/sites/default/files/2018-06/documents/epa430r18006agstarmarketreport2018.pdf" rel="noopener" target="_blank">U.S. EPA AgSTAR, Market Opportunities for Biogas Recovery Systems at U.S. Livestock Facilities, EPA 430-R-18-006 (June 2018, checked 2026-12-21)</a></li><li><a href="https://www.epa.gov/sites/default/files/2014-12/documents/agstar-handbook.pdf" rel="noopener" target="_blank">U.S. EPA AgSTAR, Project Development Handbook, 3rd edition, EPA 430-B-20-001 (2020, checked 2026-12-21)</a></li><li><a href="https://www.epa.gov/agstar/livestock-anaerobic-digester-database" rel="noopener" target="_blank">U.S. EPA AgSTAR, Livestock Anaerobic Digester Database, data through June 2024 (page updated July 10, 2026, checked 2026-12-21)</a></li><li><a href="https://www.epa.gov/agstar/agstar-data-and-trends" rel="noopener" target="_blank">U.S. EPA AgSTAR, Data and Trends (data through June 2024, checked 2026-12-21)</a></li><li><a href="https://www.epa.gov/sites/default/files/2015-07/documents/catalog_of_chp_technologies.pdf" rel="noopener" target="_blank">U.S. EPA and ORNL, Catalog of CHP Technologies (September 2017, checked 2026-12-21)</a></li><li><a href="https://www.epa.gov/sites/default/files/2020-11/documents/agstar-operator-guidebook.pdf" rel="noopener" target="_blank">U.S. EPA AgSTAR, Anaerobic Digester/Biogas System Operator Guidebook (November 2020, checked 2026-12-21)</a></li><li><a href="https://www.epa.gov/system/files/documents/2024-08/ebmud-final-report-anaerobic-digestion-of-food-waste-2008-03.pdf" rel="noopener" target="_blank">Anaerobic Digestion of Food Waste, final report of an EPA-funded study (March 2008, checked 2026-12-21)</a></li><li><a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-98/subpart-II" rel="noopener" target="_blank">40 CFR Part 98, Subpart II, Industrial Wastewater Treatment (eCFR, checked 2026-12-21)</a></li><li><a href="https://www.epa.gov/sites/default/files/2015-07/documents/opportunities_for_combined_heat_and_power_at_wastewater_treatment_facilities_market_analysis_and_lessons_from_the_field.pdf" rel="noopener" target="_blank">U.S. EPA, Opportunities for Combined Heat and Power at Wastewater Treatment Facilities (October 2011, checked 2026-12-21)</a></li><li><a href="https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a" rel="noopener" target="_blank">U.S. EIA, Electric Power Monthly, Table 5.6.A, average price of electricity, October 2026, preliminary (checked 2026-12-28)</a></li><li><a href="https://www.federalregister.gov/documents/2026/04/01/2026-06275/renewable-fuel-standard-rfs-program-standards-for-2026-and-2027-partial-waiver-of-2025-cellulosic" rel="noopener" target="_blank">U.S. EPA, Renewable Fuel Standard Program: Standards for 2026 and 2027, 91 FR 16388 (April 1, 2026, checked 2026-12-21)</a></li><li><a href="https://www.federalregister.gov/documents/2026/09/04/2026-18105/publication-of-inflation-adjustment-factor-and-applicable-amounts-for-clean-electricity-production" rel="noopener" target="_blank">U.S. IRS, Inflation Adjustment Factor and Applicable Amounts for the Clean Electricity Production Credit, 2026, 91 FR 56942 (September 4, 2026, checked 2026-12-21)</a></li><li><a href="https://www.federalregister.gov/documents/2025/01/15/2025-00196/section-45y-clean-electricity-production-credit-and-section-48e-clean-electricity-investment-credit" rel="noopener" target="_blank">U.S. Treasury and IRS, Section 45Y and 48E clean electricity credits, final rules, 90 FR 4006 (January 15, 2025, checked 2026-12-21)</a></li><li><a href="https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.pdf" rel="noopener" target="_blank">Public Law 119-21, section 70512 (July 4, 2025, checked 2026-12-21)</a></li><li><a href="/site-model" rel="noopener" target="_blank">Accretion Compute site model (checked 2026-12-21)</a></li></ul></section>
+<nav class="keep-reading" aria-label="Keep reading"><h2>Keep reading</h2><ul><li><a href="/submit-a-site">Submit a site for a free sizing</a></li><li><a href="/guides/wastewater-biogas">Wastewater biogas: output, uses and buyers</a></li><li><a href="/guides/landfill-gas-to-energy">Landfill gas to energy: how it works and what a site can produce</a></li><li><a href="/guides/natural-gas-purchase-agreement">Natural gas purchase agreements: the terms to check</a></li></ul></nav>
+</article>
+  </div>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://accretioncompute.com/guides/biogas-to-electricity#article", "image": "https://accretioncompute.com/assets/og/biogas-to-electricity.png", "headline": "Biogas to Electricity: How Much Power Your Digester Can Make", "description": "Biogas to electricity, with the math: kWh per 1,000 cubic feet, per cow and per ton of food waste, which generator fits, and at what size power pays.", "datePublished": "2026-12-21", "dateModified": "2026-12-28", "author": {"@type": "Organization", "name": "Accretion Compute team", "url": "https://accretioncompute.com/about"}, "publisher": {"@type": "Organization", "name": "Accretion Compute", "url": "https://accretioncompute.com/", "logo": {"@type": "ImageObject", "url": "https://accretioncompute.com/icon-512.png"}}, "mainEntityOfPage": "https://accretioncompute.com/guides/biogas-to-electricity"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://accretioncompute.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://accretioncompute.com/guides"}, {"@type": "ListItem", "position": 3, "name": "Biogas to Electricity: How Much Power Your Digester Can Make", "item": "https://accretioncompute.com/guides/biogas-to-electricity"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much electricity does 1 cubic meter of biogas produce?", "acceptedAnswer": {"@type": "Answer", "text": "About 2 kWh. One cubic meter is 35.3 cubic feet. At 60 percent methane it holds about 5.7 kWh of heat, and an engine at 35 percent efficiency turns that into about 2.0 kWh of electricity. At 50 percent methane it is closer to 1.7 kWh, and at 70 percent about 2.3 kWh."}}, {"@type": "Question", "name": "How efficient is a biogas generator?", "acceptedAnswer": {"@type": "Answer", "text": "Plan on about 35 percent, the figure EPA's AgSTAR program used in 2018 to estimate farm power. Its 2020 operator guide says electrical efficiency approaches 40 percent. If you also use the engine's heat, the AgSTAR handbook puts total efficiency at 60 to 80 percent."}}, {"@type": "Question", "name": "How many cows does it take to make 1 MW of electricity?", "acceptedAnswer": {"@type": "Answer", "text": "About 4,300 milking cows on EPA's 2018 method, which gives about 2,000 kWh per cow a year. At the middle result in EPA's database, about 1,500 kWh per cow, it is closer to 5,700. Both are for a full-year average of 1 MW from manure alone. Mixing in food waste lowers the number."}}, {"@type": "Question", "name": "Can you run a generator on raw biogas?", "acceptedAnswer": {"@type": "Answer", "text": "Not for long. Raw biogas is wet and usually carries hydrogen sulfide, which is toxic and corrodes engine parts. EPA's 2020 handbook says most engines need some of it removed first. Microturbines tolerate more, but they turn less of the gas into power. At a minimum, plan on a water trap, a hydrogen sulfide filter and regular gas tests."}}, {"@type": "Question", "name": "Is it better to use biogas for heat, electricity or RNG?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on your flow and what you buy today. Heat suits a modest flow and a site that needs hot water all year. Electricity suits a site with a big power bill, or a power user next door. RNG suits a large flow near a pipeline. As of June 2024, 191 US farm digesters made power and 191 made vehicle fuel or pipeline gas (11 did both)."}}]}]}</script>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-in">
+      <div class="foot-brand">
+        <img class="for-light" src="../assets/logos/accretion-compute-horizontal-black.svg" alt="Accretion Compute" width="1430" height="300">
+        <img class="for-dark" src="../assets/logos/accretion-compute-horizontal-white.svg" alt="Accretion Compute" width="1430" height="300">
+        <p>AI compute, built at the source of energy.</p>
+      </div>
+      <nav class="foot-nav" aria-label="Footer">
+        <div>
+          <h2>Company</h2>
+          <a href="../about">About</a>
+          <a href="../partners">Partners</a>
+          <a href="../contact">Contact</a>
+          <a href="https://www.linkedin.com/company/accretion-compute" rel="noopener">LinkedIn</a>
+          <a href="https://www.crunchbase.com/organization/accretion-compute" rel="noopener">Crunchbase</a>
+        </div>
+        <div>
+          <h2>Platform</h2>
+          <a href="../how-it-works">How it works</a>
+          <a href="../capacity">Capacity</a>
+          <a href="../energy">Energy</a>
+          <a href="../sites">Site selection</a>
+          <a href="../guides">Guides</a>
+        </div>
+        <div>
+          <h2>More</h2>
+          <a href="https://protonminingco.com/" rel="noopener">Proton Mining</a>
+          <a href="../privacy">Privacy</a>
+        </div>
+      </nav>
+    </div>
+    <p class="foot-legal">&copy; 2026 Accretion Compute LLC.</p>
+  </footer>
+</body>
+</html>
