@@ -10,7 +10,7 @@ export const brand = {
 
   // Which of the two addresses search engines may list. While both sites run side by side this is the old one.
   // Forwarding day: change it to 'accreoncompute.com'. Canonicals, sitemap.xml and robots.txt all follow from this line.
-  searchAddress: 'accretioncompute.com',
+  searchAddress: 'accreoncompute.com',
 
   // One quiet line under the copyright, on the new site only: "Formerly Accretion Compute." (the owner's choice)
   formerlyLine: false,
