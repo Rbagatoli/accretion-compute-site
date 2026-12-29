@@ -48,7 +48,6 @@ export const brand = {
   // The only places where the old word may stay on the new site, each with its reason. Anything else stops the build, also the
   // science word in a new sentence: if that sentence is right, add it here.
   keep: [
-    { text: /linkedin\.com\/company\/accretion-compute(?=")/, why: 'address of our LinkedIn page, not renamed yet' },
     { text: /crunchbase\.com\/organization\/accretion-compute(?=")/, why: 'address of our Crunchbase page, not renamed yet' },
     { text: /https:\/\/accretioncompute\.com\//, why: 'canonical: tells search engines to list the old address for now', only: 'canonical' },
     { text: /Formerly Accretion Compute\./, why: 'the optional quiet footer line' },
