@@ -117,11 +117,19 @@ html:not(.js) .vh-pause { display: none; }
 /* the headline breaks the same way in every browser: "the source of energy." stays on one line where it fits */
 @media (min-width: 760px), (max-height: 779.98px) { .vh h1 .glint { white-space: nowrap; } }
 
-/* Very wide screens (21:9, 32:9): the whole 16:9 film at the full height of the hero, faded into the page's black at both sides,
-   so it is neither blown up nor cut. Every other screen keeps the rules above. */
-@media (min-width: 2560px) and (min-aspect-ratio: 5/2) {
+/* Very wide screens (21:9 to 32:9): a film made for them (film-ultra, 5120 x 1440). It fills the hero; what a narrower window cuts off comes from the empty
+   left end and from the foot. Every other screen keeps the rules above. The same condition stands in index.html (pictures, films) and in hero.js. */
+@media (min-width: 2560px) and (min-aspect-ratio: 23/10) {
   .vh-film { height: 100%; aspect-ratio: auto; }
-  .vh-film :is(img, video) { object-fit: contain; object-position: 50% 50%;
+  .vh-film :is(img, video) { object-position: 100% 0; }
+  .vh-scrim { background: radial-gradient(2700px 112% at 0% 100%, rgba(var(--sc), .84) 0%, rgba(var(--sc), .58) 34%, rgba(var(--sc), 0) 64%); }
+  /* a browser that cannot play that film gets the 16:9 one: shown whole at the full height, faded into black at both sides (hero.js sets the class) */
+  .vh-film.fit video { object-fit: contain; object-position: 50% 50%;
     -webkit-mask-image: linear-gradient(90deg, transparent calc(50% - 88.5svh), #000 calc(50% - 66svh), #000 calc(50% + 66svh), transparent calc(50% + 88.5svh));
     mask-image: linear-gradient(90deg, transparent calc(50% - 88.5svh), #000 calc(50% - 66svh), #000 calc(50% + 66svh), transparent calc(50% + 88.5svh)); }
+  .vh-film.fit.on img { opacity: 0; }
+}
+/* 21:9 windows: the headline reaches further into the picture there, so its shade is stronger and ends right after it */
+@media (min-width: 2560px) and (min-aspect-ratio: 23/10) and (max-aspect-ratio: 3/1) {
+  .vh-scrim { background: radial-gradient(2150px 100% at 0% 100%, rgba(var(--sc), .88) 0%, rgba(var(--sc), .76) 46%, rgba(var(--sc), .40) 64%, rgba(var(--sc), 0) 84%); }
 }

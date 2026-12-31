@@ -4,6 +4,7 @@
   var box = document.querySelector('[data-vh]'); if (!box) return;
   var film = box.querySelector('.vh-film'), v = film.querySelector('video'), btn = box.querySelector('.vh-pause'), root = document.documentElement;
   var tall = matchMedia('(max-width: 759.98px), (max-aspect-ratio: 1/1)'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+  var ultra = matchMedia('(min-width: 2560px) and (min-aspect-ratio: 23/10)');   // very wide screens have a film of their own (film-ultra): the same condition as in index.html and hero.css
   var held = false, seen = true, shown = false, filling = false, timer = 0, refused = false, again = 0;
   var save = navigator.connection && navigator.connection.saveData;
 
@@ -30,9 +31,17 @@
   // a browser that says it knows a format and then draws nothing gets the plain H.264 film; if that fails too, the finished still stands
   function late() {
     if (shown || held) return;
+    if ((v.currentTime > .5 || ahead() > 1) && lesser()) return;
     still(true);
     if (v.currentTime > .5 && !v.src) { v.src = v.querySelector('source[data-plain="' + (tall.matches ? 'tall' : 'wide') + '"]').src; go(); }
   }
+  // very wide screens: when their own film cannot be drawn, the 16:9 film takes its place, and is shown whole
+  function lesser() {
+    if (shown || v.src || !/film-ultra/.test(v.currentSrc)) return false;
+    [].slice.call(v.querySelectorAll('source[data-ultra]')).forEach(function (s) { v.removeChild(s); });
+    v.load(); if (!held) start(); return true;
+  }
+  function fit() { film.classList.toggle('fit', ultra.matches && v.videoWidth < 2 * v.videoHeight); }
   function start() { shown = false; clearTimeout(timer); timer = setTimeout(late, 7000); go(); }
 
   // a slow line: one short rest until three more seconds have arrived, instead of many small stops
@@ -52,7 +61,8 @@
   v.addEventListener('pause', function () { if (!held && seen && !document.hidden) setTimeout(go, 60); });
   function none() { if (shown || calm.matches || save) return; still(true); btn.style.visibility = 'hidden'; }
   // no source could be used, or the download broke before the first picture
-  v.addEventListener('error', function () { if (!shown) still(true); }, true);
+  v.addEventListener('error', function (e) { if (!shown && !(e.target === v && lesser())) still(true); }, true);
+  v.addEventListener('loadedmetadata', fit); if (v.readyState) fit();
   [].slice.call(v.querySelectorAll('source')).forEach(function (s, i, all) { if (i === all.length - 1) s.addEventListener('error', none); });
 
   btn.addEventListener('click', function () {
@@ -68,7 +78,7 @@
 
   if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { seen = en[en.length - 1].isIntersecting; if (seen) go(); else v.pause(); }).observe(film);
   var turn = function () { film.classList.remove('on'); if (v.src) v.removeAttribute('src'); v.load(); if (!held) start(); };
-  if (tall.addEventListener) tall.addEventListener('change', turn);
+  if (tall.addEventListener) { tall.addEventListener('change', turn); ultra.addEventListener('change', turn); }
 
   // the film's foot goes to black as the page scrolls
   var q = 0;
