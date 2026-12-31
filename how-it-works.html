@@ -65,7 +65,7 @@
   <main id="main">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="assets/blocks/kit.css?v=6816e7bc">
-<link rel="stylesheet" href="assets/blocks/hiw.css?v=fcd93ebf">
+<link rel="stylesheet" href="assets/blocks/hiw.css?v=c3a61a2a">
 <div class="hA hD" data-hd>
 <!-- How it works D "Energy thread": page head. Chrome title, one line, the six chapters as quiet links, and the chain the thread follows. -->
 <section class="v3 dark wide hD-head" id="top" aria-labelledby="hD-h1">
@@ -1218,10 +1218,13 @@
               <dl class="hA-dl">
                 <dt>Size</dt><dd>Enough for one tenant, up to campus scale</dd>
                 <dt>Energy</dt><dd>One source for the whole site</dd>
-                <dt>Lease</dt><dd>One lease, priced per kW of IT</dd>
-                <dt>Crew</dt><dd>Our crew on site, a spare in every block</dd>
+                <dt>Lease</dt><dd>One multi-year lease, priced per kW of IT</dd>
+                <dt>Crew</dt><dd>Our crew on site</dd>
+                <dt>Spares</dt><dd>Where we run engines, a spare in every block of engines</dd>
                 <dt>Workloads</dt><dd>Training or inference</dd>
-                <dt>Grows by</dt><dd>1 MW modules, or large halls</dd>
+                <dt>Grows by</dt><dd>Modules of about 1 MW of IT at a time, or large halls</dd>
+                <dt>Build type</dt><dd>Modules under 20 MW of IT; a modular building from 50 MW of IT; we compare both in between</dd>
+                <dt>Power path</dt><dd>On gas above about 3 MW: engines N+1, 15 kV switchgear, step-down at the hall. At a power plant or dam: straight from the plant</dd>
               </dl>
             </article>
             <article>
@@ -1246,15 +1249,28 @@
               <p class="v3-p">Several sites in one region, run by one crew with shared spares, so a tenant can take capacity across the cluster.</p>
               <dl class="hA-dl">
                 <dt>Size</dt><dd>Sites of about 1 to 10 MW, and larger sites can join</dd>
-                <dt>Energy</dt><dd>Can mix firm sources</dd>
-                <dt>Lease</dt><dd>One master lease, a schedule per site</dd>
-                <dt>Crew</dt><dd>One crew for the region, shared spares</dd>
+                <dt>Energy</dt><dd>Mixed firm sources, each used at its own site: gas, hydro, biogas, firm grid power and more</dd>
+                <dt>Lease</dt><dd>One master lease; each site joins as a schedule, rent from its handover</dd>
+                <dt>Crew</dt><dd>One crew for the region</dd>
+                <dt>Spares</dt><dd>Shared spares and insurance; one more spare engine can serve nearby sites</dd>
                 <dt>Workloads</dt><dd>Distributed inference</dd>
-                <dt>Grows by</dt><dd>Adding sites to the master lease</dd>
+                <dt>Grows by</dt><dd>Adding sites under the master lease</dd>
+                <dt>Build type</dt><dd>Factory-built modules, about 1 MW of IT each; a hall where a site is large enough</dd>
+                <dt>Power path</dt><dd>On most gas sites up to about 3 MW: 480 V from the engines straight to the hall, no transformer</dd>
               </dl>
             </article>
           </div>
-          <p class="v3-fine hA-after">Sites sit within about a 2-hour drive. Pooled sites share crews, spares and insurance, and give cross-site redundancy. Each cluster site has its own fiber, and up to about 3 MW it runs 480 V from the engines to the hall with no transformer.</p></div>
+          <h3 class="v3-h3">Why clusters, 7 reasons</h3>
+          <ol class="hA-why">
+            <li><b>01</b><strong>Built for inference.</strong> Inference spreads well across several sites. One big training job is hard to split, so we keep it on one site.</li>
+            <li><b>02</b><strong>One crew, shared spares.</strong> Sites sit within about a 2-hour drive, so one crew covers the region, with shared spares and insurance.</li>
+            <li><b>03</b><strong>Mixed firm energy.</strong> A cluster can mix landfill gas, field gas, hydro, biogas, firm grid power and more, so it does not hang on one source.</li>
+            <li><b>04</b><strong>One more spare, shared.</strong> Nearby sites can share one more spare engine, on top of the spare at each site.</li>
+            <li><b>05</b><strong>One master lease.</strong> Each site joins as a schedule under the master lease when it is ready. Rent starts at its handover.</li>
+            <li><b>06</b><strong>Big sources stand alone.</strong> Where one source fills a hall, it can stand alone inside one fence, with room to grow, or anchor the smaller sites around it.</li>
+            <li><b>07</b><strong>Build type by size.</strong> Under 20 MW of IT: factory modules of about 1 MW of IT each. 50 MW of IT and up: a modular building with halls of about 10 to 25 MW. In between, we compare both.</li>
+          </ol>
+          <p class="v3-fine hA-after">What the sites of a cluster share is one AI tenant’s network, one master lease and one crew with shared spares. No power runs between them: every site’s energy stays at that site. Sites sit within about a 2-hour drive. Pooled sites share crews, spares and insurance, and give cross-site redundancy. Each cluster site has its own fiber, and up to about 3 MW it runs 480 V from the engines to the hall with no transformer.</p></div>
       </section>
       <section role="tabpanel" id="who" aria-labelledby="t-who" class="hD-pane" hidden>
         <header class="hD-pane-head"><h3 class="hD-pane-h">Who gets what, who provides what</h3><p class="hD-pane-sub">three parties, and the lease shape</p></header>

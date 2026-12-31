@@ -19,7 +19,7 @@
   -webkit-mask-image: var(--sa-mask); mask-image: var(--sa-mask); -webkit-mask-position: 0 calc(-1 * var(--sa-up)); mask-position: 0 calc(-1 * var(--sa-up));
   -webkit-mask-composite: source-in; mask-composite: intersect; }
 
-/* Standalone or cluster: the map paints its own colour edge to edge, so its fade sits on the map, under the widgets */
+/* Where we build: the map paints its own colour edge to edge, so its fade sits on the map, under the widgets */
 .cx > .sx-a { z-index: 1; }
 .cx.sx-low.sx-on { padding-top: 0; }
 @media (min-width: 900px) {

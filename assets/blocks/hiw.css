@@ -429,6 +429,7 @@
 .hA-pane .h4-pic-box { max-height: 340px; display: grid; place-items: center; }
 .hA-pane .h4-pic-box svg { max-height: 320px; width: auto; max-width: 100%; }
 .hD .hA-clu .h4-pic { margin-bottom: 24px; min-height: 0; }
+.hD .hA-clu + .v3-h3 { margin-top: 52px; }
 
 /* =================== Part 3: D "Energy thread" =================== */
 .hD { --hD-ease: cubic-bezier(.22, .8, .2, 1); }
